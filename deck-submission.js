@@ -1,5 +1,11 @@
 import { notifyDeckSubmission } from './deck-notification.js?v=20261022-contact-email-2';
 
+
+const submissionStrings = {"Lägg till minst ett kort först.":"Add at least one card first.","Kontrollera mejladressen, eller lämna fältet tomt.":"Check your email address or leave the field blank.","Skicka upp denna kortlek till spelskaparen?":"Send this deck to the game creator?","SKICKAR…":"SENDING…","Kortleken skickades upp! Tack.":"Deck submitted. Thank you!","Kortleken kunde inte skickas upp. Kontrollera anslutningen.":"Could not submit the deck. Check your connection."};
+function submissionText(text) {
+    try { return localStorage.getItem("dareme_language_pilot") === "en" ? (submissionStrings[text] || text) : text; } catch { return text; }
+}
+
 // Samma ordning och felhantering i båda Arkitekterna: spara först, avisera därefter.
 export function normalizeContactEmail(value = '') {
     const email = value.trim();
@@ -13,23 +19,23 @@ export function createDeckSubmissionHandler({ getDeck, saveDeck, kind, button, c
         if (submitting) return;
         const deck = getDeck();
         if (!deck?.dares?.length) {
-            alert('Lägg till minst ett kort först.');
+            alert(submissionText('Lägg till minst ett kort först.'));
             return;
         }
         const contactEmail = normalizeContactEmail(contactInput?.value || '');
         if (contactInput && contactEmail !== null) contactInput.value = contactEmail;
         if (contactEmail === null || (contactInput && !contactInput.reportValidity())) {
-            alert('Kontrollera mejladressen, eller lämna fältet tomt.');
+            alert(submissionText('Kontrollera mejladressen, eller lämna fältet tomt.'));
             contactInput?.focus();
             return;
         }
-        if (!confirm('Skicka upp denna kortlek till spelskaparen?')) return;
+        if (!confirm(submissionText('Skicka upp denna kortlek till spelskaparen?'))) return;
 
         submitting = true;
         const originalLabel = button?.textContent;
         if (button) {
             button.disabled = true;
-            button.textContent = 'SKICKAR…';
+            button.textContent = submissionText('SKICKAR…');
         }
         try {
             const submittedAt = Date.now();
@@ -42,10 +48,10 @@ export function createDeckSubmissionHandler({ getDeck, saveDeck, kind, button, c
                 submittedAt,
                 contactEmail
             }).catch(error => console.warn('Kortleken är sparad men mejlaviseringen misslyckades.', error));
-            alert('Kortleken skickades upp! Tack.');
+            alert(submissionText('Kortleken skickades upp! Tack.'));
         } catch (error) {
             console.error(error);
-            alert('Kortleken kunde inte skickas upp. Kontrollera anslutningen.');
+            alert(submissionText('Kortleken kunde inte skickas upp. Kontrollera anslutningen.'));
         } finally {
             submitting = false;
             if (button) {

@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Regler - Dare Me</title>
     <style>
-        :root { 
-            --bg: #0a0a0a; 
-            --gold: #d4af37; 
-            --text: #eee; 
+        :root {
+            --bg: #0a0a0a;
+            --gold: #d4af37;
+            --text: #eee;
             --panel: #111;
             --border: #333;
         }
@@ -17,13 +17,13 @@
         * {
             box-sizing: border-box;
         }
-        
-        body { 
-            background: var(--bg); 
-            color: var(--text); 
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-            padding: 20px; 
-            margin: 0; 
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            margin: 0;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -43,7 +43,7 @@
 
         h1 { color: var(--gold); letter-spacing: 3px; text-align: center; margin-bottom: 40px; }
         h2 { color: var(--gold); font-size: 1.2rem; border-bottom: 1px solid #333; padding-bottom: 10px; margin-top: 35px; display: flex; align-items: center; gap: 10px; }
-        
+
         p, li { color: #e8e8e8; font-size: 1rem; margin-bottom: 15px; }
         ul, ol { padding-left: 20px; }
         strong { color: #fff; }
@@ -301,15 +301,15 @@
             <li><strong>Dra ett kort:</strong> Den aktiva spelaren trycker på knappen "NÄSTA KORT". Appen väljer automatiskt ut kort och motspelare.</li>
             <li><strong>Fortsätt eller byt:</strong> Följ instruktionen på skärmen eller tryck "BYT KORT" om uppdraget inte passar. När ni är färdiga väljer nästa spelare direkt nästa kort.</li>
         </ol>
-        <p><strong>Automatisk nivåhöjning:</strong> Ni kan välja att nivån höjs automatiskt efter 1–10 kort per spelare. Det räknas hela varv, och inställningen kan stängas av. Ni kan fortfarande alltid använda <strong>HÖJ STÄMNINGEN</strong> manuellt.</p>
+        <p><strong>Automatisk nivåhöjning:</strong> Ni kan välja att nivån höjs automatiskt efter 1–10 kort per spelare. Det räknas hela varv, och inställningen kan stängas av. Ett kortbyte räknas inte som en extra tur. Ni kan fortfarande alltid använda <strong>HÖJ STÄMNINGEN</strong> manuellt.</p>
         <p><strong>Ändra inställningar:</strong> Gå tillbaka till lobbyn om ni vill ändra nivåer, stjärninställningar, veton eller andra spelaruppgifter.</p>
 
         <h2 id="spellägen">🎴 SPELLÄGEN & KORTLEKAR</h2>
         <ul>
             <li><strong>Dare:</strong> Spelet visar uppdrag från de valda Dare-nivåerna.</li>
             <li><strong>Truth:</strong> Spelet visar frågor från de valda Truth-nivåerna.</li>
-            <li><strong>Truth or Dare:</strong> Den aktiva spelaren väljer Truth, Dare eller Slumpa när det är hens tur.</li>
-            <li><strong>Egna kortlekar:</strong> Lägg till en eller flera egna kortlekar och välj dem tillsammans med nivåerna.</li>
+            <li><strong>Truth or Dare:</strong> Den aktiva spelaren väljer Truth, Dare eller Slumpa när det är hens tur. Slumpa väljer korttyp, inte nivå. Om den typen saknar matchande kort provas den andra på samma nivå.</li>
+            <li><strong>Egna kortlekar:</strong> Lägg till en eller flera egna kortlekar och välj dem tillsammans med nivåerna. Egna kort behåller språket som de skrevs på även när spelets språk ändras.</li>
             <li><strong>Utrustning:</strong> Markera vilka konkreta redskap som finns i rummet. Kort som kräver något som saknas väljs bort automatiskt.</li>
         </ul>
         <h2 id="arkitekterna">🛠️ SÅ FUNGERAR ARKITEKTERNA</h2>
@@ -369,6 +369,148 @@
 
         <a href="index.html" class="btn-back">TILLBAKA TILL SPELET</a>
     </div>
+
+    <template id="rules-english">
+        <h1>Game rules</h1>
+
+        <nav class="rules-nav" aria-label="Rulebook shortcuts">
+            <a href="#nivåer">Levels</a>
+            <a href="#spelflöde">How to play</a>
+            <a href="#spellägen">Game modes</a>
+            <a href="#arkitekterna">The Architects</a>
+            <a href="#veto">Vetoes</a>
+            <a href="#samtycke">Consent</a>
+            <a href="#stjärnan">Gold Star</a>
+            <a href="#säkerhet">Safety</a>
+        </nav>
+
+        <div class="quick-safety">
+            <span class="quick-safety-title">⚠️ Before you start</span>
+            <ul>
+                <li>Everyone takes part by choice. A no or a request to pause takes effect immediately.</li>
+                <li>You never have to explain or justify a veto.</li>
+                <li>Press <strong>SWAP CARD</strong> if something doesn't feel right.</li>
+                <li>You can return to the lobby at any time to change players or settings.</li>
+            </ul>
+        </div>
+
+        <div class="level-guide" id="nivåer">
+            <h2>🌶️ THE LEVELS: FROM VANILLA TO EXTREME</h2>
+
+            <div class="level-card">
+                <strong>🌶️ Level 1: Vanilla / Flirty &amp; Gentle</strong>
+                <p>Ease into the game with flirting, kissing, massage, sensual touches, lap dances, whispers and light play with clothing.</p>
+            </div>
+
+            <div class="level-card">
+                <strong>🌶️🌶️ Level 2: Bolder &amp; Hotter</strong>
+                <p>Things get more intimate and sexual. Expect possible nudity, oral sex, masturbation, body-to-body contact, sex toys, blindfolds, light bondage and spanking.</p>
+            </div>
+
+            <div class="level-card">
+                <strong>🌶️🌶️🌶️ Level 3: Sex &amp; Other Things</strong>
+                <p>The dares become more advanced and explicit. They can involve penetration, oral sex, sex toys, harder spanking, dominance, submission, restraint and more players.</p>
+            </div>
+
+            <div class="level-card">
+                <strong>🌶️🌶️🌶️🌶️ Level 4: Extreme</strong>
+                <p>The most intense level. It can involve stronger dominance, bondage, impact play, penetration, oral sex, sex toys, semen, wet play, candle wax and group activities.</p>
+            </div>
+
+            <p class="level-guide-note">The person starting the game chooses which levels are active. Start lower if you like, and turn up the intensity when everyone feels ready. Vetoes apply at every level.</p>
+        </div>
+
+        <h2 id="spelflöde">🔁 HOW TO PLAY</h2>
+        <p><strong>Everyone plays together on one device:</strong></p>
+        <ul>
+            <li>Open the game on a computer, tablet or phone that everyone can see. Add all the players on that device before starting.</li>
+        </ul>
+        <ol>
+            <li><strong>Set up your profile:</strong> Enter your name, choose your sexual orientation (straight, bisexual or gay), and select your vetoes.</li>
+            <li><strong>Set up the game:</strong> Choose the active levels and configure Gold Stars, manual stars, timer duration and chance. You can also press <strong>LEVEL UP</strong> during play to move to the next level.</li>
+            <li><strong>Whose turn is it?</strong> Look at the status bar at the top. The active player's name has a glowing gold border.</li>
+            <li><strong>Draw a card:</strong> The active player presses <strong>NEXT CARD</strong>, or chooses <strong>Truth</strong>, <strong>Dare</strong> or <strong>Random</strong> in mixed mode. The game picks the card and the other player involved.</li>
+            <li><strong>Continue or swap:</strong> Follow the card if everyone is comfortable, or press <strong>SWAP CARD</strong> if it isn't right for you. When you're done, the next player chooses a card.</li>
+        </ol>
+        <p><strong>Automatic level progression:</strong> Set the level to go up after 1–10 turns per player, or turn the setting off. It counts full rounds, and swapping a card doesn't count as an extra turn. You can still press <strong>LEVEL UP</strong> manually.</p>
+        <p><strong>Change settings:</strong> Return to the lobby to adjust levels, stars, vetoes or other player details.</p>
+
+        <h2 id="spellägen">🎴 GAME MODES &amp; DECKS</h2>
+        <ul>
+            <li><strong>Dare:</strong> Play dares from the selected Dare levels.</li>
+            <li><strong>Truth:</strong> Answer questions from the selected Truth levels.</li>
+            <li><strong>Truth or Dare:</strong> Choose Truth, Dare or Random on your turn. Random chooses the card type, not the intensity. If no card of that type matches your settings, it tries the other type at the same level.</li>
+            <li><strong>Custom decks:</strong> Import one or more custom decks and select them alongside the built-in levels. Custom cards stay in the language their author wrote them in, even if you switch the game language.</li>
+            <li><strong>Equipment:</strong> Select what's available in the room. The game filters out cards that require equipment you don't have.</li>
+        </ul>
+        <h2 id="arkitekterna">🛠️ USING THE ARCHITECTS</h2>
+        <p>Use the Architects to create your own Dare or Truth decks, then save them and play them in the game.</p>
+        <ol>
+            <li><strong>Name the deck:</strong> Enter a name and choose its level.</li>
+            <li><strong>Write the card:</strong> Type freely, or build a sentence by selecting words and phrases from the word lists.</li>
+            <li><strong>Use placeholders:</strong> Placeholders such as <code>[TARGET]</code>, <code>[HEN]</code>, <code>[SUBJECT]</code>, <code>[ACTIVE]</code> and <code>[PARTNER]</code> are replaced with the appropriate names and pronouns.</li>
+            <li><strong>Choose tags:</strong> Select the relevant veto tags for the card. Choose equipment separately, such as a dildo, rope or vibrator.</li>
+            <li><strong>Preview:</strong> Press <strong>PREVIEW CARD</strong> to see how the card might appear. Press it again to close the preview.</li>
+            <li><strong>Add the card:</strong> Press <strong>ADD TO LIST</strong> when the card is ready. It won't appear in your deck until you add it.</li>
+            <li><strong>Save or export:</strong> Save your deck as a JSON file wherever you like. You can open or import it again later.</li>
+        </ol>
+        <p>Use the Truth Architect for questions and the Dare Architect for challenges. Each has its own word lists, tags and decks. You can add a finished deck to your game or share it with the game's creator. Who knows? Some of your cards might appear in a future update.</p>
+
+        <h2 id="veto">🛡️ HOW THE VETO SYSTEM WORKS</h2>
+        <p>The veto system filters out cards on topics you or the other player chose to avoid. It helps you respect each other's boundaries, but keeping the game safe is something you do together.</p>
+        <ul>
+            <li><strong>Filtering:</strong> Before you start, each player selects their own boundaries. The game aims to show only cards that match everyone's settings.</li>
+            <li><strong>Privacy:</strong> You never have to explain your choices. The game filters the cards in the background.</li>
+            <li><strong>When a card isn't right:</strong> If a card feels wrong or should have been filtered out, perhaps because of an incorrect tag, press <strong>SWAP CARD 🔄</strong> right away. No questions asked. The active player keeps their turn.</li>
+        </ul>
+
+        <h2 id="samtycke">🤝 CONSENT &amp; RESPECT</h2>
+        <div class="highlight-box">
+            “No always means no. Nobody should ever feel pressured into doing something they don't want to do.”
+        </div>
+        <p>The game may challenge you, but everything is voluntary and meant to be enjoyed together. It's a way to explore desire, not to make anyone uncomfortable. If something feels wrong, stop right away. Respect each other's boundaries, even in the heat of the moment.</p>
+
+        <h2 id="stjärnan">⭐ THE GOLD STAR</h2>
+        <p>Sometimes a player wins a Gold Star! For a limited time, you get to call the shots and decide what the others do with you or with each other.</p>
+        <ul>
+            <li><strong>Save it for later:</strong> You don't have to use a star right away. Your stars appear next to your name in the status bar at the top.</li>
+            <li><strong>Activate it:</strong> Select <span class="gold-text">your own name</span> in the status bar. In the menu, choose to use a Gold Star and activate Star Power.</li>
+            <li><strong>Game settings:</strong> The person starting the game controls how stars work:
+                <ul>
+                    <li><strong>Chance (1–10%):</strong> Choose how often the game awards stars when a new card is drawn.</li>
+                    <li><strong>Timer:</strong> Set how long a star lasts, from 1 to 5 minutes.</li>
+                    <li><strong>Bonus stars:</strong> If manual stars are enabled, you can reward a player who did something especially well.</li>
+                </ul>
+            </li>
+        </ul>
+
+        <!-- SAFETY SECTION AT THE END -->
+        <div class="warning-box" id="säkerhet">
+            <span class="warning-title">⚠️ Responsibility &amp; Safety (Important)</span>
+            <p><em>Dare Me</em> is intended only as a source of inspiration for consenting adults. You play and carry out any challenges entirely at your own risk.</p>
+            <p><strong>The developer accepts no responsibility</strong> for physical injury, emotional distress, legal consequences or harm to personal relationships that may arise from using this app. By playing, you confirm that:</p>
+            <ul>
+                <li>You're adults and are taking part voluntarily.</li>
+                <li>You take full responsibility for communicating and respecting your own and other people's boundaries.</li>
+                <li>You understand that the app's instructions are suggestions, never obligations.</li>
+                <li><span class="gold-text">You understand that you should be cautious with alcohol while playing.</span> Intoxication impairs judgement. It can lead you to do things or accept challenges you wouldn't choose when sober. Meaningful consent requires everyone involved to be fully able to make their own decisions.</li>
+            </ul>
+            <p><strong>Candle wax:</strong> Only use candles designed for body play and sold by adult retailers. Never use ordinary candles.</p>
+        </div>
+
+        <a href="index.html" class="btn-back">BACK TO THE GAME</a>
+    </template>
+    <script>
+        (() => {
+            let locale = 'sv';
+            try { if (localStorage.getItem('dareme_language_pilot') === 'en') locale = 'en'; } catch {}
+            if (locale !== 'en') return;
+            const template = document.getElementById('rules-english');
+            document.querySelector('.container').replaceChildren(template.content.cloneNode(true));
+            document.documentElement.lang = 'en';
+            document.title = 'Rules - Dare Me';
+        })();
+    </script>
 
 </body>
 </html>

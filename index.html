@@ -5,17 +5,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Dare Me</title>
-    
+
     <!-- FAVICON -->
     <link rel="icon" type="image/png" href="./dareme.png">
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="apple-touch-icon" href="./icon-192.jpg">
-    
+
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Dare Me">
     <meta name="theme-color" content="#0a0a0a">
-    
+
     <script type="importmap">
     {
       "imports": {
@@ -31,8 +31,8 @@
         :root {
             --bg: #0a0a0a;
             --gold: #d4af37;
-            --red: #b30000; 
-            --text: #eee; 
+            --red: #b30000;
+            --text: #eee;
             --panel: #111;
             --border: #333;
             --gold-soft: #e2bd4f;
@@ -49,14 +49,14 @@
 
         * { box-sizing: border-box; }
         html { overflow-anchor: none; scroll-behavior: auto; }
-        
-        body { 
-            background: var(--bg); 
-            color: var(--text); 
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-            text-align: center; 
-            padding: 0; 
-            margin: 0; 
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            padding: 0;
+            margin: 0;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -84,7 +84,7 @@
         }
 
         .logo-container {
-            width: 280px; 
+            width: 280px;
             height: 280px;
             margin: 10px auto 20px auto;
             display: flex;
@@ -122,7 +122,7 @@
         }
 
         h1 { color: var(--gold); letter-spacing: 3px; margin: 10px 0 30px 0; font-size: 2.2rem; }
-        
+
 
         .room-tag { color: #555; font-size: 0.8rem; text-transform: uppercase; margin-bottom: 20px; letter-spacing: 2px; }
         .room-code-display { color: var(--gold); font-weight: bold; font-size: 1.2rem; }
@@ -132,14 +132,14 @@
         .connection-status[data-status="offline"], .connection-status[data-status="error"] { color: #d08080; }
         .connection-status[data-status="local"] { display: none; }
 
-        .setup-container { 
-            background: var(--panel); padding: 25px; border-radius: 20px; border: 1px solid var(--border); 
+        .setup-container {
+            background: var(--panel); padding: 25px; border-radius: 20px; border: 1px solid var(--border);
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
             padding-bottom: 40px;
         }
 
-        input[type="text"], select { 
-            width: 100%; padding: 14px; margin: 8px 0 12px 0; border-radius: 12px; 
+        input[type="text"], select {
+            width: 100%; padding: 14px; margin: 8px 0 12px 0; border-radius: 12px;
             border: 1px solid #444; background: #000; color: #fff; box-sizing: border-box; font-size: 1rem; outline: none;
         }
 
@@ -167,8 +167,8 @@
 
         #bi-special-ui { display: none; grid-column: span 2; padding-top: 12px; border-top: 1px solid #222; margin-top: 5px; color: var(--red); font-weight: bold; }
 
-        .player-item { 
-            background: #1a1a1a; padding: 15px; margin: 12px 0; border-radius: 14px; 
+        .player-item {
+            background: #1a1a1a; padding: 15px; margin: 12px 0; border-radius: 14px;
             display: flex; justify-content: space-between; align-items: center; border-left: 5px solid var(--gold); text-align: left;
         }
         .player-info strong { display: block; font-size: 1.1rem; color: #fff; }
@@ -191,10 +191,10 @@
         .turn-help { color: #888; font-size: 0.8rem; line-height: 1.4; margin: -4px 0 12px; min-height: 1.2em; }
         #next-up-info { display: inline-block; color: #f0b429 !important; font-size: clamp(1rem, 2.2vw, 1.25rem) !important; letter-spacing: 0.04em; line-height: 1.25; }
 
-        .card-area { 
-            background: linear-gradient(145deg, #151515, #101010); border: 1px solid #2d2d2d; border-radius: 24px; 
-            padding: clamp(28px, 5vw, 50px) clamp(16px, 4vw, 25px); margin: 10px 0 30px 0; min-height: clamp(300px, 52vh, 520px); 
-            display: flex; flex-direction: column; align-items: center; justify-content: center; 
+        .card-area {
+            background: linear-gradient(145deg, #151515, #101010); border: 1px solid #2d2d2d; border-radius: 24px;
+            padding: clamp(28px, 5vw, 50px) clamp(16px, 4vw, 25px); margin: 10px 0 30px 0; min-height: clamp(300px, 52vh, 520px);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
             box-shadow: 0 18px 36px rgba(0,0,0,0.55); position: relative;
         }
         .star-power-active { border-color: var(--gold) !important; box-shadow: 0 0 50px rgba(212,175,55,0.4) !important; }
@@ -212,7 +212,7 @@
         .saved-card-delete { color: #c88; }
         @keyframes cardDeal { from { opacity: 0; transform: translateY(8px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
         .gold-name { color: var(--gold); text-shadow: 0 0 15px rgba(212,175,55,0.5); }
-        
+
         #timer-display { font-size: 4.5rem; color: var(--gold); font-weight: 900; margin-top: 25px; display: none; }
         #notif-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 3000; }
         #level-banner { position: fixed; top: 18px; left: 50%; transform: translate(-50%, -18px); width: min(92vw, 520px); padding: 16px 20px; border: 1px solid var(--gold); border-radius: 14px; background: rgba(17,17,17,0.97); color: var(--gold); font-weight: 900; letter-spacing: 0.08em; text-align: center; box-shadow: 0 10px 28px rgba(0,0,0,0.45), 0 0 24px rgba(212,175,55,0.25); opacity: 0; pointer-events: none; z-index: 3500; transition: opacity 0.25s ease, transform 0.25s ease; }
@@ -233,10 +233,10 @@
             .modal-box .btn { padding: 14px; margin-bottom: 8px; font-size: 0.95rem; }
         }
 
-        .btn { 
-            width: 100%; padding: 20px; border-radius: 15px; border: none; 
-            font-weight: 800; cursor: pointer; text-transform: uppercase; 
-            letter-spacing: 1px; margin-bottom: 12px; transition: transform 0.15s ease, opacity 0.2s, box-shadow 0.2s ease, background-color 0.2s ease; 
+        .btn {
+            width: 100%; padding: 20px; border-radius: 15px; border: none;
+            font-weight: 800; cursor: pointer; text-transform: uppercase;
+            letter-spacing: 1px; margin-bottom: 12px; transition: transform 0.15s ease, opacity 0.2s, box-shadow 0.2s ease, background-color 0.2s ease;
             font-size: 1.05rem; box-sizing: border-box;
         }
         .btn.card-tool-btn { width: auto; flex: 0 0 auto; }
@@ -282,21 +282,21 @@
         }
 
         .loading-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 9999; color: var(--gold); font-weight: bold; text-transform: uppercase; }
-        
+
         .host-only { display: none; }
         .is-host .host-only { display: block; }
         .guest-only { display: none; }
         .is-guest .guest-only { display: block; }
 
         .btn-reset-danger {
-            background: #1a1111; 
-            color: #666; 
-            border: 1px solid #300; 
-            font-size: 0.75rem; 
-            padding: 12px; 
-            margin: 50px auto 20px auto; 
-            width: auto; 
-            min-width: 220px; 
+            background: #1a1111;
+            color: #666;
+            border: 1px solid #300;
+            font-size: 0.75rem;
+            padding: 12px;
+            margin: 50px auto 20px auto;
+            width: auto;
+            min-width: 220px;
             display: block;
             cursor: pointer;
             border-radius: 10px;
@@ -577,7 +577,15 @@
             font-weight: 800;
             display: none;
         }
-    </style>
+
+    body.app-shell .lobby-mode-setting {flex-wrap:wrap;}
+    body.app-shell .lobby-mode-setting .pilot-language-inline {width:auto;margin:0 0 0 auto;padding:6px 12px;min-height:34px;font-size:.75rem;white-space:nowrap;}
+    @media (max-width:620px) {
+        body.app-shell #lobby-page .lobby-mode-setting {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;}
+        body.app-shell .lobby-mode-setting label {grid-column:1 / -1;}
+        body.app-shell #lobby-page .lobby-mode-setting select {min-width:0;width:100% !important;margin:0 !important;align-self:center;}
+    }
+</style>
     <style>
         /* Kompaktare snabbknappar i lobby */
         .environment-actions .btn { padding: 6px 10px; font-size: 0.68rem; }
@@ -595,12 +603,14 @@
         </div>
         <h1>Dare Me</h1>
         <div class="setup-container">
+
             <div class="start-intro">
                 <h2>Välkommen till Dare Me</h2>
                 <p>Ett förföriskt spel av lust och gränser.<br>Bakom varje kort döljer sig mer än bara en befallning.</p>
                 <p>Du kommer att frestas. Du kommer att kapitulera. Du kommer att lyda.</p>
                 <p class="start-intro-highlight">Dare Me är inte bara ett spel. Det är begär, som väntar på att packas upp.</p>
             </div>
+            <button type="button" class="btn btn-architect" data-language-pilot aria-label="Byt språk / Change language">🇸🇪 SV / 🇬🇧 EN</button>
             <button class="btn btn-start" onclick="initLocalGame()">SPELA</button>
             <a class="btn btn-architect" href="./architect.html" target="_blank" rel="noopener">ÖPPNA DARE-ARKITEKTEN</a>
             <a class="btn btn-architect" href="./trutharchitect.html" target="_blank" rel="noopener">ÖPPNA TRUTH-ARKITEKTEN</a>
@@ -627,14 +637,14 @@
         <div class="modal-box">
             <h3 id="modal-player-name" style="color:var(--gold); margin-top:0; text-transform:uppercase;">INFO</h3>
             <div id="modal-star-info" style="margin-bottom: 25px; color:#888;">
-                <span id="modal-msg-text">Meddelande...</span> 
+                <span id="modal-msg-text">Meddelande...</span>
                 <span id="modal-star-count" style="color:var(--gold)"></span>
             </div>
-            
+
             <button class="btn btn-next" id="btn-use-star" onclick="activateStarPower()">ANVÄND GULDSTJÄRNA ⭐</button>
             <button class="btn btn-add host-only" id="manual-star-btn" onclick="manualAddStar()">GE EN BONUS-STJÄRNA 🎁</button>
             <button class="btn" id="btn-confirm-yes" onclick="confirmReset()">JA, RADERA ALLT</button>
-            
+
             <button class="btn btn-back" id="btn-modal-close" onclick="closeModal()" style="margin-top:10px;">AVBRYT</button>
         </div>
     </div>
@@ -647,6 +657,7 @@
                 <div class="small-logo">
                     <img src="dareme.png" alt="Dare Me Logo">
                 </div>
+
                 <div id="room-info" class="room-tag">LOKALT SPEL</div>
                 <div id="connection-status" class="connection-status" data-status="local" aria-live="polite">LOKALT SPEL</div>
             </aside>
@@ -666,6 +677,7 @@
                             <option value="truth">Truth</option>
                             <option value="truth_or_dare">Truth or Dare</option>
                         </select>
+                        <button type="button" class="btn btn-rules pilot-language-inline" data-language-pilot aria-label="Byt språk / Change language">🇸🇪 SV / 🇬🇧 EN</button>
                     </div>
                         <label class="veto-option lobby-manual-stars"><input type="checkbox" id="setting-manual-stars" onchange="toggleManualStars()"> Manuella stjärnor</label>
                         <div class="veto-option lobby-setting-select">
@@ -838,7 +850,7 @@
                     <button class="btn btn-back" onclick="openGameChooser()">SPELVAL</button>
                 </div>
             </div>
-            
+
             <button class="btn btn-reset-danger" onclick="requestReset()">Nollställ allt / Byt roll</button>
                 </div>
             </div>
@@ -880,6 +892,7 @@
             <button class="btn btn-next" id="btn-next-card" onclick="generateTurn()">NÄSTA KORT</button>
             <button class="btn btn-rules" id="btn-complete-card" onclick="completeCard()" disabled>KLAR ✓</button>
             <button class="btn btn-rules" id="btn-skip-card" style="margin-bottom: 25px;" onclick="skipCard()">BYT KORT 🔄</button>
+            <button class="btn btn-rules host-only" id="btn-pass-turn" type="button" onclick="passBlockedTurn()" style="display:none">HOPPA ÖVER TUREN</button>
             <button class="btn btn-lvl-up host-only" id="btn-pause-game" onclick="togglePause()">PAUS ⏸</button>
             <button class="btn btn-lvl-up guest-only" id="btn-request-pause" onclick="requestPause()">BEGÄR PAUS ⏸</button>
             <button class="btn btn-lvl-up host-only" id="lvl-up-btn" onclick="advanceLevel()">HÖJ STÄMNINGEN 🔥</button>
@@ -888,6 +901,7 @@
     </div>
 
 <script type="module">
+    import { tr, language, syncLanguageUi } from "./language-pilot.js";
     let initializeApp, getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken;
     let getFirestore, doc, setDoc, getDoc, onSnapshot, deleteDoc, collection, addDoc, writeBatch;
     let app = null;
@@ -924,9 +938,9 @@
     }
 
     const SINGLE_DEVICE_BETA = true;
-    let allDares = {}; 
-    let tempStars = 0; 
-    
+    let allDares = {};
+    let tempStars = 0;
+
     let state = {
         introSeen: true,
         modeSelected: false,
@@ -950,8 +964,12 @@
         currentCardTemplate: "",
         currentTask: "TRYCK FÖR KORT",
         awaitingCompletion: false,
+        blockedTurn: false,
+        starPowerTask: null,
+        currentFavoriteId: null,
         timer: null,
         timerEndsAt: null,
+        timerPausedRemainingMs: null,
         isPlaying: false,
         gamePaused: false,
         roomCode: null,
@@ -1009,6 +1027,11 @@
         return Number.isInteger(value) || /^\d+$/.test(String(value));
     }
 
+    function isTruthLevelId(value) {
+        const id = String(value);
+        return /^truth(?:[2-4])?$/.test(id) || allDares[id]?.kind === 'truth';
+    }
+
     function customDeckLevel(deck) {
         const difficulty = String(deck?.difficulty || '');
         const chiliLevel = (difficulty.match(/🌶️/gu) || []).length;
@@ -1021,9 +1044,34 @@
         const selected = new Set((state.selectedLevels || []).filter(isBuiltInLevelId).map(Number));
         const selectedCustomIds = new Set((state.selectedLevels || []).filter(level => String(level).startsWith('custom:')));
         (Array.isArray(state.customDecks) ? state.customDecks : []).forEach(deck => {
-            if (selectedCustomIds.has(deck.id)) selected.add(customDeckLevel(deck));
+            if (deck.kind !== 'truth' && selectedCustomIds.has(deck.id)) selected.add(customDeckLevel(deck));
         });
         return Array.from(selected).sort((a, b) => a - b);
+    }
+
+    function truthSourceLevel(id) {
+        if (id === "truth") return 1;
+        if (/^truth[2-4]$/.test(String(id))) return Number(String(id).slice(-1));
+        const deck = allDares[id];
+        const bubbles = (String(deck?.difficulty || "").match(/💬/gu) || []).length;
+        return bubbles ? Math.min(bubbles, 4) : customDeckLevel(deck);
+    }
+
+    function getProgressionLevels() {
+        const dareLevels = getSelectedDareLevels();
+        if (state.gameMode === "dare") return dareLevels;
+        const truthLevels = (state.selectedLevels || []).filter(isTruthLevelId).map(truthSourceLevel);
+        const levels = state.gameMode === "truth" ? truthLevels : [...dareLevels, ...truthLevels];
+        return [...new Set(levels)].sort((a,b) => a-b);
+    }
+
+    function getProgressionIndex(levels) {
+        const idx = Math.max(0, Number(state.activeLevelIdx) || 0);
+        if (state.gameMode === "truth_or_dare" && !state.mixedLevelProgression) {
+            const previousLevel = getSelectedDareLevels()[idx];
+            if (previousLevel != null) return Math.max(0, levels.indexOf(previousLevel));
+        }
+        return Math.min(idx, Math.max(levels.length - 1, 0));
     }
 
     function getDareCardsForLevel(levelId) {
@@ -1035,7 +1083,7 @@
         }
         const selectedCustomIds = new Set((state.selectedLevels || []).filter(level => String(level).startsWith('custom:')));
         (Array.isArray(state.customDecks) ? state.customDecks : []).forEach(deck => {
-            if (!selectedCustomIds.has(deck.id) || customDeckLevel(deck) !== Number(levelId)) return;
+            if (deck.kind === 'truth' || !selectedCustomIds.has(deck.id) || customDeckLevel(deck) !== Number(levelId)) return;
             deck.dares.forEach((dare, dareIndex) => cards.push({ dare, sourceId: deck.id, dareIndex }));
         });
         return cards;
@@ -1043,13 +1091,24 @@
 
     function normalizeCustomDeck(deck) {
         if (!deck || typeof deck !== 'object' || !Array.isArray(deck.dares)) return null;
+        const ids = new Set();
+        const kind = deck.kind === 'truth' || deck.kind === 'dare' ? deck.kind
+            : String(deck.difficulty || '').trimStart().startsWith('💬') ? 'truth' : 'dare';
         const dares = deck.dares
             .filter(card => card && typeof card.text === 'string' && card.text.trim())
-            .map(card => {
+            .map((card, index) => {
+                let id = typeof card.id === 'string' && /^[a-z0-9_-]{1,80}$/i.test(card.id) ? card.id : 'legacy-' + index;
+                if (ids.has(id)) id = 'legacy-' + index;
+                while (ids.has(id)) id += '-x';
+                ids.add(id);
                 const normalized = {
-                    text: card.text.trim().slice(0, 1500),
+                    id,
+                    ...(['sv', 'en'].includes(card.language) ? { language: card.language } : {}),
+                    text: card.text.trim().slice(0, 1500).replace(/\[(ACTIVE|TARGETS?|PARTNER|HEN|HENS|SUBJECT)\]/gi, token => token.toUpperCase()),
                     tags: Array.isArray(card.tags) ? card.tags.filter(tag => typeof tag === 'string').slice(0, 30) : [],
                     equipmentAlternatives: Array.isArray(card.equipmentAlternatives) ? card.equipmentAlternatives.filter(group => Array.isArray(group) && group.every(item => typeof item === 'string')).slice(0, 10) : [],
+                    ...(card.tagOverrides && typeof card.tagOverrides === 'object' && !Array.isArray(card.tagOverrides)
+                        ? { tagOverrides: Object.fromEntries(Object.entries(card.tagOverrides).filter(([tag, value]) => /^[a-z0-9_]+$/.test(tag) && typeof value === 'boolean').slice(0, 60)) } : {}),
                     ...(Number.isInteger(card.minPlayers) ? { minPlayers: card.minPlayers } : {}),
                     ...(typeof card.answererGender === 'string' ? { answererGender: card.answererGender } : {}),
                     ...(Array.isArray(card.sexualPairs) ? { sexualPairs: card.sexualPairs } : {}),
@@ -1059,24 +1118,19 @@
                 };
                 // Komplettera saknade funktionstaggar från synonymregistret.
                 // Korttexten och befintliga taggar lämnas oförändrade.
-                if (typeof detectedCardTags === 'function') {
+                if (kind === 'dare' && typeof detectedCardTags === 'function') {
                     normalized.tags = [...new Set(detectedCardTags(normalized))].slice(0, 30);
                 }
                 return normalized;
             });
-        const uniqueTexts = new Set();
-        const uniqueDares = dares.filter(card => {
-            const key = card.text.trim().toLocaleLowerCase('sv-SE');
-            if (uniqueTexts.has(key)) return false;
-            uniqueTexts.add(key);
-            return true;
-        });
-        if (!uniqueDares.length) return null;
+
+        if (!dares.length) return null;
         return {
-            id: typeof deck.id === 'string' && deck.id.startsWith('custom:') ? deck.id : `custom:${crypto.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`}`,
+            id: typeof deck.id === 'string' && /^custom:[A-Za-z0-9_-]+$/.test(deck.id) ? deck.id : `custom:${crypto.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`}`,
+            kind,
             name: String(deck.name || 'Egen kortlek').trim().slice(0, 80) || 'Egen kortlek',
             difficulty: String(deck.difficulty || '🌶️ Egen kortlek').trim().slice(0, 40),
-            dares: uniqueDares
+            dares
         };
     }
 
@@ -1113,7 +1167,7 @@
 
     function hydrateCustomDares(decks = state.customDecks) {
         normalizeCustomDecks(decks).forEach(deck => {
-            allDares[deck.id] = { name: deck.name, difficulty: deck.difficulty, dares: deck.dares };
+            allDares[deck.id] = { kind: deck.kind, name: deck.name, difficulty: deck.difficulty, dares: deck.dares };
         });
     }
 
@@ -1124,8 +1178,8 @@
         list.innerHTML = decks.length ? decks.map(deck => `
             <div class="custom-deck-item">
                 <span>${escapeHtml(deck.name)} <small>(${deck.dares.length} kort)</small></span>
-                <button class="custom-deck-remove" type="button" onclick="removeCustomDeck('${escapeHtml(deck.id)}')">TA BORT</button>
-            </div>`).join('') : '<div class="custom-deck-empty">Inga egna kortlekar tillagda.</div>';
+                <button class="custom-deck-remove" type="button" onclick="removeCustomDeck('${escapeHtml(deck.id)}')">${tr('TA BORT')}</button>
+            </div>`).join('') : '<div class="custom-deck-empty">' + tr('Inga egna kortlekar tillagda.') + '</div>';
     }
 
     async function scanForLevels() {
@@ -1142,7 +1196,7 @@
             const deck = normalizeCustomDecks(state.sharedDecks).find(item => item.id === deckId);
             if (!deck) return;
             const filename = 'Dare Me - ' + (deck.name.replace(/[\\/:*?"<>|]/g, '').trim() || 'Egen kortlek') + '.json';
-            const data = JSON.stringify({ name: deck.name, difficulty: deck.difficulty, dares: deck.dares }, null, 2);
+            const data = JSON.stringify({ kind: deck.kind, name: deck.name, difficulty: deck.difficulty, dares: deck.dares }, null, 2);
             if (window.showSaveFilePicker) {
                 try {
                     const handle = await window.showSaveFilePicker({ suggestedName: filename, types: [{ description: 'Dare Me-kortlek', accept: { 'application/json': ['.json'] } }] });
@@ -1170,6 +1224,7 @@
             if (!file || !user || !db) return;
             try {
                 const deck = await readDeckFile(file);
+                if (!deck) return;
                 await addDoc(collection(db, 'guestDeckSubmissions'), {
                     deck: { name: deck.name, difficulty: deck.difficulty, dares: deck.dares },
                     fileName: file.name.slice(0, 120),
@@ -1183,16 +1238,18 @@
             }
         };
         const grid = document.getElementById('level-selection-grid');
-        try {
-            const truthResponse = await fetch('truth1.json');
-            if (truthResponse.ok) allDares.truth = await truthResponse.json();
-            const truth2Response = await fetch('truth2.json');
-            if (truth2Response.ok) allDares.truth2 = await truth2Response.json();
-            const truth3Response = await fetch('truth3.json');
-            if (truth3Response.ok) allDares.truth3 = await truth3Response.json();
-            const truth4Response = await fetch('truth4.json');
-            if (truth4Response.ok) allDares.truth4 = await truth4Response.json();
-        } catch (e) { console.warn('Kunde inte läsa Truth-nivåerna.', e); }
+        const missingTruthFiles = (await Promise.all(['truth', 'truth2', 'truth3', 'truth4'].map(async (id, index) => {
+            try {
+                const response = await fetch('truth' + (index + 1) + '.json');
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                const deck = await response.json();
+                if (!Array.isArray(deck?.dares) || !deck.dares.length || deck.dares.some(card => typeof card?.text !== 'string' || !card.text.trim())) throw new Error('Invalid Truth deck');
+                allDares[id] = deck;
+                return null;
+            } catch (error) {
+                return allDares[id] ? null : index + 1;
+            }
+        }))).filter(Boolean);
         window.shareAllCustomDecks = async () => {
             if (!isHost || !state.customDecks.length) return showLobbyWarning('Lägg till en egen kortlek först.');
             state.sharedDecks = normalizeCustomDecks(state.customDecks);
@@ -1207,27 +1264,27 @@
         };
         const statusText = document.getElementById('lvl-scanner-status');
         if (!grid) return;
-        
+
         let foundCount = 0;
         let htmlBuffer = "";
         if (allDares.truth) {
             const truthChecked = state.selectedLevels.includes('truth') ? 'checked' : '';
-            htmlBuffer += `<label class="veto-option truth-level-option"><input type="checkbox" class="lvl-cb" value="truth" ${truthChecked} onchange="toggleLevelSelection()"> 💬 Truth – Sanning</label>`;
+            htmlBuffer += `<label class="veto-option truth-level-option"><input type="checkbox" class="lvl-cb" value="truth" ${truthChecked} onchange="toggleLevelSelection()"> 💬 <span data-pilot-level="Truth – Sanning">Truth – Sanning</span></label>`;
             foundCount++;
         }
         if (allDares.truth2) {
             const truth2Checked = state.selectedLevels.includes('truth2') ? 'checked' : '';
-            htmlBuffer += `<label class="veto-option truth-level-option"><input type="checkbox" class="lvl-cb" value="truth2" ${truth2Checked} onchange="toggleLevelSelection()"> 💬💬 Truth – Nivå 2: Warm</label>`;
+            htmlBuffer += `<label class="veto-option truth-level-option"><input type="checkbox" class="lvl-cb" value="truth2" ${truth2Checked} onchange="toggleLevelSelection()"> 💬💬 <span data-pilot-level="Truth – Nivå 2: Warm">Truth – Nivå 2: Warm</span></label>`;
             foundCount++;
         }
         if (allDares.truth3) {
             const checked = state.selectedLevels.includes('truth3') ? 'checked' : '';
-            htmlBuffer += `<label class="veto-option truth-level-option"><input type="checkbox" class="lvl-cb" value="truth3" ${checked} onchange="toggleLevelSelection()"> 💬💬💬 Truth – Nivå 3: Hard</label>`;
+            htmlBuffer += `<label class="veto-option truth-level-option"><input type="checkbox" class="lvl-cb" value="truth3" ${checked} onchange="toggleLevelSelection()"> 💬💬💬 <span data-pilot-level="Truth – Nivå 3: Hard">Truth – Nivå 3: Hard</span></label>`;
             foundCount++;
         }
         if (allDares.truth4) {
             const checked = state.selectedLevels.includes('truth4') ? 'checked' : '';
-            htmlBuffer += `<label class="veto-option truth-level-option"><input type="checkbox" class="lvl-cb" value="truth4" ${checked} onchange="toggleLevelSelection()"> 💬💬💬💬 Truth – Nivå 4: Extreme</label>`;
+            htmlBuffer += `<label class="veto-option truth-level-option"><input type="checkbox" class="lvl-cb" value="truth4" ${checked} onchange="toggleLevelSelection()"> 💬💬💬💬 <span data-pilot-level="Truth – Nivå 4: Extreme">Truth – Nivå 4: Extreme</span></label>`;
             foundCount++;
         }
 
@@ -1238,7 +1295,7 @@
                     const data = await res.json();
                     allDares[i] = data;
                     const isChecked = state.selectedLevels.includes(i) ? 'checked' : '';
-                    htmlBuffer += `<label class="veto-option dare-level-option"><input type="checkbox" class="lvl-cb" value="${i}" ${isChecked} onchange="toggleLevelSelection()"> ${escapeHtml(data.difficulty || '🌶️')} ${escapeHtml(data.name || 'Nivå ' + i)}</label>`;
+                    htmlBuffer += `<label class="veto-option dare-level-option"><input type="checkbox" class="lvl-cb" value="${i}" ${isChecked} onchange="toggleLevelSelection()"> ${escapeHtml(data.difficulty || '🌶️')} <span data-pilot-level="${escapeHtml(data.name || ('Nivå ' + i))}">${escapeHtml(tr(data.name || ('Nivå ' + i)))}</span></label>`;
                     foundCount++;
                 }
             } catch (e) { console.warn(`Kunde inte läsa in level${i}.json.`, e); }
@@ -1248,15 +1305,19 @@
         hydrateCustomDares();
         state.customDecks.forEach(deck => {
             const isChecked = state.selectedLevels.includes(deck.id) ? 'checked' : '';
-            htmlBuffer += `<label class="veto-option dare-level-option"><input type="checkbox" class="lvl-cb" value="${escapeHtml(deck.id)}" ${isChecked} onchange="toggleLevelSelection()"> ${escapeHtml(deck.difficulty)} ${escapeHtml(deck.name)} <small style="color:#777;">(egen kortlek, ${deck.dares.length} kort)</small></label>`;
+            htmlBuffer += `<label class="veto-option ${deck.kind}-level-option"><input type="checkbox" class="lvl-cb" value="${escapeHtml(deck.id)}" ${isChecked} onchange="toggleLevelSelection()"> ${escapeHtml(deck.difficulty)} ${escapeHtml(deck.name)} <small style="color:#777;"><span data-pilot-level="(egen kortlek,">${tr('(egen kortlek,')}</span> ${deck.dares.length} <span data-pilot-level="kort)">${tr('kort)')}</span></small></label>`;
             foundCount++;
         });
 
-        if (foundCount > 0) {
+        if (missingTruthFiles.length) {
+            htmlBuffer += '<small class="truth-level-option" role="status"><span data-pilot-level="Truth-nivåer kunde inte läsas:">' + tr('Truth-nivåer kunde inte läsas:') + '</span> ' + missingTruthFiles.join(', ') + '</small>';
+        }
+        if (foundCount > 0 || missingTruthFiles.length) {
             grid.innerHTML = htmlBuffer;
             applyLevelModeVisibility();
+            syncLanguageUi();
         } else {
-            if (statusText) statusText.innerText = "Inga nivå-filer hittades.";
+            if (statusText) statusText.innerText = tr("Inga nivå-filer hittades.");
         }
         renderCustomDeckList();
     }
@@ -1291,17 +1352,32 @@
         const vetoGuidance = document.getElementById('player-veto-guidance');
         if (vetoGuidance) {
             vetoGuidance.textContent = modeKnown
-                ? 'Välj veto för spelaren ovan. Valen sparas separat när du trycker LÄGG TILL MIG.'
-                : 'Välj spelläge under Spelinställningar & nivåer först. Då visas rätt personliga vetolista.';
+                ? tr('Välj veto för spelaren ovan. Valen sparas separat när du trycker LÄGG TILL MIG.')
+                : tr('Välj spelläge under Spelinställningar & nivåer först. Då visas rätt personliga vetolista.');
         }
     }
 
     async function readDeckFile(file) {
         const text = await file.text();
         const parsed = JSON.parse(text);
-        const deck = normalizeCustomDeck(parsed);
-        if (!deck) throw new Error('Filen saknar en giltig kortlek.');
-        return deck;
+        if (!parsed || !Array.isArray(parsed.dares) || !parsed.dares.some(card => typeof card?.text === 'string' && card.text.trim())) {
+            throw new Error('Filen saknar en giltig kortlek.');
+        }
+        let kind = parsed.kind;
+        if (kind !== 'truth' && kind !== 'dare') {
+            if (kind != null) throw new Error('Filens kortlekstyp känns inte igen.');
+            const suggestedKind = String(parsed.difficulty || '').startsWith('💬') ? 'Truth'
+                : state.gameMode === 'truth' ? 'Truth' : 'Dare';
+            const label = parsed.name || file.name;
+            const promptText = language() === 'en'
+                ? 'The older deck “' + label + '” has no type. Enter Truth or Dare.'
+                : 'Den äldre kortleken ”' + label + '” saknar typ. Skriv Truth eller Dare.';
+            const answer = window.prompt(promptText, suggestedKind);
+            if (answer === null) return null;
+            kind = answer.trim().toLowerCase();
+            if (kind !== 'truth' && kind !== 'dare') throw new Error('Välj Truth eller Dare för den äldre kortleken.');
+        }
+        return normalizeCustomDeck({ ...parsed, kind });
     }
 
     window.importCustomDecks = async (event) => {
@@ -1309,7 +1385,12 @@
         const files = Array.from(event.target.files || []);
         if (!files.length) return;
         try {
-            const imported = await Promise.all(files.map(readDeckFile));
+            const imported = [];
+            for (const file of files) {
+                const deck = await readDeckFile(file);
+                if (deck) imported.push(deck);
+            }
+            if (!imported.length) return;
             const nextDecks = normalizeCustomDecks([...(state.customDecks || []), ...imported]);
             const payloadSize = new Blob([JSON.stringify(nextDecks)]).size;
             if (payloadSize > 700000) throw new Error('De egna kortlekarna är för stora för att delas säkert i ett rum. Lägg till färre eller mindre kortlekar.');
@@ -1318,7 +1399,9 @@
             await scanForLevels();
             saveLocal();
             if (state.roomCode) await updateCloud();
-            showLobbyWarning(`${imported.length} egen ${imported.length === 1 ? 'kortlek lades' : 'kortlekar lades'} till.`, 'OK');
+            showLobbyWarning(language() === 'en'
+                ? imported.length + (imported.length === 1 ? ' custom deck imported.' : ' custom decks imported.')
+                : `${imported.length} egen ${imported.length === 1 ? 'kortlek lades' : 'kortlekar lades'} till.`, 'OK');
         } catch (error) {
             console.warn('Kunde inte läsa egen kortlek.', error);
             showLobbyWarning(error.message || 'Kunde inte öppna kortleken.');
@@ -1331,7 +1414,7 @@
         if (!isHost) return;
         const deck = state.customDecks.find(item => item.id === deckId);
         if (!deck) return;
-        if (!confirm(`Ta bort "${deck.name}" från den här spelrundan?`)) return;
+        if (!confirm(language() === 'en' ? `Remove "${deck.name}" from this game?` : `Ta bort "${deck.name}" från den här spelrundan?`)) return;
         state.customDecks = state.customDecks.filter(item => item.id !== deckId);
         state.selectedLevels = state.selectedLevels.filter(id => id !== deckId);
         delete allDares[deckId];
@@ -1352,28 +1435,28 @@
     }
 
     function showLevel4Notice() {
-        document.getElementById('modal-player-name').innerText = 'NIVÅ 4 - EXTREME ÄR VALD';
+        document.getElementById('modal-player-name').innerText = tr('NIVÅ 4 - EXTREME ÄR VALD');
         document.getElementById('modal-msg-text').innerHTML = `
             <div class="level4-notice">
-                <strong>Är du inte säker på att du är redo för detta bör du kanske inte spela denna nivå.</strong>
+                <strong>${tr("Är du inte säker på att du är redo för detta bör du kanske inte spela denna nivå.")}</strong>
                 <br><br>
-                Detta är en betydligt hetare och mer intensiv spelrunda än de tidigare nivåerna. Nivån kan innehålla moment med:
+                ${tr("Detta är en betydligt hetare och mer intensiv spelrunda än de tidigare nivåerna. Nivån kan innehålla moment med:")}
                 <ul>
-                    <li>hårdare dominans och underkastelse</li>
-                    <li>bondage, ögonbindel och kontroll</li>
-                    <li>smisk, impact och andra smärtinslag</li>
-                    <li>oralsex, onani, penetration och sexleksaker</li>
-                    <li>sperma, wet, spruta, svälja och stearin</li>
-                    <li>nakenhet, förnedring och gruppmoment</li>
+                    <li>${tr("hårdare dominans och underkastelse")}</li>
+                    <li>${tr("bondage, ögonbindel och kontroll")}</li>
+                    <li>${tr("smisk, impact och andra smärtinslag")}</li>
+                    <li>${tr("oralsex, onani, penetration och sexleksaker")}</li>
+                    <li>${tr("sperma, wet, spruta, svälja och stearin")}</li>
+                    <li>${tr("nakenhet, förnedring och gruppmoment")}</li>
                 </ul>
                 <br>
-                I veto-listan kan var och en kryssa i allt som personen inte vill vara med om. Då väljs inga kort med de markerade momenten.
+                ${tr("I veto-listan kan var och en kryssa i allt som personen inte vill vara med om. Då väljs inga kort med de markerade momenten.")}
             </div>`;
         document.getElementById('modal-star-count').innerText = '';
         document.getElementById('btn-use-star').style.display = 'none';
         document.getElementById('manual-star-btn').style.display = 'none';
         document.getElementById('btn-confirm-yes').style.display = 'none';
-        document.getElementById('btn-modal-close').innerText = 'JAG FÖRSTÅR';
+        document.getElementById('btn-modal-close').innerText = tr('JAG FÖRSTÅR');
         document.getElementById('modal-overlay').style.display = 'flex';
     }
 
@@ -1473,9 +1556,9 @@
     function showStarNotif(name) {
         document.getElementById('notif-player-name').innerText = name;
         document.getElementById('notif-overlay').style.display = 'flex';
-        setTimeout(() => { 
+        setTimeout(() => {
             const overlay = document.getElementById('notif-overlay');
-            if(overlay) overlay.style.display='none'; 
+            if(overlay) overlay.style.display='none';
         }, 4000);
     }
 
@@ -1524,6 +1607,7 @@
             awaitingCompletion: false,
             timer: null,
             timerEndsAt: null,
+            timerPausedRemainingMs: null,
             cardsSinceLevelUp: 0,
             usedDareKeys: [],
             cardHistory: [],
@@ -1707,7 +1791,7 @@
             } else if (action.type === 'pauseRequest' && action.playerUid) {
                 const playerExists = state.players.some(p => p.id === action.playerId && p.uid === action.playerUid);
                 if (playerExists && !state.gamePaused) {
-                    state.gamePaused = true;
+                    setGamePaused(true);
                     updateCloud(); saveLocal(); applyStateToUI();
                 }
             }
@@ -1724,8 +1808,8 @@
     let cardTimerInterval = null;
     let cardTimerPaused = false;
     let cardTimerExpired = false;
-    let cardTimerAudioContext = null;
     let cardTimerSignalEnabled = false;
+    let cardTimerAudioContext = null;
     const cardTimerSoundPreferenceKey = 'dareme_card_timer_sound_enabled';
     const cardTimerSoundToggle = document.getElementById('card-timer-sound');
     if (cardTimerSoundToggle) {
@@ -1759,9 +1843,9 @@
             display.textContent = `${cardTimerPaused ? 'PAUSAD · ' : ''}${Math.floor(totalSeconds / 60)}:${String(totalSeconds % 60).padStart(2, '0')}`;
         } else if (cardTimerExpired) {
             display.textContent = 'TIDEN ÄR UTE';
-            stopButton.textContent = 'STÄNG';
+            stopButton.textContent = tr('STÄNG');
         } else {
-            stopButton.textContent = 'AVBRYT';
+            stopButton.textContent = tr('AVBRYT');
         }
     }
 
@@ -1870,12 +1954,50 @@
         }, 4000);
     }
 
+    function getStarPowerTask() {
+        if (!state.starPowerTask) return null;
+        return '<span class="gold-name">' + escapeHtml(state.starPowerTask.name) + '</span>, ' + tr('DU HAR KONTROLLEN! Bestäm vad de andra ska göra.');
+    }
+
     function getFirstCardInstruction() {
         if (state.gameMode === 'truth_or_dare') {
             return 'VÄLJ TRUTH, SLUMPA ELLER DARE FÖR ATT DRA FÖRSTA KORTET.';
         }
         return 'TRYCK PÅ NÄSTA KORT FÖR ATT DRA FÖRSTA KORTET.';
     }
+
+    function activeCardDisplay() {
+        const translated = state.currentCardLanguage;
+        if (language() === "en" && translated?.key === state.currentCardKey && translated?.sv === state.currentTask) return translated.en;
+        if (language() === "en" && state.timer && state.currentTask.endsWith("DU HAR KONTROLLEN! Bestäm vad de andra ska göra.")) {
+            return state.currentTask.replace("DU HAR KONTROLLEN! Bestäm vad de andra ska göra.", "YOU ARE IN CONTROL! Decide what the others should do.");
+        }
+        return tr(state.currentTask);
+    }
+
+    document.addEventListener("dare-me-language", () => {
+        const card = document.getElementById("task-box");
+        if (state.isPlaying && card) card.innerHTML = sanitizeTaskHtml(getStarPowerTask() || (state.currentTask === "TRYCK FÖR KORT" ? tr(getFirstCardInstruction()) : activeCardDisplay()));
+        if (state.isPlaying) {
+            const next = state.players[state.currentPlayerIdx];
+            document.getElementById("next-up-info").textContent=tr("NÄSTA PÅ TUR:")+" "+(next?.name||"...");
+            document.getElementById("btn-pause-game").textContent=tr(state.gamePaused?"FORTSÄTT ▶":"PAUS ⏸");
+            updateGuestTurnControls();
+            updateFavoriteButton();
+        } else {
+            renderLobby();
+            if (editingPlayerId !== null) document.getElementById('player-submit-button').textContent = tr('SPARA ÄNDRING');
+            updateSetupGuidance();
+            updateSetupSummaries();
+            updateAutoLevelLabel(state.autoLevelUpCards);
+            applyLevelModeVisibility();
+            renderCustomDeckList();
+            const room = document.getElementById("room-info");
+            if (room && !state.roomCode) room.textContent=tr("LOKALT SPEL");
+        }
+        syncLanguageUi();
+        updateInstallButton();
+    });
 
     function applyStateToUI() {
         startTimerDisplayLoop();
@@ -1894,7 +2016,7 @@
         }
         isHost = state.isHost;
         const exitButton = document.getElementById('btn-exit-room');
-        if (exitButton) exitButton.innerText = isHost ? 'LOBBY / REDIGERA' : 'LÄMNA RUM';
+        if (exitButton) exitButton.innerText = tr(isHost ? 'LOBBY / REDIGERA' : 'LÄMNA RUM');
         const shareDecksButton = document.getElementById('share-custom-decks-btn');
         if (shareDecksButton) shareDecksButton.style.display = state.roomCode ? '' : 'none';
         const returnToLobbyButton = document.getElementById('return-to-lobby-btn');
@@ -1905,7 +2027,7 @@
             if (el) el.classList.remove('active');
         });
         document.body.className = isHost ? "app-shell is-host" : "app-shell is-guest";
-        
+
         // Both host and guest need this. The host chooses the game mode, but a
         // guest must immediately see the matching personal veto list.
         state.gameMode = normalizeGameMode(state.gameMode);
@@ -1942,35 +2064,36 @@
         } else if (state.isPlaying) {
             document.getElementById('game-page').classList.add('active');
             renderGameBar();
-            
+
             // LOGIK FÖR NÄSTA PÅ TUR (ÖVERST PÅ KORTET)
             const nextP = state.players[state.currentPlayerIdx];
             const nextUpEl = document.getElementById('next-up-info');
-            if (nextUpEl) nextUpEl.innerText = nextP ? `NÄSTA PÅ TUR: ${nextP.name}` : "NÄSTA PÅ TUR: ...";
+            if (nextUpEl) nextUpEl.innerText = tr('NÄSTA PÅ TUR:') + ' ' + (nextP?.name || '...');
 
             const taskBox = document.getElementById('task-box');
             taskBox.classList.remove('card-deal');
             void taskBox.offsetWidth;
-            const displayedTask = state.currentTask === 'TRYCK FÖR KORT'
-                ? getFirstCardInstruction()
-                : state.currentTask;
+            const displayedTask = getStarPowerTask() || (state.currentTask === 'TRYCK FÖR KORT'
+                ? tr(getFirstCardInstruction())
+                : activeCardDisplay());
             taskBox.innerHTML = sanitizeTaskHtml(displayedTask);
             taskBox.classList.add('card-deal');
             updateFavoriteButton();
             const pausedBanner = document.getElementById('game-paused-banner');
             if (pausedBanner) pausedBanner.style.display = state.gamePaused ? 'block' : 'none';
             const pauseButton = document.getElementById('btn-pause-game');
-            if (pauseButton) pauseButton.innerText = state.gamePaused ? 'FORTSÄTT ▶' : 'PAUS ⏸';
-            const dareLevels = getSelectedDareLevels();
-            const curLvlId = dareLevels[state.activeLevelIdx];
+            if (pauseButton) pauseButton.innerText = tr(state.gamePaused ? 'FORTSÄTT ▶' : 'PAUS ⏸');
+            const progressionLevels = getProgressionLevels();
+            const progressionIndex = getProgressionIndex(progressionLevels);
+            const curLvlId = progressionLevels[progressionIndex];
             if (lastRenderedLevelId === null) lastRenderedLevelId = curLvlId;
             else {
                 if (curLvlId === 4 && lastRenderedLevelId !== 4) showLevel4Banner();
                 lastRenderedLevelId = curLvlId;
             }
             const displayedSource = state.currentSourceId || curLvlId;
-            document.getElementById('current-lvl-text').innerText = allDares[displayedSource]?.name || (state.gameMode === 'truth' ? 'Truth' : `Nivå ${curLvlId || ''}`);
-            document.getElementById('lvl-up-btn').style.display = (isHost && state.gameMode !== 'truth' && state.activeLevelIdx < dareLevels.length - 1) ? 'block' : 'none';
+            document.getElementById('current-lvl-text').innerText = tr(allDares[displayedSource]?.name || '') || (state.gameMode === 'truth' ? 'Truth' : tr('Nivå') + ' ' + (curLvlId || ''));
+            document.getElementById('lvl-up-btn').style.display = (isHost && !getStarPowerTask() && !state.timer && progressionIndex < progressionLevels.length - 1) ? 'block' : 'none';
             const timerText = getTimerDisplayText();
             if (timerText) {
                 document.getElementById('timer-display').style.display = 'block';
@@ -1991,7 +2114,7 @@
         updateGuestTurnControls();
         updateSetupSummaries();
         const roomInfo = document.getElementById('room-info');
-        if (roomInfo) roomInfo.innerHTML = state.roomCode ? `RUMSKOD: <span class="room-code-display">${escapeHtml(state.roomCode)}</span>` : `LOKALT SPEL`;
+        if (roomInfo) roomInfo.innerHTML = state.roomCode ? `RUMSKOD: <span class="room-code-display">${escapeHtml(state.roomCode)}</span>` : tr('LOKALT SPEL');
         hideLoading();
     }
 
@@ -2000,17 +2123,21 @@
         const cardPlayer = state.players[(state.currentPlayerIdx - 1 + state.players.length) % state.players.length];
         const ownPlayer = participantPlayers.find(player => player.uid === user?.uid);
         const localCanContinue = SINGLE_DEVICE_BETA && !state.roomCode && !state.gamePaused;
-        const guestCanAct = (localCanContinue || !state.awaitingCompletion) && !state.gamePaused && (isHost || !state.roomCode || Boolean(ownPlayer && activePlayer &&
+        const starActive = Boolean(state.starPowerTask || state.timer || state.timerEndsAt || Number.isFinite(state.timerPausedRemainingMs));
+        const passButton = document.getElementById("btn-pass-turn");
+        passButton.textContent = tr("HOPPA ÖVER TUREN");
+        passButton.style.display = isHost && !state.roomCode && state.blockedTurn && !starActive && !state.gamePaused ? "" : "none";
+        const guestCanAct = !starActive && (localCanContinue || !state.awaitingCompletion) && !state.gamePaused && (isHost || !state.roomCode || Boolean(ownPlayer && activePlayer &&
             (activePlayer.id === ownPlayer.id || activePlayer.uid === ownPlayer.uid)));
         const nextButton = document.getElementById('btn-next-card');
         if (nextButton) nextButton.disabled = !guestCanAct;
         const skipButton = document.getElementById('btn-skip-card');
         const hasCurrentCard = state.currentTask !== 'TRYCK FÖR KORT';
         const guestOwnsCard = Boolean(ownPlayer && cardPlayer && (cardPlayer.id === ownPlayer.id || cardPlayer.uid === ownPlayer.uid));
-        const guestCanSkip = hasCurrentCard && state.awaitingCompletion && !state.gamePaused && (isHost || !state.roomCode || guestOwnsCard);
+        const guestCanSkip = !starActive && hasCurrentCard && state.awaitingCompletion && !state.gamePaused && (isHost || !state.roomCode || guestOwnsCard);
         if (skipButton) skipButton.disabled = !guestCanSkip;
         const completeButton = document.getElementById('btn-complete-card');
-        const guestCanComplete = state.awaitingCompletion && !state.gamePaused && (isHost || !state.roomCode || guestOwnsCard);
+        const guestCanComplete = !starActive && state.awaitingCompletion && !state.gamePaused && (isHost || !state.roomCode || guestOwnsCard);
         if (completeButton) {
             completeButton.style.display = SINGLE_DEVICE_BETA && !state.roomCode ? 'none' : '';
             completeButton.disabled = !guestCanComplete;
@@ -2025,12 +2152,12 @@
         if (pauseRequestButton) pauseRequestButton.disabled = Boolean(state.gamePaused || !ownPlayer);
         const turnHelp = document.getElementById('turn-help');
         if (turnHelp) {
-            if (state.gamePaused) turnHelp.innerText = isHost ? 'Spelet är pausat. Fortsätt när alla är redo.' : 'Spelet är pausat av värden.';
-            else if (state.awaitingCompletion && SINGLE_DEVICE_BETA && !state.roomCode) turnHelp.innerText = 'Kortet pågår – när ni är färdiga väljer nästa spelare nästa kort.';
-            else if (state.awaitingCompletion && isHost) turnHelp.innerText = 'Kortet pågår – tryck KLAR när uppdraget är färdigt.';
-            else if (guestCanAct) turnHelp.innerText = 'Det är din tur – välj nästa kort.';
-            else if (guestCanComplete) turnHelp.innerText = 'Det här är ditt kort – byt det eller tryck KLAR när du är färdig.';
-            else if (isHost) turnHelp.innerText = 'Värden styr kortdragningen och kan alltid gå vidare.';
+            if (state.gamePaused) turnHelp.innerText = tr(isHost ? 'Spelet är pausat. Fortsätt när alla är redo.' : 'Spelet är pausat av värden.');
+            else if (state.awaitingCompletion && SINGLE_DEVICE_BETA && !state.roomCode) turnHelp.innerText = tr("Kortet pågår – när ni är färdiga väljer nästa spelare nästa kort.");
+            else if (state.awaitingCompletion && isHost) turnHelp.innerText = tr("Kortet pågår – tryck KLAR när uppdraget är färdigt.");
+            else if (guestCanAct) turnHelp.innerText = tr("Det är din tur – välj nästa kort.");
+            else if (guestCanComplete) turnHelp.innerText = tr("Det här är ditt kort – byt det eller tryck KLAR när du är färdig.");
+            else if (isHost) turnHelp.innerText = tr("Värden styr kortdragningen och kan alltid gå vidare.");
             else turnHelp.innerText = activePlayer ? `Väntar på ${activePlayer.name}...` : 'Väntar på nästa tur...';
         }
         const guestHasPlayer = !isHost && state.roomCode && participantPlayers.some(player => player.uid === user?.uid);
@@ -2042,7 +2169,7 @@
     window.updateStarChanceSetting = () => { state.starChance = parseInt(document.getElementById('star-chance-setting').value); scheduleCloudUpdate(); saveLocal(); };
     function updateAutoLevelLabel(value) {
         const output = document.getElementById('auto-level-output');
-        if (output) output.textContent = Number(value) ? `${value} kort/spelare` : 'Av';
+        if (output) output.textContent = Number(value) ? `${value} ${tr('kort/spelare')}` : tr('Av');
         const slider = document.getElementById('auto-level-setting');
         if (slider) slider.style.setProperty('--level-progress', `${(Number(value) / 10) * 100}%`);
     }
@@ -2096,21 +2223,21 @@
                 .filter(cb => cb.closest('label')?.style.display !== 'none').length;
             const currentMode = normalizeGameMode(state.gameMode);
             settingsSummary.textContent = selectedLevels
-                ? `${modeNames[currentMode] || 'Välj spel'} · ${selectedLevels}`
-                : (modeNames[currentMode] || 'Välj spel');
+                ? `${modeNames[currentMode] || tr('Välj spel')} · ${selectedLevels}`
+                : (modeNames[currentMode] || tr('Välj spel'));
         }
         if (equipmentSummary) {
             const count = document.querySelectorAll('.environment-cb:checked').length;
-            equipmentSummary.textContent = count ? `${count} valda` : (state.equipmentConfirmed ? 'Inga' : 'Välj');
+            equipmentSummary.textContent = count ? `${count} ${tr('valda')}` : (state.equipmentConfirmed ? tr('Inga') : tr('Välj'));
         }
         if (vetoSummary) {
             const count = document.querySelectorAll('.veto-cb:checked').length;
-            vetoSummary.textContent = `${count} valda`;
+            vetoSummary.textContent = `${count} ${tr('valda')}`;
         }
         const truthVetoSummary = document.getElementById('truth-veto-summary');
         if (truthVetoSummary) {
             const count = document.querySelectorAll('.truth-veto-cb:checked').length;
-            truthVetoSummary.textContent = `${count} valda`;
+            truthVetoSummary.textContent = `${count} ${tr('valda')}`;
         }
     }
     document.getElementById('lobby-page')?.addEventListener('change', () => requestAnimationFrame(updateSetupSummaries));
@@ -2122,8 +2249,8 @@
         const controls = Array.from(document.querySelectorAll('.lvl-cb'));
         const selected = controls.filter(cb => cb.checked && cb.closest('label')?.style.display !== 'none')
             .map(cb => normalizeLevelId(cb.value));
-        const hasDare = selected.some(level => !String(level).startsWith('truth'));
-        const hasTruth = selected.some(level => String(level).startsWith('truth'));
+        const hasDare = selected.some(level => !isTruthLevelId(level));
+        const hasTruth = selected.some(level => isTruthLevelId(level));
         const hasRequiredLevels = mode === 'truth_or_dare' ? hasDare && hasTruth
             : mode === 'truth' ? hasTruth : hasDare;
         if (!hasRequiredLevels) {
@@ -2132,7 +2259,7 @@
                 : `Välj minst en ${mode === 'truth' ? 'Truth' : 'Dare'}-nivå.`;
             return { step: 2, message, section: 'settings', target: 'level-selection-grid' };
         }
-        if (!state.equipmentConfirmed) {
+        if (mode !== 'truth' && !state.equipmentConfirmed) {
             return { step: 3, message: 'Markera redskapen ni har, eller välj ”Inga redskap finns”.', section: 'equipment-section', target: 'equipment-summary' };
         }
         if (state.players.length < 2) {
@@ -2146,8 +2273,9 @@
         const requirement = getSetupRequirement();
         if (guidance) {
             guidance.textContent = requirement.ready
-                ? requirement.message
-                : `Steg ${requirement.step} av 4: ${requirement.message}`;
+                ? tr(requirement.message)
+                : language() === 'en' ? 'Step ' + requirement.step + ' of 4: ' + tr(requirement.message)
+                    : `Steg ${requirement.step} av 4: ${requirement.message}`;
             guidance.dataset.ready = requirement.ready ? 'true' : 'false';
         }
         if (focusMissing) {
@@ -2169,7 +2297,7 @@
     }
     window.togglePause = () => {
         if (!isHost) return;
-        state.gamePaused = !state.gamePaused;
+        setGamePaused(!state.gamePaused);
         updateCloud(); saveLocal(); applyStateToUI();
     };
     window.requestPause = () => {
@@ -2197,7 +2325,7 @@
         const button = document.getElementById('install-pwa-btn');
         if (!button || isStandaloneMode()) return;
         button.style.display = 'block';
-        button.innerText = deferredInstallPrompt ? 'INSTALLERA PÅ HEMSKÄRM' : 'LÄGG PÅ HEMSKÄRM';
+        button.innerText = tr(deferredInstallPrompt ? 'INSTALLERA PÅ HEMSKÄRM' : 'LÄGG PÅ HEMSKÄRM');
     }
 
     window.installPwa = async () => {
@@ -2280,6 +2408,7 @@
             awaitingCompletion: false,
             timer: null,
             timerEndsAt: null,
+            timerPausedRemainingMs: null,
             isPlaying: false,
             gamePaused: false,
             roomCode: null,
@@ -2344,6 +2473,7 @@
             state.isPlaying = false;
             state.timer = null;
             state.timerEndsAt = null;
+            state.timerPausedRemainingMs = null;
             state.gamePaused = false;
             listenToRoomDirectory(code);
             saveLocal(); applyStateToUI();
@@ -2432,7 +2562,7 @@
             deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'rooms', state.roomCode, 'participants', player.uid)).catch(() => {});
         }
     };
-    
+
     window.editPlayer = (id) => {
         const p = state.players.find(x => x.id === id); if (!p) return;
         if (!isHost && p.uid !== user?.uid) return;
@@ -2445,7 +2575,7 @@
         document.getElementById('bi-no-pen').checked = Boolean(p.biNoPen);
         const submitButton = document.getElementById('player-submit-button');
         const cancelButton = document.getElementById('cancel-player-edit');
-        if (submitButton) submitButton.innerText = 'SPARA ÄNDRING';
+        if (submitButton) submitButton.innerText = tr('SPARA ÄNDRING');
         if (cancelButton) cancelButton.style.display = '';
         toggleBiOption(); renderLobby(); updateSetupSummaries();
     };
@@ -2462,7 +2592,7 @@
         if (biNoPen) biNoPen.checked = false;
         const submitButton = document.getElementById('player-submit-button');
         const cancelButton = document.getElementById('cancel-player-edit');
-        if (submitButton) submitButton.innerText = 'LÄGG TILL MIG';
+        if (submitButton) submitButton.innerText = tr('LÄGG TILL MIG');
         if (cancelButton) cancelButton.style.display = 'none';
         updateSetupSummaries();
     }
@@ -2485,20 +2615,28 @@
         state.selectedLevels = Array.from(document.querySelectorAll('.lvl-cb:checked'))
             .map(cb => normalizeLevelId(cb.value))
             .sort((a,b) => String(a).localeCompare(String(b), 'sv', { numeric: true }));
-        if (state.gameMode === 'dare') state.selectedLevels = state.selectedLevels.filter(level => !String(level).startsWith('truth'));
-        if (state.gameMode === 'truth') state.selectedLevels = state.selectedLevels.filter(level => String(level).startsWith('truth'));
+        if (state.gameMode === 'dare') state.selectedLevels = state.selectedLevels.filter(level => !isTruthLevelId(level));
+        if (state.gameMode === 'truth') state.selectedLevels = state.selectedLevels.filter(level => isTruthLevelId(level));
         if (state.gameMode === 'truth_or_dare') {
-            const hasTruth = state.selectedLevels.some(level => String(level).startsWith('truth'));
-            const hasDare = state.selectedLevels.some(level => !String(level).startsWith('truth'));
+            const hasTruth = state.selectedLevels.some(level => isTruthLevelId(level));
+            const hasDare = state.selectedLevels.some(level => !isTruthLevelId(level));
             if (!hasTruth || !hasDare) return;
         }
         maybeShowLevel4Notice(state.selectedLevels);
         state.isPlaying = true;
         state.gamePaused = false;
+        state.mixedLevelProgression = state.gameMode === "truth_or_dare";
+        stopTimer();
         state.activeLevelIdx = 0;
         state.currentPlayerIdx = 0;
         state.currentTask = 'TRYCK FÖR KORT';
         state.currentCardTemplate = '';
+        state.starPowerTask = null;
+        state.blockedTurn = false;
+        state.currentFavoriteId = null;
+        state.currentSourceId = null;
+        state.currentCardKey = null;
+        state.currentCardDareLevel = null;
         state.awaitingCompletion = false;
         state.cardsSinceLevelUp = 0;
         state.usedDareKeys = [];
@@ -2704,13 +2842,18 @@
     }
 
     function penetrationRolesArePossible(dare, active, target, partner) {
-        if (!dare.tags?.includes('penetration')) return true;
+        const hasRules = Array.isArray(dare.penetrationRules) && dare.penetrationRules.length > 0;
+        if (!hasRules && !dare.tags?.includes('penetration') && !textHas(dare.text, /\b(?:penetrer\w*|penetration\w*|knull\w*)\b/i)) return true;
 
-        if (Array.isArray(dare.penetrationRules) && dare.penetrationRules.length) {
+        if (hasRules) {
             return dare.penetrationRules.every(rule => penetrationRuleIsPossible(rule, active, target, partner));
         }
 
-        // Bakåtkompatibilitet för egna kort utan metadata.
+        // Äldre kort har inte säkra rollangivelser. Vid osäkerhet går spelarens gräns först.
+        const involved = [active, target, partner].filter(Boolean);
+        if (involved.some((player, index) => involved.slice(index + 1).some(other =>
+            player.gender === other.gender && (player.biNoPen || other.biNoPen)
+        ))) return false;
         const text = String(dare.text || '').toLowerCase();
         const toolInSameCard = textHas(text, /dildo|strap[- ]?on|leksak|fingrar|vibrator|redskap/);
 
@@ -2756,11 +2899,11 @@
             if (environmentTags.has(group) && !items.some(item => state.availableItems.includes(item))) return false;
         }
         const optionalEquipment = new Set(dare.optionalEquipment || []);
-        for (const [item, pattern] of Object.entries(cardExpressionPatterns.equipment)) {
-            if (textHas(dare.text, pattern) && !optionalEquipment.has(item) && !state.availableItems.includes(item)) return false;
-        }
         const alternativeGroups = dare.equipmentAlternatives || [];
         const alternativeItems = new Set(alternativeGroups.flat());
+        for (const [item, pattern] of Object.entries(cardExpressionPatterns.equipment)) {
+            if (textHas(dare.text, pattern) && !optionalEquipment.has(item) && !alternativeItems.has(item) && !state.availableItems.includes(item)) return false;
+        }
         const exactEquipment = ['dildo', 'strapon', 'double_dildo', 'glass_dildo', 'metal_dildo', 'vibrator', 'bullet', 'wand', 'air_pressure_vibrator', 'remote_vibrator', 'anal_plug', 'expanding_plug', 'anal_beads', 'anal_probe', 'paddle', 'riding_crop', 'flogger', 'belt', 'nipple_clamps', 'hairbrush', 'blindfold', 'handcuffs', 'ankle_cuffs', 'rope', 'massage_oil', 'lubricant'];
         if (exactEquipment.some(item => environmentTags.has(item) && !alternativeItems.has(item) && !optionalEquipment.has(item) && !state.availableItems.includes(item))) return false;
         if (alternativeGroups.some(group => group.length && !group.some(item => state.availableItems.includes(item)))) return false;
@@ -2774,14 +2917,11 @@
         return true;
     }
 
-    window.generateTurn = (choiceOrRoomAction = false) => {
+    window.generateTurn = (choiceOrRoomAction = false, { replacement = false } = {}) => {
         const selectedChoice = ['truth', 'dare', 'random'].includes(choiceOrRoomAction) ? choiceOrRoomAction : null;
         const fromRoomAction = choiceOrRoomAction === true;
-        if (state.awaitingCompletion) {
-            if (!SINGLE_DEVICE_BETA || state.roomCode) return;
-            state.awaitingCompletion = false;
-            if (state.timer) stopTimer();
-        }
+        if (state.gamePaused || state.starPowerTask || state.timer || !state.players.length) return;
+        if (state.awaitingCompletion && !replacement && (!SINGLE_DEVICE_BETA || state.roomCode)) return;
         if (!isHost && state.roomCode && !fromRoomAction) {
             const activePlayer = state.players[state.currentPlayerIdx];
             const ownPlayer = participantPlayers.find(player => player.uid === user?.uid);
@@ -2789,28 +2929,38 @@
             requestRoomAction('nextCard', { playerUid: user.uid, playerId: ownPlayer.id, choice: selectedChoice }).catch(() => showLobbyWarning('Kortet kunde inte begäras. Kontrollera anslutningen.'));
             return;
         }
-        if (state.timer) stopTimer();
-        window.stopCardTimer();
-        const active = state.players[state.currentPlayerIdx];
-        const dareLevels = getSelectedDareLevels();
-        const curLvlId = dareLevels[state.activeLevelIdx];
-        const effectiveChoice = selectedChoice === 'random' ? (Math.random() < 0.5 ? 'truth' : 'dare') : selectedChoice;
-        const useTruth = state.gameMode === 'truth' || (state.gameMode === 'truth_or_dare' && (effectiveChoice || 'dare') === 'truth');
-        const selectedTruthLevels = state.selectedLevels.filter(level => String(level).startsWith('truth'));
-        const selectedTruth = selectedTruthLevels[Math.floor(Math.random() * selectedTruthLevels.length)] || 'truth';
-        const sourceId = useTruth ? selectedTruth : curLvlId;
-        const pool = useTruth
-            ? (allDares[sourceId]?.dares || []).map((dare, dareIndex) => ({ dare, sourceId, dareIndex }))
-            : getDareCardsForLevel(curLvlId);
-        state.currentSourceId = sourceId;
+        const turnIndex = replacement
+            ? (state.currentPlayerIdx - 1 + state.players.length) % state.players.length
+            : state.currentPlayerIdx;
+        const active = state.players[turnIndex];
+        if (!active) return;
+        const progressionLevels = getProgressionLevels();
+        const progressionIndex = getProgressionIndex(progressionLevels);
+        const curLvlId = replacement && state.currentCardDareLevel != null
+            ? state.currentCardDareLevel : progressionLevels[progressionIndex];
+        const mixed = state.gameMode === "truth_or_dare";
+        const preferredTruth = state.gameMode === "truth" || (mixed && (selectedChoice === "truth" || (selectedChoice === "random" && Math.random() < 0.5)));
+        const selectedTruthLevels = state.selectedLevels.filter(isTruthLevelId);
+        const truthPool = level => selectedTruthLevels.filter(id => truthSourceLevel(id) === level).flatMap(sourceId =>
+            (allDares[sourceId]?.dares || []).map((dare, dareIndex) => ({ dare, sourceId, dareIndex })));
+        const pools = [];
+        if (mixed) {
+            // Slumpa korttyp på aktuell nivå. Om den inte har något tillåtet kort, prova den andra typen på samma nivå.
+            const kinds = selectedChoice === "random" ? [preferredTruth, !preferredTruth] : [preferredTruth];
+            for (const truth of kinds) pools.push({ truth, cards: truth ? truthPool(curLvlId) : getDareCardsForLevel(curLvlId) });
+        } else {
+            pools.push({ truth: preferredTruth, cards: preferredTruth ? truthPool(curLvlId) : getDareCardsForLevel(curLvlId) });
+        }
+        const previousKey = state.currentCardKey;
         const validTargets = state.players.filter(p => p.id !== active.id);
         if (!Array.isArray(state.usedDareKeys)) state.usedDareKeys = [];
         let usedDareKeys = new Set(state.usedDareKeys);
-        const collectPossibleTurns = (ignoreUsed = false) => {
+        const collectPossibleTurns = (pool, useTruth, ignoreUsed = false) => {
             const turns = [];
             for (const cardEntry of pool) {
                 const { dare, sourceId: cardSourceId, dareIndex } = cardEntry;
                 const effectiveKey = `${cardSourceId}:${dareIndex}`;
+                if (replacement && effectiveKey === previousKey) continue;
                 if (!ignoreUsed && usedDareKeys.has(effectiveKey)) continue;
                 for (const target of validTargets) {
                     const partnerCandidates = state.players.filter(p => p.id !== active.id && p.id !== target.id);
@@ -2823,23 +2973,49 @@
             }
             return turns;
         };
-        let possibleTurns = collectPossibleTurns();
-        const stageKeys = new Set(pool.map(card => `${card.sourceId}:${card.dareIndex}`));
-        if (possibleTurns.length === 0 && pool.length && Array.from(stageKeys).every(key => usedDareKeys.has(key))) {
-            state.usedDareKeys = state.usedDareKeys.filter(key => !stageKeys.has(key));
-            usedDareKeys = new Set(state.usedDareKeys);
-            possibleTurns = collectPossibleTurns();
+        let possibleTurns = [];
+        for (const { cards, truth } of pools) {
+            possibleTurns = collectPossibleTurns(cards, truth);
+            if (possibleTurns.length) break;
+            const eligibleTurns = collectPossibleTurns(cards, truth, true);
+            const eligibleKeys = new Set(eligibleTurns.map(card => card.sourceId + ":" + card.dareIndex));
+            if (eligibleKeys.size) {
+                state.usedDareKeys = state.usedDareKeys.filter(key => !eligibleKeys.has(key));
+                possibleTurns = eligibleTurns;
+                break;
+            }
         }
 
-        if (possibleTurns.length === 0) state.currentTask = "INGA MATCHANDE KORT HITTADES.";
-        else {
+        if (!possibleTurns.length && replacement) {
+            // Behåll det visade kortet och turen om inget annat kort är möjligt.
+            if (!state.roomCode) showLobbyWarning('Inget annat matchande kort hittades.', 'OK');
+            return;
+        }
+        if (state.timer) stopTimer();
+        window.stopCardTimer();
+        state.blockedTurn = !possibleTurns.length && !state.roomCode;
+        if (!possibleTurns.length) {
+            state.currentFavoriteId = null;
+            state.currentTask = "INGA MATCHANDE KORT HITTADES.";
+            state.currentCardTemplate = '';
+            state.currentSourceId = null;
+            state.currentCardKey = null;
+            state.currentCardDareLevel = null;
+            state.awaitingCompletion = false;
+        } else {
             const { dare, sourceId: cardSourceId, dareIndex, target, partner } = possibleTurns[Math.floor(Math.random() * possibleTurns.length)];
-            const dareKey = `${cardSourceId}:${dareIndex}`;
+            const dareKey = cardSourceId + ':' + dareIndex;
+            state.currentCardKey = dareKey;
+            state.currentFavoriteId = cardSourceId + ":" + (dare.id || dareIndex);
+            state.currentSourceId = cardSourceId;
+            state.currentCardDareLevel = curLvlId ?? null;
             if (!state.usedDareKeys.includes(dareKey)) state.usedDareKeys.push(dareKey);
-            const ts = /[sxz]$/i.test(target.name) ? target.name : `${target.name}s`;
-            const pronomen = target.gender === 'man' ? 'honom' : 'henne';
-            const pronomenSubject = target.gender === 'man' ? 'han' : 'hon';
-            const pronomenPossessiv = target.gender === 'man' ? 'hans' : 'hennes';
+            const englishCustom = String(cardSourceId).startsWith('custom:') && (dare.language || language()) === 'en';
+            const ts = englishCustom ? target.name + (/s$/i.test(target.name) ? '’' : '’s')
+                : /[sxz]$/i.test(target.name) ? target.name : target.name + 's';
+            const pronomen = englishCustom ? 'them' : target.gender === 'man' ? 'honom' : 'henne';
+            const pronomenSubject = englishCustom ? 'they' : target.gender === 'man' ? 'han' : 'hon';
+            const pronomenPossessiv = englishCustom ? 'their' : target.gender === 'man' ? 'hans' : 'hennes';
             const usesActivePlaceholder = dare.text.includes('[ACTIVE]');
             const renderedText = escapeHtml(dare.text)
                 .replace(/\[ACTIVE\]/g, `<span class="gold-name">${escapeHtml(active.name)}</span>`)
@@ -2853,22 +3029,50 @@
             state.currentTask = usesActivePlaceholder
                 ? renderedText
                 : `<span class="gold-name">${escapeHtml(active.name)}</span>, ${renderedText}`;
+            if (dare.textEn) {
+                const englishRoles = {
+                    ACTIVE: active.name, TARGET: target.name, PARTNER: partner?.name || '',
+                    TARGETS: target.name + (/s$/i.test(target.name) ? '’' : '’s'),
+                    HEN: 'them', HENS: 'their', SUBJECT: 'they'
+                };
+                const en = escapeHtml(dare.textEn).replace(/\[(ACTIVE|TARGETS?|PARTNER|HEN|HENS|SUBJECT)\]/g, (_, role) =>
+                    ['ACTIVE','TARGET','TARGETS','PARTNER'].includes(role)
+                        ? '<span class="gold-name">' + escapeHtml(englishRoles[role]) + '</span>' : englishRoles[role]);
+                const renderedEn = dare.textEn.includes('[ACTIVE]') ? en : '<span class="gold-name">' + escapeHtml(active.name) + '</span>, ' + en;
+                state.currentCardLanguage = { key: dareKey, sv: state.currentTask, en: renderedEn };
+            } else {
+                state.currentCardLanguage = null;
+            }
             state.awaitingCompletion = true;
-            recordCardHistory(state.currentTask, sourceId);
-            if (Math.random() < (state.starChance/100) && active.stars < 4) { active.stars++; if (!state.roomCode) showStarNotif(active.name); }
-            state.currentPlayerIdx = (state.currentPlayerIdx + 1) % state.players.length;
-            state.cardsSinceLevelUp = (state.cardsSinceLevelUp || 0) + 1;
-            const completedRound = state.currentPlayerIdx === 0;
-            const canAutoLevelUp = state.autoLevelUpCards > 0 && state.activeLevelIdx < dareLevels.length - 1;
-            if (completedRound && canAutoLevelUp && state.cardsSinceLevelUp >= state.players.length * state.autoLevelUpCards) {
-                state.activeLevelIdx++;
-                state.cardsSinceLevelUp = 0;
+            recordCardHistory(state.currentTask, cardSourceId);
+            if (!replacement) {
+                if (Math.random() < (state.starChance/100) && active.stars < 4) { active.stars++; if (!state.roomCode) showStarNotif(active.name); }
+                state.activeLevelIdx = progressionIndex;
+                if (mixed) state.mixedLevelProgression = true;
+                state.currentPlayerIdx = (turnIndex + 1) % state.players.length;
+                state.cardsSinceLevelUp = (state.cardsSinceLevelUp || 0) + 1;
+                const completedRound = state.currentPlayerIdx === 0;
+                const canAutoLevelUp = state.autoLevelUpCards > 0 && state.activeLevelIdx < progressionLevels.length - 1;
+                if (completedRound && canAutoLevelUp && state.cardsSinceLevelUp >= state.players.length * state.autoLevelUpCards) {
+                    state.activeLevelIdx++;
+                    state.cardsSinceLevelUp = 0;
+                }
             }
         }
         updateCloud(); saveLocal(); applyStateToUI();
     };
 
+    window.passBlockedTurn = () => {
+        if (!isHost || !state.isPlaying || state.roomCode || state.gamePaused || state.starPowerTask || !state.blockedTurn || !state.players.length) return;
+        state.currentPlayerIdx = (state.currentPlayerIdx + 1) % state.players.length;
+        state.blockedTurn = false;
+        state.currentTask = 'TRYCK FÖR KORT';
+        saveLocal();
+        applyStateToUI();
+    };
+
     window.skipCard = () => {
+        if (state.starPowerTask || state.timer) return;
         const ownPlayer = participantPlayers.find(player => player.uid === user?.uid);
         if (!isHost && state.roomCode) {
             if (!ownPlayer) return;
@@ -2878,14 +3082,12 @@
                 .catch(() => showLobbyWarning('Kortet kunde inte bytas. Kontrollera anslutningen.'));
             return;
         }
-        const activeIdx = (state.currentPlayerIdx - 1 + state.players.length) % state.players.length;
-        state.currentPlayerIdx = activeIdx;
-        state.awaitingCompletion = false;
-        window.generateTurn();
+        if (!state.awaitingCompletion || state.gamePaused) return;
+        window.generateTurn(isTruthLevelId(state.currentSourceId) ? 'truth' : 'dare', { replacement: true });
     };
 
     window.completeCard = (fromRoomAction = false) => {
-        if (!state.awaitingCompletion) return;
+        if (state.starPowerTask || state.timer || !state.awaitingCompletion) return;
         const cardPlayer = state.players[(state.currentPlayerIdx - 1 + state.players.length) % state.players.length];
         const ownPlayer = participantPlayers.find(player => player.uid === user?.uid);
         if (!isHost && state.roomCode && !fromRoomAction) {
@@ -2901,15 +3103,25 @@
         applyStateToUI();
     };
 
-    window.advanceLevel = () => { const dareLevels = getSelectedDareLevels(); if(isHost && state.activeLevelIdx < dareLevels.length - 1) { state.activeLevelIdx++; state.cardsSinceLevelUp = 0; updateCloud(); saveLocal(); applyStateToUI(); } };
-    
+    window.advanceLevel = () => {
+        const levels = getProgressionLevels();
+        const idx = getProgressionIndex(levels);
+        if (isHost && !state.starPowerTask && !state.timer && idx < levels.length - 1) {
+            state.blockedTurn = false;
+            state.activeLevelIdx = idx + 1;
+            if (state.gameMode === "truth_or_dare") state.mixedLevelProgression = true;
+            state.cardsSinceLevelUp = 0;
+            updateCloud(); saveLocal(); applyStateToUI();
+        }
+    };
+
     function activateStarPowerForPlayer(playerIndex) {
         const active = state.players[playerIndex];
-        if (!active || active.stars <= 0) return;
+        if (!active || active.stars <= 0 || state.starPowerTask || state.timer || state.gamePaused) return;
         window.stopCardTimer();
         active.stars--;
         closeModal();
-        state.currentTask = `<span class="gold-name">${escapeHtml(active.name)}</span>, DU HAR KONTROLLEN! Bestäm vad de andra ska göra.`;
+        state.starPowerTask = { name: active.name };
         startTimer((state.starPowerDuration || 3) * 60);
     }
 
@@ -2926,7 +3138,9 @@
     };
 
     window.showLobbyWarning = (msg, closeLabel = 'AVBRYT') => {
-        document.getElementById('modal-player-name').innerText = "OBS!";
+        msg = tr(msg);
+        closeLabel = tr(closeLabel);
+        document.getElementById('modal-player-name').innerText = tr("OBS!");
         document.getElementById('modal-msg-text').innerText = msg;
         document.getElementById('modal-star-count').innerText = "";
         document.getElementById('btn-use-star').style.display = 'none';
@@ -2937,14 +3151,14 @@
     };
 
     window.requestReset = () => {
-        document.getElementById('modal-player-name').innerText = "ÄR DU SÄKER?";
-        document.getElementById('modal-msg-text').innerText = "Detta raderar alla spelare, inställningar och din roll som värd på denna enhet.";
+        document.getElementById('modal-player-name').innerText = tr("ÄR DU SÄKER?");
+        document.getElementById('modal-msg-text').innerText = tr("Detta raderar alla spelare, inställningar och din roll som värd på denna enhet.");
         document.getElementById('modal-star-count').innerText = "";
-        
+
         document.getElementById('btn-use-star').style.display = 'none';
         document.getElementById('manual-star-btn').style.display = 'none';
         document.getElementById('btn-confirm-yes').style.display = 'block';
-        document.getElementById('btn-modal-close').innerText = 'AVBRYT';
+        document.getElementById('btn-modal-close').innerText = tr('AVBRYT');
         document.getElementById('modal-overlay').style.display = 'flex';
     };
 
@@ -2980,27 +3194,40 @@
     window.openStarModal = (i) => {
         selectedPlayerIndex = i; const p = state.players[i];
         document.getElementById('modal-player-name').innerText = p.name;
-        document.getElementById('modal-msg-text').innerText = "Antal Guldstjärnor: ";
+        document.getElementById('modal-msg-text').innerText = tr("Antal Guldstjärnor: ");
         document.getElementById('modal-star-count').innerText = p.stars;
-        document.getElementById('btn-use-star').style.display = p.stars > 0 && (isHost || p.uid === user?.uid) ? 'block' : 'none';
+        document.getElementById('btn-use-star').style.display = p.stars > 0 && !state.starPowerTask && !state.timer && !state.gamePaused && (isHost || p.uid === user?.uid) ? 'block' : 'none';
         document.getElementById('manual-star-btn').style.display = (isHost && state.allowManualStars) ? 'block' : 'none';
         document.getElementById('btn-confirm-yes').style.display = 'none';
-        document.getElementById('btn-modal-close').innerText = 'AVBRYT';
+        document.getElementById('btn-modal-close').innerText = tr('AVBRYT');
         document.getElementById('modal-overlay').style.display = 'flex';
     };
-    
-    window.closeModal = () => { 
-        document.getElementById('modal-overlay').style.display = 'none'; 
+
+    window.closeModal = () => {
+        document.getElementById('modal-overlay').style.display = 'none';
         document.getElementById('btn-confirm-yes').style.display = 'none';
-        document.getElementById('btn-modal-close').innerText = 'AVBRYT';
+        document.getElementById('btn-modal-close').innerText = tr('AVBRYT');
     };
 
     window.manualAddStar = () => { if(isHost && state.players[selectedPlayerIndex].stars < 4) { state.players[selectedPlayerIndex].stars++; updateCloud(); saveLocal(); closeModal(); } };
 
+    function setGamePaused(paused) {
+        if (paused && state.timerEndsAt) {
+            state.timerPausedRemainingMs = Math.max(0, Number(state.timerEndsAt) - Date.now());
+            state.timerEndsAt = null;
+        } else if (!paused && Number.isFinite(state.timerPausedRemainingMs)) {
+            state.timerEndsAt = Date.now() + state.timerPausedRemainingMs;
+            state.timerPausedRemainingMs = null;
+        }
+        state.gamePaused = paused;
+    }
+
     function getTimerDisplayText() {
-        if (state.timerEndsAt) {
-            const remaining = Math.ceil((Number(state.timerEndsAt) - Date.now()) / 1000);
-            if (remaining <= 0) return 'KLART!';
+        const remainingMs = Number.isFinite(state.timerPausedRemainingMs) ? state.timerPausedRemainingMs
+            : state.timerEndsAt ? Number(state.timerEndsAt) - Date.now() : null;
+        if (remainingMs !== null) {
+            const remaining = Math.ceil(remainingMs / 1000);
+            if (remaining <= 0) return tr('KLART!');
             const m = Math.floor(remaining / 60);
             const s = remaining % 60;
             return `${m}:${s < 10 ? '0' : ''}${s}`;
@@ -3020,7 +3247,9 @@
 
     function startTimer(sec) {
         startTimerDisplayLoop();
-        state.timerEndsAt = Date.now() + (sec * 1000);
+        const durationMs = sec * 1000;
+        state.timerPausedRemainingMs = state.gamePaused ? durationMs : null;
+        state.timerEndsAt = state.gamePaused ? null : Date.now() + durationMs;
         state.timer = getTimerDisplayText();
         updateCloud();
         saveLocal();
@@ -3028,43 +3257,43 @@
     }
 
     window.finishTimerEarly = () => {
-        clearInterval(window.tInt);
-        window.tInt = null;
-        state.timer = null;
-        state.timerEndsAt = null;
+        stopTimer();
         updateCloud();
+        saveLocal();
         applyStateToUI();
     };
 
     function stopTimer() {
+        state.starPowerTask = null;
         clearInterval(window.tInt);
         window.tInt = null;
         state.timer = null;
         state.timerEndsAt = null;
+        state.timerPausedRemainingMs = null;
     }
-    
-    function renderLobby() { 
+
+    function renderLobby() {
         document.getElementById('displayList').innerHTML = state.players.map(p => `
             <div class="player-item ${editingPlayerId === p.id ? 'editing-player' : ''}">
-                <div class="player-info"><strong>${escapeHtml(p.name)}</strong><small>${escapeHtml(p.gender)} • ${escapeHtml(p.pref)}</small></div>
+                <div class="player-info"><strong>${escapeHtml(p.name)}</strong><small>${escapeHtml(tr(p.gender))} • ${escapeHtml(tr(p.pref))}</small></div>
                 ${isHost ? `<div class="action-btns"><button type="button" class="edit-btn" aria-label="Redigera ${escapeHtml(p.name)}" onclick="editPlayer(${p.id})">✎</button><button type="button" class="delete-btn" aria-label="Ta bort ${escapeHtml(p.name)}" onclick="removePlayer(${p.id})">×</button></div>` : (state.roomCode && p.uid === user?.uid ? `<div class="action-btns"><button type="button" class="edit-btn" aria-label="Redigera ${escapeHtml(p.name)}" onclick="editPlayer(${p.id})">✎</button></div>` : '')}
             </div>`).join('');
         updateSetupGuidance();
     }
-    
-    function renderGameBar() { 
+
+    function renderGameBar() {
         const activeIdx = (state.currentTask === "TRYCK FÖR KORT") ? -1 : (state.currentPlayerIdx - 1 + state.players.length) % state.players.length;
         document.getElementById('player-status').innerHTML = state.players.map((p, i) => `
             <div class="p-chip ${activeIdx === i ? 'active-turn' : ''}" onclick="openStarModal(${i})">
                 <strong>${escapeHtml(p.name)}</strong><div class="star-count">${"⭐".repeat(p.stars)||0}</div>
-            </div>`).join(''); 
+            </div>`).join('');
     }
-    
-    window.toggleBiOption = () => { 
+
+    window.toggleBiOption = () => {
         const gender = document.getElementById('pGender').value;
         const pref = document.getElementById('pPref').value;
         const biUi = document.getElementById('bi-special-ui');
-        if (biUi) biUi.style.display = (gender === 'man' && pref === 'bi') ? 'block' : 'none'; 
+        if (biUi) biUi.style.display = (gender === 'man' && pref === 'bi') ? 'block' : 'none';
     };
 
     function saveLocal() {
@@ -3085,35 +3314,69 @@
 
     function recordCardHistory(text, levelId) {
         const history = Array.isArray(state.cardHistory) ? state.cardHistory : [];
-        history.unshift({ text: sanitizeTaskHtml(text), level: levelId, time: Date.now() });
+        history.unshift({ text: sanitizeTaskHtml(text), ...translatedHistoryText(text), level: levelId, time: Date.now() });
         state.cardHistory = history.slice(0, MAX_CARD_HISTORY);
     }
 
+    function translatedHistoryText(text) {
+        const translated = state.currentCardLanguage;
+        return translated?.sv === text && translated?.key === state.currentCardKey ? { textEn: sanitizeTaskHtml(translated.en) } : {};
+    }
+
+    function favoriteIdForCurrentCard() {
+        if (state.currentFavoriteId) return state.currentFavoriteId;
+        if (!state.currentCardKey) return null;
+        const index = Number(state.currentCardKey.split(":").at(-1));
+        const card = allDares[state.currentSourceId]?.dares?.[index];
+        return card ? state.currentSourceId + ":" + (card.id || index) : state.currentCardKey;
+    }
+
+    function currentFavoriteIndex(cards, id) {
+        const exact = cards.findIndex(card => card.id === id);
+        if (exact >= 0) return exact;
+        // Only associate an old text-only favorite if the original card can be identified unambiguously.
+        const level = String(state.currentSourceId ?? "");
+        const template = state.currentCardTemplate;
+        if (!template || !level) return -1;
+        const candidates = (allDares[level]?.dares || []).filter(card => {
+            const value = card.text.includes('[ACTIVE]') ? card.text : '[ACTIVE], ' + card.text;
+            return value === template;
+        });
+        if (candidates.length !== 1) return -1;
+        return cards.findIndex(card => !card.id && String(card.level) === level && card.template === template);
+    }
+
     function currentCardIsFavorite() {
-        const key = state.currentCardTemplate || sanitizeTaskHtml(state.currentTask);
-        return getSavedCards().some(card => (card.template || card.text) === key);
+        const id = favoriteIdForCurrentCard();
+        return Boolean(id && currentFavoriteIndex(getSavedCards(), id) >= 0);
+    }
+
+    function currentCardCanBeSaved() {
+        return Boolean(state.currentCardKey && !state.starPowerTask && !state.timer && !state.blockedTurn);
     }
 
     window.toggleFavoriteCard = () => {
-        if (!state.currentTask || state.currentTask === 'TRYCK FÖR KORT') return;
+        if (!currentCardCanBeSaved()) return;
+        const id = favoriteIdForCurrentCard();
+        if (!id) return;
         const text = sanitizeTaskHtml(state.currentTask);
         const template = state.currentCardTemplate || text;
         const cards = getSavedCards();
-        const existing = cards.findIndex(card => (card.template || card.text) === template);
+        const existing = currentFavoriteIndex(cards, id);
         if (existing >= 0) cards.splice(existing, 1);
-        else cards.unshift({ text, template, level: state.currentSourceId || getSelectedDareLevels()[state.activeLevelIdx] || '', time: Date.now() });
+        else cards.unshift({ id, text, template, ...translatedHistoryText(state.currentTask), level: state.currentSourceId || "", time: Date.now() });
         setSavedCards(cards);
         updateFavoriteButton();
     };
 
     function updateFavoriteButton() {
-        const button = document.getElementById('btn-save-card');
+        const button = document.getElementById("btn-save-card");
         if (!button) return;
-        const available = Boolean(state.currentTask && state.currentTask !== 'TRYCK FÖR KORT' && state.currentTask !== 'INGA MATCHANDE KORT HITTADES.');
+        const available = currentCardCanBeSaved();
         button.disabled = !available;
         const saved = available && currentCardIsFavorite();
         button.classList.toggle('saved', saved);
-        button.innerText = saved ? '★ SPARAT' : '☆ SPARA';
+        button.innerText = tr(saved ? '★ SPARAT' : '☆ SPARA');
     }
 
     window.removeFavoriteCard = (index) => {
@@ -3140,25 +3403,25 @@
             helper.remove();
         }
         const button = document.querySelector(`[data-copy-index="${index}"]`);
-        if (button) { button.innerText = '✓ KOPIERAD'; setTimeout(() => { button.innerText = 'KOPIERA'; }, 1400); }
+        if (button) { button.innerText = tr('✓ KOPIERAD'); setTimeout(() => { button.innerText = tr('KOPIERA'); }, 1400); }
     };
 
     window.showSavedCards = () => {
         const favorites = getSavedCards();
         const history = Array.isArray(state.cardHistory) ? state.cardHistory : [];
-        document.getElementById('modal-player-name').innerText = 'FAVORITER & HISTORIK';
+        document.getElementById('modal-player-name').innerText = tr('FAVORITER & HISTORIK');
         document.getElementById('modal-msg-text').innerHTML = `
             <div class="saved-card-list">
-                <h4 style="color:var(--gold); margin:0 0 8px;">★ Mina favoriter (${favorites.length})</h4>
-                ${favorites.length ? favorites.map((card, index) => `<div class="saved-card-item"><small>Nivå ${escapeHtml(card.level)} <span class="saved-card-actions"><button class="saved-card-copy" type="button" data-copy-index="${index}" onclick="copyFavoriteCard(${index})">KOPIERA</button><button class="saved-card-delete" type="button" onclick="removeFavoriteCard(${index})">× TA BORT</button></span></small>${sanitizeTaskHtml(card.text)}</div>`).join('') : '<p>Inga sparade favoriter ännu.</p>'}
-                <h4 style="color:var(--gold); margin:18px 0 8px;">Senast spelade kort</h4>
-                ${history.length ? history.slice(0, MAX_CARD_HISTORY).map(card => `<div class="saved-card-item"><small>Nivå ${escapeHtml(card.level)}</small>${sanitizeTaskHtml(card.text)}</div>`).join('') : '<p>Ingen korthistorik ännu.</p>'}
+                <h4 style="color:var(--gold); margin:0 0 8px;">★ ${tr("Mina favoriter")} (${favorites.length})</h4>
+                ${favorites.length ? favorites.map((card, index) => `<div class="saved-card-item"><small>${tr("Nivå")} ${escapeHtml(card.level)} <span class="saved-card-actions"><button class="saved-card-copy" type="button" data-copy-index="${index}" onclick="copyFavoriteCard(${index})">${tr("KOPIERA")}</button><button class="saved-card-delete" type="button" onclick="removeFavoriteCard(${index})">${tr("× TA BORT")}</button></span></small>${sanitizeTaskHtml(language() === "en" && card.textEn ? card.textEn : card.text)}</div>`).join('') : '<p>' + tr('Inga sparade favoriter ännu.') + '</p>'}
+                <h4 style="color:var(--gold); margin:18px 0 8px;">${tr("Senast spelade kort")}</h4>
+                ${history.length ? history.slice(0, MAX_CARD_HISTORY).map(card => `<div class="saved-card-item"><small>${tr("Nivå")} ${escapeHtml(card.level)}</small>${sanitizeTaskHtml(language() === "en" && card.textEn ? card.textEn : card.text)}</div>`).join('') : '<p>' + tr('Ingen korthistorik ännu.') + '</p>'}
             </div>`;
         document.getElementById('modal-star-count').innerText = '';
         document.getElementById('btn-use-star').style.display = 'none';
         document.getElementById('manual-star-btn').style.display = 'none';
         document.getElementById('btn-confirm-yes').style.display = 'none';
-        document.getElementById('btn-modal-close').innerText = 'STÄNG';
+        document.getElementById('btn-modal-close').innerText = tr('STÄNG');
         document.getElementById('modal-overlay').style.display = 'flex';
     };
     window.goToLobby = () => {
@@ -3173,7 +3436,7 @@
         saveLocal();
     };
 
-    window.addEventListener('load', () => { 
+    window.addEventListener('load', () => {
         document.addEventListener('pointerdown', event => {
             const nameInput = document.getElementById('pName');
             if (nameInput && document.activeElement === nameInput && event.target !== nameInput) {
@@ -3260,6 +3523,7 @@
                     awaitingCompletion: false,
                     timer: null,
                     timerEndsAt: null,
+                    timerPausedRemainingMs: null,
                     isPlaying: false,
                     gamePaused: false,
                     roomCode: null,
@@ -3275,8 +3539,8 @@
             }
             sortCheckboxLabels();
             await scanForLevels();
-            hideLoading(); 
-            toggleBiOption(); 
+            hideLoading();
+            toggleBiOption();
             if (!SINGLE_DEVICE_BETA && state.roomCode) {
                 isHost = Boolean(state.isHost);
                 applyStateToUI();

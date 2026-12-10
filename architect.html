@@ -9,12 +9,12 @@
     <style>
         body { font-family: 'Segoe UI', Roboto, sans-serif; background: #0a0a0a; color: #e0e0e0; padding: clamp(8px, 3vw, 20px); display: flex; justify-content: center; margin: 0; }
         .container { width: 100%; max-width: 950px; background: #161616; padding: clamp(12px, 3vw, 25px); border-radius: 15px; border: 1px solid #333; box-shadow: 0 10px 50px rgba(0,0,0,0.9); text-align: center; box-sizing: border-box; }
-        
+
         /* Bilden högst upp - Laddar lokalt från samma mapp */
         .header-img { max-width: 300px; height: auto; margin-bottom: 10px; border-radius: 5px; }
-        
+
         h2 { color: #ff2c7d; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 20px; font-weight: 800; }
-        
+
         .word-bank { background: #1f1f1f; padding: 12px; border-radius: 10px; margin-bottom: 15px; border: 1px solid #2a2a2a; text-align: left; }
         .word-group { margin-bottom: 10px; display: flex; flex-wrap: wrap; gap: 5px; }
         .category-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: max-content; gap: 8px; align-items: start; align-content: start; }
@@ -28,7 +28,7 @@
         .placeholder-group { padding: 8px; margin-bottom: 12px; border: 1px solid #493044; border-radius: 8px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
         .placeholder-group::before { content: 'PLATSHÅLLARE'; grid-column: 1 / -1; width: 100%; color: #ff2c7d; font-size: 11px; font-weight: 700; letter-spacing: 1px; margin-bottom: 1px; }
         .placeholder-group .btn-target { min-width: 0; padding: 8px 2px; font-size: 11px; white-space: nowrap; }
-        
+
         .btn-word { background: #333; color: #eee; border: none; padding: 6px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; transition: all 0.2s; }
         .btn-word:hover { background: #444; color: #ff2c7d; }
         .btn-target { background: #ff2c7d; color: white; font-weight: bold; }
@@ -52,7 +52,7 @@
             textarea#dareText { height: 105px; font-size: 16px; }
             .keyboard-toggle { display: block; }
         }
-        
+
         .tags-container { background: #1f1f1f; padding: 18px; border-radius: 10px; margin-bottom: 20px; border: 1px solid #2a2a2a; text-align: left; }
         .section-title { font-size: 11px; color: #ff2c7d; margin-bottom: 12px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; }
         .tags-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
@@ -72,23 +72,6 @@
         .remove-card-row { display: flex; gap: 10px; margin-top: 10px; }
         .remove-card-row select { flex: 1; min-width: 0; padding: 8px; background: #222; color: #fff; border: 1px solid #555; border-radius: 6px; }
         .deck-settings { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; margin: 0 0 15px; }
-        .back-home {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 44px;
-            margin: 0 auto 10px;
-            padding: 0 16px;
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            background: #15130f;
-            color: var(--gold-light);
-            font: inherit;
-            font-weight: 700;
-            text-decoration: none;
-            touch-action: manipulation;
-        }
-        .back-home:hover { border-color: var(--gold); background: #201b0e; }
         .deck-settings input, .deck-settings select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #444; background: #222; color: #fff; box-sizing: border-box; font-size: 15px; }
         .file-input { display: none; }
         .btn-import, .btn-export, .btn-copy-json { flex: 1; padding: 14px; border: 0; border-radius: 8px; color: #fff; font-weight: bold; cursor: pointer; }
@@ -163,6 +146,23 @@
             font-weight: 600;
             letter-spacing: .13em;
         }
+        .back-home {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            margin: 0 auto 10px;
+            padding: 0 16px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: #15130f;
+            color: var(--gold-light);
+            font: inherit;
+            font-weight: 700;
+            text-decoration: none;
+            touch-action: manipulation;
+        }
+        .back-home:hover { border-color: var(--gold); background: #201b0e; }
         .deck-settings input, .deck-settings select {
             min-height: 48px;
             background: #0b0b0b;
@@ -300,8 +300,8 @@
 
 <div class="container">
     <img src="dareme.png" alt="Dare Me Logo" class="header-img" onerror="this.style.display='none'">
-    
     <a class="back-home" href="./index.html">← Till huvudsidan</a>
+
     <h2>DARE ME - ARCHITECT 💋</h2>
 
     <div class="deck-settings">
@@ -692,15 +692,25 @@
     <textarea id="output" readonly placeholder="JSON-rader visas här..."></textarea>
 </div>
 
+<script src="./architect-language.js"></script>
 <script>
+    const architectLanguage = window.DareMeArchitectLanguage;
+    const architectTr = architectLanguage.tr;
     let deckDares = [];
     let editingIndex = null;
+    const DECK_KIND = 'dare';
+    let deckMetadata = {};
+    let baseline = '';
+    const manualTags = new Map();
+    const defaultDifficulty = document.getElementById('deckDifficulty').value;
+    const addButtonText = document.querySelector('.btn-gen').textContent;
+    const previewButtonText = document.getElementById('preview-card-btn').textContent;
     function toggleExamples() {
         const content = document.getElementById('examples-content');
         const button = document.getElementById('examples-toggle');
         const hidden = content.style.display === 'none';
         content.style.display = hidden ? 'block' : 'none';
-        button.textContent = hidden ? 'DÖLJ EXEMPEL' : 'VISA EXEMPEL';
+        button.textContent = hidden ? architectTr('DÖLJ EXEMPEL') : architectTr('VISA EXEMPEL');
     }
 
     function filterWordButtons(query) {
@@ -708,7 +718,7 @@
         document.querySelectorAll('.category-box').forEach(box => {
             let visibleCount = 0;
             box.querySelectorAll('button').forEach(button => {
-                const match = !needle || button.textContent.toLocaleLowerCase('sv').includes(needle);
+                const match = !needle || [button.textContent, button.dataset.svLabel, architectTr(button.dataset.svLabel || '')].some(label => label?.toLocaleLowerCase().includes(needle));
                 button.style.display = match ? '' : 'none';
                 if (match) visibleCount += 1;
             });
@@ -726,7 +736,8 @@
     // Lägg till ord med mellanslag
     function addWord(word) {
         const txtArea = document.getElementById('dareText');
-        txtArea.value += word + " ";
+        const separator = txtArea.value && !/\s$/.test(txtArea.value) ? " " : "";
+        txtArea.value += separator + architectTr(word) + " ";
         handleTextInput(txtArea);
     }
 
@@ -805,56 +816,112 @@
         if (!text.trim()) { panel.textContent = ''; panel.style.display = 'none'; return; }
         const selected = new Set(Array.from(document.querySelectorAll('.tag-check:checked')).map(cb => cb.value));
         const findings = [];
-        if (text.toLowerCase().includes('[partner]')) findings.push('⚠ Kräver minst 3 spelare ([PARTNER])');
-        if (textContainsTerm(text, 'klitoris') || textContainsTerm(text, 'klittan') || textContainsTerm(text, 'klitta')) findings.push('⚠ Kvinnlig målspelare');
+        if (text.toLowerCase().includes('[partner]')) findings.push(architectTr('⚠ Kräver minst 3 spelare ([PARTNER])'));
+        if (textContainsTerm(text, 'klitoris') || textContainsTerm(text, 'klittan') || textContainsTerm(text, 'klitta') || textContainsTerm(text, 'clitoris') || textContainsTerm(text, 'clit')) findings.push(architectTr('⚠ Kvinnlig målspelare'));
         const equipmentNames = { dildo:'dildo', anal_plug:'analplugg', riding_crop:'ridspö', flogger:'flogger', lubricant:'glidmedel', massage_oil:'massageolja' };
-        autoTagMappings.forEach(mapping => {
+        activeTagMappings().forEach(mapping => {
             if (!mappingMatchesText(mapping, text)) return;
             mapping.tags.filter(tag => equipmentNames[tag]).forEach(tag => {
-                if (!selected.has(tag)) findings.push(`⚠ Taggen ${equipmentNames[tag]} saknas`);
+                if (!selected.has(tag)) findings.push(architectLanguage.language() === 'en' ? `⚠ Missing tag: ${architectTr(equipmentNames[tag])}` : `⚠ Taggen ${equipmentNames[tag]} saknas`);
             });
         });
         const uniqueFindings = [...new Set(findings)];
         if (!uniqueFindings.length) { panel.textContent = ''; panel.style.display = 'none'; return; }
-        panel.innerHTML = `<strong>Upptäckt i texten:</strong><br>${uniqueFindings.join('<br>')}`;
+        panel.innerHTML = `<strong>${architectTr('Upptäckt i texten:')}</strong><br>${uniqueFindings.join('<br>')}`;
         panel.style.display = 'block';
+    }
+
+    function activeTagMappings() {
+        return [...autoTagMappings, ...architectLanguage.englishDare];
+    }
+
+    function inferTags(value) {
+        const text = value.trim().toLowerCase();
+        const tags = new Set();
+        activeTagMappings().forEach(mapping => {
+            if (mappingMatchesText(mapping, text)) mapping.tags.forEach(tag => tags.add(tag));
+        });
+        ambiguousEquipmentMappings.forEach(mapping => {
+            if (mapping.words.some(word => textContainsTerm(text, word)) && !specificWhip(text)) {
+                mapping.tags.forEach(tag => tags.add(tag));
+            }
+        });
+        if (genericWhip(text)) tags.add('impact_play');
+        return tags;
+    }
+
+    function specificWhip(text) {
+        return ['flogger', 'ridsp\u00e5', 'ridpiska', 'm\u00e5ngsvansad piska', 'riding crop', 'multi-tail whip'].some(word => textContainsTerm(text, word));
+    }
+
+    function genericWhip(text) {
+        const value = text.toLowerCase();
+        return (textContainsTerm(value, 'piska') || textContainsTerm(value, 'whip')) && !specificWhip(value);
+    }
+
+
+    function refreshTagSelections(text) {
+        automaticallyCheckedTags = inferTags(text);
+        document.querySelectorAll('.tag-check').forEach(checkbox => {
+            const tag = checkbox.value;
+            checkbox.checked = manualTags.has(tag) ? manualTags.get(tag) : automaticallyCheckedTags.has(tag);
+        });
+        updateCardAnalysis(text.trim().toLowerCase());
+    }
+
+    function hidePreview() {
+        const panel = document.getElementById('card-preview');
+        panel.textContent = '';
+        panel.style.display = 'none';
+        document.getElementById('preview-card-btn').textContent = architectTr(previewButtonText);
+    }
+
+    function resetComposer() {
+        editingIndex = null;
+        const input = document.getElementById('dareText');
+        input.value = '';
+        input.dispatchEvent(new Event('input'));
+        clearTagSelections();
+        updateCardAnalysis('');
+        hidePreview();
+        document.querySelector('.btn-gen').textContent = architectTr(addButtonText);
+    }
+
+    function deckSnapshot() {
+        return JSON.stringify([document.getElementById('deckName').value, document.getElementById('deckDifficulty').value, deckDares]);
+    }
+
+    function hasPendingComposer() {
+        return document.getElementById('dareText').value.trim() !== '' || manualTags.size > 0;
+    }
+
+    function hasUnsavedWork() {
+        return hasPendingComposer() || deckSnapshot() !== baseline;
+    }
+
+    function markDeckSaved() {
+        baseline = deckSnapshot();
+    }
+
+    function deckForExport(name) {
+        return { ...deckMetadata, name, kind: DECK_KIND, difficulty: document.getElementById('deckDifficulty').value, dares: deckDares };
+    }
+
+    function builderCanExport() {
+        return !hasPendingComposer() || confirm(architectTr('Texten eller taggarna i redigeraren ing\u00e5r inte f\u00f6rr\u00e4n du lagt till eller uppdaterat kortet. Forts\u00e4tta med den sparade listan?'));
     }
 
     function clearTagSelections() {
         document.querySelectorAll('.tag-check').forEach(checkbox => {
             checkbox.checked = false;
-            delete checkbox.dataset.manual;
         });
+        manualTags.clear();
         automaticallyCheckedTags.clear();
     }
 
     function handleTextInput(el) {
-        fixFirstLetter(el);
-        const text = el.value.trim().toLowerCase();
-        if (!text) {
-            clearTagSelections();
-            return;
-        }
-        updateCardAnalysis(text);
-
-        const nextAutomaticTags = new Set();
-        autoTagMappings.forEach(mapping => {
-            if (mappingMatchesText(mapping, text)) mapping.tags.forEach(tag => nextAutomaticTags.add(tag));
-        });
-        ambiguousEquipmentMappings.forEach(mapping => {
-            if (mapping.words.some(word => textContainsTerm(text, word)) &&
-                !['flogger', 'ridspö', 'ridpiska', 'mångsvansad piska'].some(word => textContainsTerm(text, word))) {
-                mapping.tags.forEach(tag => nextAutomaticTags.add(tag));
-            }
-        });
-
-        document.querySelectorAll('.tag-check').forEach(checkbox => {
-            const value = checkbox.value;
-            if (nextAutomaticTags.has(value)) checkbox.checked = true;
-            else if (automaticallyCheckedTags.has(value) && checkbox.dataset.manual !== 'true') checkbox.checked = false;
-        });
-        automaticallyCheckedTags = nextAutomaticTags;
-        updateCardAnalysis(text);
+        refreshTagSelections(el.value);
+        hidePreview();
     }
 
     function sortTagCheckboxes() {
@@ -934,7 +1001,7 @@
             if (document.activeElement && typeof document.activeElement.blur === 'function') document.activeElement.blur();
             setTimeout(() => txtArea.removeAttribute('readonly'), 120);
             button.dataset.keyboard = 'hidden';
-            button.textContent = '⌨️ VISA TANGENTBORD';
+            button.textContent = architectTr('⌨️ VISA TANGENTBORD');
         } else {
             txtArea.focus({ preventScroll: true });
             txtArea.click();
@@ -942,7 +1009,7 @@
                 navigator.virtualKeyboard.show();
             }
             button.dataset.keyboard = 'shown';
-            button.textContent = '⌨️ DÖLJ TANGENTBORD';
+            button.textContent = architectTr('⌨️ DÖLJ TANGENTBORD');
         }
     }
 
@@ -958,76 +1025,69 @@
         const button = document.getElementById('preview-card-btn');
         if (panel.style.display === 'block') {
             panel.style.display = 'none';
-            button.textContent = 'PROVKÖR KORT 👁';
+            button.textContent = architectTr('PROVKÖR KORT 👁');
             return;
         }
         if (!text) { panel.style.display = 'none'; panel.textContent = ''; return; }
-        const replacements = {
+        const previewLanguage = (editingIndex !== null && deckDares[editingIndex]?.language) || architectLanguage.language();
+        const replacements = previewLanguage === 'en' ? {
+            '[TARGET]': 'Alex', '[TARGETS]': 'Alex’s', '[HEN]': 'them', '[HENS]': 'their',
+            '[SUBJECT]': 'they', '[ACTIVE]': 'Jamie', '[PARTNER]': 'Sam'
+        } : {
             '[TARGET]': 'Lisa', '[TARGETS]': 'Lisas', '[HEN]': 'henne', '[HENS]': 'hennes',
             '[SUBJECT]': 'hon', '[ACTIVE]': 'Mia', '[PARTNER]': 'Sara'
         };
-        const rendered = escapePreviewText(text).replace(/\[(TARGETS?|HEN|HENS|SUBJECT|ACTIVE|PARTNER)\]/g, token => escapePreviewText(replacements[token] || token));
-        panel.innerHTML = '<strong>Så här kan kortet visas</strong>' + rendered;
+        const rendered = escapePreviewText(text).replace(/\[(TARGETS?|HEN|HENS|SUBJECT|ACTIVE|PARTNER)\]/gi, token => escapePreviewText(replacements[token.toUpperCase()] || token));
+        panel.innerHTML = '<strong>' + architectTr('Så här kan kortet visas') + '</strong>' + rendered;
         panel.style.display = 'block';
-        button.textContent = 'DÖLJ PROVKÖRNING ▲';
+        button.textContent = architectTr('DÖLJ PROVKÖRNING ▲');
     }
 
     function generateJSON() {
         const textInput = document.getElementById('dareText');
-        const text = textInput.value.trim();
-        if (!text) return;
-        const duplicate = deckDares.some((card, index) => index !== editingIndex && card.text.trim().toLowerCase() === text.toLowerCase());
-        if (duplicate && !confirm('Det här kortet finns redan i listan. Vill du lägga till det ändå?')) return;
-        const checkboxes = document.querySelectorAll('.tag-check');
-        let selectedTags = [];
-        checkboxes.forEach((item) => { if (item.checked) selectedTags.push(item.value); });
-        const obj = { text: text, tags: selectedTags };
-        if (textContainsTerm(text.toLowerCase(), 'piska') &&
-            !['flogger', 'ridspö', 'ridpiska', 'mångsvansad piska'].some(word => textContainsTerm(text.toLowerCase(), word))) {
-            obj.equipmentAlternatives = [['riding_crop', 'flogger']];
-        }
-        if (editingIndex !== null && deckDares[editingIndex]) {
-            deckDares[editingIndex] = obj;
-        } else {
-            deckDares.push(obj);
-        }
-        editingIndex = null;
+        const text = textInput.value;
+        if (!text.trim()) return;
+        const duplicate = deckDares.some((card, index) => index !== editingIndex && card.text.trim().toLowerCase() === text.trim().toLowerCase());
+        if (duplicate && !confirm(architectTr('Det här kortet finns redan i listan. Vill du lägga till det ändå?'))) return;
+        const previous = editingIndex === null ? null : deckDares[editingIndex];
+        const shownTags = new Set(Array.from(document.querySelectorAll('.tag-check'), item => item.value));
+        const retainedTags = (previous?.tags || []).filter(tag => !shownTags.has(tag));
+        const checkedTags = Array.from(document.querySelectorAll('.tag-check:checked'), item => item.value);
+        const obj = { ...(previous || {}), id: previous?.id || (crypto.randomUUID?.() || String(Date.now()) + '-' + Math.random().toString(36).slice(2)), language: previous?.language || architectLanguage.language(), text, tags: [...new Set([...retainedTags, ...checkedTags])] };
+        if (manualTags.size) obj.tagOverrides = Object.fromEntries(manualTags);
+        else delete obj.tagOverrides;
+        // Keep authored alternative groups. Only replace the previously inferred whip group.
+        const alternatives = Array.isArray(obj.equipmentAlternatives) ? obj.equipmentAlternatives : [];
+        const inferredGroup = group => Array.isArray(group) && group.length === 2 && group[0] === 'riding_crop' && group[1] === 'flogger';
+        const kept = previous && genericWhip(previous.text) ? alternatives.filter(group => !inferredGroup(group)) : alternatives.slice();
+        if (genericWhip(text) && !kept.some(inferredGroup)) kept.push(['riding_crop', 'flogger']);
+        if (kept.length || Array.isArray(obj.equipmentAlternatives)) obj.equipmentAlternatives = kept;
+        if (previous) deckDares[editingIndex] = obj;
+        else deckDares.push(obj);
+        resetComposer();
         renderOutput();
-        document.querySelector('.btn-gen').textContent = 'LÄGG TILL I LISTAN ➕';
-        textInput.value = "";
-        clearTagSelections();
-        saveDraft();
     }
 
     function copyToClipboard() {
-        const output = document.getElementById('output');
-        output.select();
-        document.execCommand('copy');
-        alert("Kopierat till urklipp! 💋");
+        copyDeckJson();
     }
 
     function clearOutput() {
-        if (confirm("Vill du rensa listan helt?")) {
+        if (confirm(architectTr("Vill du rensa listan helt?"))) {
             document.getElementById('output').value = "";
             deckDares = [];
-            document.getElementById('dareText').value = "";
-            clearTagSelections();
-            editingIndex = null;
-            document.querySelector('.btn-gen').textContent = 'LÄGG TILL I LISTAN ➕';
-            saveDraft();
+            resetComposer();
             renderOutput();
         }
     }
 
-    function saveDraft() {
-        // Kortlekar sparas manuellt som filer via "SPARA KORTLEK TILL ENHETEN".
-    }
+
 
     function renderOutput() {
         document.getElementById('output').value = deckDares.map(card => '    ' + JSON.stringify(card) + ',').join('\n') + (deckDares.length ? '\n' : '');
-        document.getElementById('cardCount').textContent = `${deckDares.length} kort i listan`;
+        document.getElementById('cardCount').textContent = architectLanguage.language() === 'en' ? `${deckDares.length} ${deckDares.length === 1 ? 'card' : 'cards'} in the list` : `${deckDares.length} kort i listan`;
         const select = document.getElementById('removeCardSelect');
-        select.innerHTML = '<option value="">Välj ett kort att ta bort...</option>';
+        select.replaceChildren(new Option(architectTr('Välj ett kort att ta bort...'), ''));
         deckDares.forEach((card, index) => {
             const option = document.createElement('option');
             option.value = index;
@@ -1041,10 +1101,10 @@
 
     function removeLastCard() {
         if (!deckDares.length) return;
+        if (editingIndex !== null && hasPendingComposer() && !confirm(architectTr('Ta bort kort och avbryta den osparade redigeringen?'))) return;
         deckDares.pop();
-        editingIndex = null;
+        if (editingIndex !== null) resetComposer();
         renderOutput();
-        saveDraft();
     }
 
     function removeSelectedCard() {
@@ -1052,10 +1112,10 @@
         if (!select.value || select.selectedIndex === 0) return;
         const index = Number(select.value);
         if (!Number.isInteger(index) || index < 0 || index >= deckDares.length) return;
+        if (editingIndex !== null && hasPendingComposer() && !confirm(architectTr('Ta bort kort och avbryta den osparade redigeringen?'))) return;
         deckDares.splice(index, 1);
-        editingIndex = null;
+        if (editingIndex !== null) resetComposer();
         renderOutput();
-        saveDraft();
     }
 
     function updateRemoveButton() {
@@ -1068,17 +1128,22 @@
     function editSelectedCard() {
         const select = document.getElementById('removeCardSelect');
         if (!select.value || select.selectedIndex === 0) return;
+        if (hasPendingComposer() && !confirm(architectTr('Byta kort utan att spara det som ligger i redigeraren?'))) return;
+        resetComposer();
         editingIndex = Number(select.value);
         const card = deckDares[editingIndex];
         const textInput = document.getElementById('dareText');
         textInput.value = card.text;
-        automaticallyCheckedTags.clear();
-        document.querySelectorAll('.tag-check').forEach(checkbox => {
-            checkbox.checked = card.tags.includes(checkbox.value);
-            checkbox.dataset.manual = checkbox.checked ? 'true' : 'false';
+        textInput.dispatchEvent(new Event('input'));
+        const selected = new Set(card.tags);
+        Object.entries(card.tagOverrides || {}).forEach(([tag, checked]) => { if (typeof checked === 'boolean') manualTags.set(tag, checked); });
+        const inferred = inferTags(card.text);
+        document.querySelectorAll('.tag-check').forEach(({ value }) => {
+            if (!manualTags.has(value) && selected.has(value) && !inferred.has(value)) manualTags.set(value, true);
         });
+        refreshTagSelections(card.text);
         document.querySelector('.composer').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        document.querySelector('.btn-gen').textContent = 'UPPDATERA KORT ✏️';
+        document.querySelector('.btn-gen').textContent = architectTr('UPPDATERA KORT ✏️');
         select.value = '';
         updateRemoveButton();
     }
@@ -1087,7 +1152,7 @@
         const input = document.getElementById('deckName');
         const name = input?.value.trim() || '';
         if (!name) {
-            alert('Döp din kortlek innan du fortsätter.');
+            alert(architectTr('Döp din kortlek innan du fortsätter.'));
             input?.focus();
             return null;
         }
@@ -1095,33 +1160,29 @@
     }
 
     function exportDeck() {
-        if (!deckDares.length) { alert('Lägg till minst ett kort först.'); return; }
+        if (!deckDares.length) { alert(architectTr('Lägg till minst ett kort först.')); return; }
         const deckName = requireDeckName();
         if (!deckName) return;
-        const deck = {
-            name: deckName,
-            difficulty: document.getElementById('deckDifficulty').value,
-            dares: deckDares
-        };
+        if (!builderCanExport()) return;
+        const deck = deckForExport(deckName);
         const blob = new Blob([JSON.stringify(deck, null, 2)], { type: 'application/json' });
         const link = document.createElement('a');
         link.href = URL.createObjectURL(blob);
         link.download = (deck.name.replace(/[^a-z0-9åäö_-]+/gi, '-').replace(/^-+|-+$/g, '') || 'dare-me-kortlek') + '.json';
         link.click();
-        URL.revokeObjectURL(link.href);
+        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+        markDeckSaved();
     }
 
     function copyDeckJson() {
-        if (!deckDares.length) { alert('Lägg till minst ett kort först.'); return; }
+        if (!deckDares.length) { alert(architectTr('Lägg till minst ett kort först.')); return; }
         const deckName = requireDeckName();
         if (!deckName) return;
-        const deck = {
-            name: deckName,
-            difficulty: document.getElementById('deckDifficulty').value,
-            dares: deckDares
-        };
+        if (!builderCanExport()) return;
+        const deck = deckForExport(deckName);
         const json = JSON.stringify(deck, null, 2);
-        const finish = () => alert('Hela kortleken kopierades som giltig JSON! 💋');
+        const snapshot = deckSnapshot();
+        const finish = () => { if (deckSnapshot() === snapshot) baseline = snapshot; alert(architectTr('Hela kortleken kopierades som giltig JSON.')); };
         if (navigator.clipboard && window.isSecureContext) {
             navigator.clipboard.writeText(json).then(finish).catch(() => fallbackCopy(json, finish));
         } else {
@@ -1136,41 +1197,77 @@
         helper.style.opacity = '0';
         document.body.appendChild(helper);
         helper.select();
-        document.execCommand('copy');
-        helper.remove();
-        finish();
+        let copied = false;
+        try { copied = document.execCommand('copy'); }
+        catch { /* Clipboard access can be blocked. */ }
+        finally { helper.remove(); }
+        if (copied) finish();
+        else alert(architectTr('Kunde inte kopiera. Anv\u00e4nd Spara kortlek till enheten i st\u00e4llet.'));
     }
 
     function importDeck(event) {
         const file = event.target.files?.[0];
         if (!file) return;
+        const input = event.target;
         const reader = new FileReader();
         reader.onload = () => {
             try {
                 const deck = JSON.parse(reader.result);
-                if (!deck || !Array.isArray(deck.dares) || deck.dares.some(card => !card || typeof card.text !== 'string')) throw new Error('Ogiltig kortlek');
-                deckDares = deck.dares.map(card => ({
-                    text: card.text.trim(),
-                    tags: Array.isArray(card.tags) ? card.tags.filter(tag => typeof tag === 'string') : [],
-                    equipmentAlternatives: Array.isArray(card.equipmentAlternatives) ? card.equipmentAlternatives : [],
-                    minPlayers: Number.isInteger(card.minPlayers) ? card.minPlayers : undefined,
-                    answererGender: typeof card.answererGender === 'string' ? card.answererGender : undefined
+                if (!deck || !Array.isArray(deck.dares) || !deck.dares.length || deck.dares.some(card => !card || typeof card.text !== 'string' || !card.text.trim())) {
+                    throw new Error(architectTr('Filen inneh\u00e5ller ingen giltig kortlek.'));
+                }
+                if (deck.kind != null && deck.kind !== DECK_KIND) throw new Error(architectTr('Kortleken h\u00f6r till den andra arkitekten.'));
+                if (hasUnsavedWork() && !confirm(architectTr('En ny kortlek ers\u00e4tter din osparade lista och text. Vill du forts\u00e4tta?'))) return;
+                const { dares, name, kind, difficulty, ...metadata } = deck;
+                deckMetadata = metadata;
+                deckDares = dares.map(card => ({
+                    ...card,
+                    text: card.text,
+                    tags: Array.isArray(card.tags) ? [...new Set(card.tags.filter(tag => typeof tag === 'string'))] : []
                 }));
-                document.getElementById('deckName').value = deck.name || '';
-                if (deck.difficulty) document.getElementById('deckDifficulty').value = deck.difficulty;
+                document.getElementById('deckName').value = typeof name === 'string' ? name : '';
+                const level = document.getElementById('deckDifficulty');
+                const match = Array.from(level.options).find(option => option.value === difficulty);
+                const numbered = /(?:niv\u00e5|level)\s*([1-4])/i.exec(String(difficulty || ''));
+                level.value = match ? match.value : numbered ? level.options[Number(numbered[1]) - 1].value : defaultDifficulty;
+                resetComposer();
                 renderOutput();
-                saveDraft();
-                alert('Kortleken importerades! 💋');
-            } catch { alert('Kunde inte importera filen. Kontrollera att det är en giltig Dare Me-JSON.'); }
-            event.target.value = '';
+                markDeckSaved();
+                alert(architectTr('Kortleken importerades!'));
+            } catch (error) {
+                alert(error instanceof SyntaxError ? architectTr('Kunde inte l\u00e4sa JSON-filen.') : error.message);
+            } finally { input.value = ''; }
         };
+        reader.onerror = () => { input.value = ''; alert(architectTr('Kunde inte l\u00e4sa filen.')); };
         reader.readAsText(file);
     }
 
     window.getArchitectDeck = () => {
         const name = requireDeckName();
-        return name ? { name, difficulty: document.getElementById('deckDifficulty').value, dares: deckDares } : null;
+        return name && builderCanExport() ? deckForExport(name) : null;
     };
+
+    window.addEventListener('beforeunload', event => {
+        if (!hasUnsavedWork()) return;
+        event.preventDefault();
+        event.returnValue = '';
+    });
+    markDeckSaved();
+    architectLanguage.bind();
+    window.addEventListener('storage', event => {
+        if (event.key !== 'dareme_language_pilot' && event.key !== null) return;
+        architectLanguage.sync();
+        const select = document.getElementById('removeCardSelect');
+        const previousSelection = select.value;
+        renderOutput();
+        select.value = previousSelection;
+        updateRemoveButton();
+        document.querySelector('.btn-gen').textContent = architectTr(editingIndex === null ? addButtonText : 'UPPDATERA KORT ✏️');
+        const keyboard = document.getElementById('keyboardToggle');
+        keyboard.textContent = architectTr(keyboard.dataset.keyboard === 'shown' ? '⌨️ DÖLJ TANGENTBORD' : '⌨️ VISA TANGENTBORD');
+        refreshTagSelections(document.getElementById('dareText').value);
+        hidePreview();
+    });
 
     window.addEventListener('load', () => {
         arrangeCategoryColumns();
@@ -1178,16 +1275,15 @@
         sortWordButtons();
         document.querySelectorAll('.tag-check').forEach(checkbox => {
             checkbox.addEventListener('change', () => {
-                if (!automaticallyCheckedTags.has(checkbox.value)) {
-                    checkbox.dataset.manual = checkbox.checked ? 'true' : 'false';
-                }
+                manualTags.set(checkbox.value, checkbox.checked);
+                refreshTagSelections(document.getElementById('dareText').value);
             });
         });
         const txtArea = document.getElementById('dareText');
         const keyboardButton = document.getElementById('keyboardToggle');
         txtArea.addEventListener('focus', () => {
             keyboardButton.dataset.keyboard = 'shown';
-            keyboardButton.textContent = '⌨️ DÖLJ TANGENTBORD';
+            keyboardButton.textContent = architectTr('⌨️ DÖLJ TANGENTBORD');
         });
         renderOutput();
     });

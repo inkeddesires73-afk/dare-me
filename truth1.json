@@ -7,562 +7,643 @@
       "tags": [
         "flirt",
         "group"
-      ]
+      ],
+      "textEn": "Who in the room has the most charming look or presence tonight?"
     },
     {
       "text": "Vad var din allra första tanke om [TARGET] när ni träffades första gången?",
       "tags": [
         "flirt"
-      ]
+      ],
+      "textEn": "What was the very first thing you thought about [TARGET] when you met?"
     },
     {
       "text": "Vilket klädesplagg på någon här i rummet passar personen allra bäst?",
       "tags": [
         "flirt",
         "group"
-      ]
+      ],
+      "textEn": "Which outfit item in the room suits the person wearing it best?"
     },
     {
       "text": "Vem här i rummet tror du ger de absolut bästa kramarna?",
       "tags": [
         "flirt",
         "group"
-      ]
+      ],
+      "textEn": "Who here do you think gives the very best hugs?"
     },
     {
       "text": "Har du någonsin kommit på dig själv med att rodna på grund av någon som sitter här?",
       "tags": [
         "flirt",
         "personal"
-      ]
+      ],
+      "textEn": "Have you ever caught yourself blushing because of someone in this room?"
     },
     {
       "text": "Vilken egenskap eller detalj hos [TARGET] tycker du är mest attraktiv?",
       "tags": [
         "flirt"
-      ]
+      ],
+      "textEn": "What quality or little detail about [TARGET] do you find most attractive?"
     },
     {
       "text": "Vem i rummet skulle du ta med dig till en öde ö om du bara fick välja en person?",
       "tags": [
         "flirt",
         "group"
-      ]
+      ],
+      "textEn": "If you could take just one person in this room to a desert island, who would it be?"
     },
     {
       "text": "Har du någonsin haft en oskyldig crush på någon som sitter i detta rum?",
       "tags": [
         "flirt",
         "personal"
-      ]
+      ],
+      "textEn": "Have you ever had a harmless crush on someone in this room?"
     },
     {
       "text": "Vilken parfym eller doft på någon här i rummet tycker du doftar godast?",
       "tags": [
         "flirt",
         "group"
-      ]
+      ],
+      "textEn": "Whose perfume or scent in this room do you like the most?"
     },
     {
       "text": "Vem här tror du är den största romantikern i hemlighet?",
       "tags": [
         "romance",
         "group"
-      ]
+      ],
+      "textEn": "Who here do you think is secretly the biggest romantic?"
     },
     {
       "text": "Vilket första intryck tror du att de andra runt bordet fick av dig när ni först sågs?",
       "tags": [
         "personal",
         "group"
-      ]
+      ],
+      "textEn": "What first impression do you think the others around the table had of you?"
     },
     {
       "text": "Om du var tvungen att gå på en romantisk middag med någon här ikväll, vem väljer du?",
       "tags": [
         "flirt",
         "group"
-      ]
+      ],
+      "textEn": "If you had to go on a romantic dinner date with someone here tonight, who would you pick?"
     },
     {
       "text": "Vem i rummet har det finaste leendet enligt dig?",
       "tags": [
         "flirt",
         "group"
-      ]
+      ],
+      "textEn": "Who in the room has the nicest smile, in your opinion?"
     },
     {
       "text": "Har du någonsin låtsats gilla samma musik eller intresse som en crush bara för att imponera?",
       "tags": [
         "flirt",
         "personal"
-      ]
+      ],
+      "textEn": "Have you ever pretended to share a crush's taste in music or their interests just to impress them?"
     },
     {
       "text": "Vem här i rummet tror du är mest blyg när det kommer till att ta första steget?",
       "tags": [
         "flirt",
         "group"
-      ]
+      ],
+      "textEn": "Who here do you think is shyest about making the first move?"
     },
     {
       "text": "Vad i detta rum skapar mest pirr i magen för dig just nu?",
       "tags": [
         "flirt",
         "personal"
-      ]
+      ],
+      "textEn": "What in this room is giving you the most butterflies right now?"
     },
     {
       "text": "Hur minns du din allra första kyss: var den magisk eller mest stel och pinsam?",
       "tags": [
         "romance",
         "experiences"
-      ]
+      ],
+      "textEn": "How do you remember your very first kiss: was it magical, or mostly stiff and awkward?"
     },
     {
       "text": "Hur ser din absoluta drömkyss ut: mjuk och trevande eller spontan och passionerad?",
       "tags": [
         "romance",
         "fantasies"
-      ]
+      ],
+      "textEn": "What's your dream kiss like: soft and tentative or spontaneous and passionate?"
     },
     {
       "text": "Vem här i rummet tror du är bäst på att kyssas?",
       "tags": [
         "flirt",
         "group"
-      ]
+      ],
+      "textEn": "Who here do you think is the best kisser?"
     },
     {
       "text": "Föredrar du att hålla handen offentligt eller hålla kärleksbetygelser mer privata?",
       "tags": [
         "romance",
         "personal"
-      ]
+      ],
+      "textEn": "Do you like holding hands in public, or do you prefer to keep displays of affection private?"
     },
     {
       "text": "Vad är det mest romantiska du någonsin sett på film som du själv skulle vilja uppleva?",
       "tags": [
         "romance",
         "fantasies"
-      ]
+      ],
+      "textEn": "What's the most romantic thing you've ever seen in a film that you'd like to experience yourself?"
     },
     {
       "text": "Hur reagerar du när någon du gillar stryker dig lätt över armen eller ryggen?",
       "tags": [
         "romance",
         "personal"
-      ]
+      ],
+      "textEn": "How do you react when someone you like brushes a hand lightly over your arm or back?"
     },
     {
       "text": "Föredrar du långa kramar eller mjuka pussar på pannan och kinden?",
       "tags": [
         "romance",
         "personal"
-      ]
+      ],
+      "textEn": "Do you prefer long hugs or gentle kisses on the forehead and cheek?"
     },
     {
       "text": "Har du någonsin övat på att kyssas mot en kudde, en spegel eller din egen hand?",
       "tags": [
         "romance",
         "experiences"
-      ]
+      ],
+      "textEn": "Have you ever practised kissing on a pillow, a mirror or your own hand?"
     },
     {
       "text": "Vilken typ av komplimang gör dig genuint generad på ett positivt sätt?",
       "tags": [
         "personal",
         "romance"
-      ]
+      ],
+      "textEn": "What kind of compliment makes you genuinely blush in a good way?"
     },
     {
       "text": "Föredrar du en myskväll hemma i soffan framför en utekväll med fest?",
       "tags": [
         "personal",
         "romance"
-      ]
+      ],
+      "textEn": "Would you rather spend a cosy evening on the sofa or go out partying?"
     },
     {
       "text": "Vad tycker du är viktigast på en första dejt: djupa samtal eller mycket skratt?",
       "tags": [
         "romance",
         "personal"
-      ]
+      ],
+      "textEn": "What matters more on a first date: deep conversation or lots of laughter?"
     },
     {
       "text": "Har du någonsin kysst någon under stjärnorna eller i ösregn?",
       "tags": [
         "romance",
         "experiences"
-      ]
+      ],
+      "textEn": "Have you ever kissed someone under the stars or in pouring rain?"
     },
     {
       "text": "Vem här i rummet skulle du helst vilja dansa en tryckare med?",
       "tags": [
         "flirt",
         "group"
-      ]
+      ],
+      "textEn": "Who in this room would you most like to slow dance with?"
     },
     {
       "text": "Vad är det gulligaste smeknamnet någon någonsin har gett dig?",
       "tags": [
         "romance",
         "personal"
-      ]
+      ],
+      "textEn": "What's the cutest nickname anyone has ever given you?"
     },
     {
       "text": "Hur känner du inför att få nackmassage eller fotmassage av någon du tycker om?",
       "tags": [
         "romance",
         "personal"
-      ]
+      ],
+      "textEn": "How do you feel about getting a neck or foot massage from someone you like?"
     },
     {
       "text": "Har du någonsin blivit så pirrig av en persons närhet att du tappat orden helt?",
       "tags": [
         "flirt",
         "experiences"
-      ]
+      ],
+      "textEn": "Have you ever had so many butterflies around someone that you lost your words completely?"
     },
     {
       "text": "Vilken kändis var din allra första stora barndomscrush?",
       "tags": [
         "flirt",
         "personal"
-      ]
+      ],
+      "textEn": "Which celebrity was your first big childhood crush?"
     },
     {
       "text": "Har du någonsin skrivit ett kärleksbrev eller ett långt sms som du aldrig vågade skicka?",
       "tags": [
         "romance",
         "experiences"
-      ]
+      ],
+      "textEn": "Have you ever written a love letter or a long text you never dared to send?"
     },
     {
       "text": "Hur brukar du bete dig när du är i närheten av någon du verkligen gillar: blir du tyst eller pratar du för mycket?",
       "tags": [
         "flirt",
         "personal"
-      ]
+      ],
+      "textEn": "When you're around someone you really like, do you go quiet or talk too much?"
     },
     {
       "text": "Vad är det modigaste du någonsin gjort för att visa någon ditt intresse?",
       "tags": [
         "flirt",
         "experiences"
-      ]
+      ],
+      "textEn": "What's the bravest thing you've ever done to show someone you were interested?"
     },
     {
       "text": "Tror du på kärlek vid första ögonkastet eller måste känslor växa fram långsamt?",
       "tags": [
         "romance",
         "personal"
-      ]
+      ],
+      "textEn": "Do you believe in love at first sight, or do feelings have to grow slowly?"
     },
     {
       "text": "Har du någonsin haft en hemlig crush på en lärare eller en väns syskon?",
       "tags": [
         "flirt",
         "experiences"
-      ]
+      ],
+      "textEn": "Have you ever had a secret crush on a teacher or a friend's sibling?"
     },
     {
       "text": "Vad är din absoluta favoritkärlekslåt som alltid träffar dig rakt i hjärtat?",
       "tags": [
         "romance",
         "personal"
-      ]
+      ],
+      "textEn": "What's your favourite love song that gets you right in the heart every time?"
     },
     {
       "text": "Har du någonsin sparat en bild eller en chatt med någon bara för att läsa om den när du saknat personen?",
       "tags": [
         "romance",
         "experiences"
-      ]
+      ],
+      "textEn": "Have you ever saved a photo or chat so you could come back to it when you missed someone?"
     },
     {
       "text": "Hur tidigt brukar du märka om du klickar emotionellt med en ny person?",
       "tags": [
         "romance",
         "personal"
-      ]
+      ],
+      "textEn": "How soon can you usually tell if you connect emotionally with someone new?"
     },
     {
       "text": "Har du någonsin låtsats vara upptagen för att verka mer svårfångad än du är?",
       "tags": [
         "flirt",
         "experiences"
-      ]
+      ],
+      "textEn": "Have you ever pretended to be busy to make yourself seem harder to get?"
     },
     {
       "text": "Vad är den finaste gesten någon någonsin gjort för att göra dig glad?",
       "tags": [
         "romance",
         "experiences"
-      ]
+      ],
+      "textEn": "What's the sweetest thing anyone has ever done to make you happy?"
     },
     {
       "text": "Har du någonsin känt svartsjuka när en person du gillat i smyg pratat med någon annan?",
       "tags": [
         "romance",
         "personal"
-      ]
+      ],
+      "textEn": "Have you ever felt jealous when someone you secretly liked talked to someone else?"
     },
     {
       "text": "Vad är din bild av en helt perfekt första dejt?",
       "tags": [
         "romance",
         "fantasies"
-      ]
+      ],
+      "textEn": "What does your perfect first date look like?"
     },
     {
       "text": "Har du någonsin råkat skicka ett meddelande om din crush till personen själv av misstag?",
       "tags": [
         "embarrassing",
         "experiences"
-      ]
+      ],
+      "textEn": "Have you ever accidentally sent a message about your crush to your crush?"
     },
     {
       "text": "Vilken egenskap hos en framtida partner värdesätter du allra högst?",
       "tags": [
         "romance",
         "personal"
-      ]
+      ],
+      "textEn": "What quality do you value most in a future partner?"
     },
     {
       "text": "Har du någonsin haft en dröm om en vän som fick dig att se personen i ett helt nytt ljus?",
       "tags": [
         "fantasies",
         "experiences"
-      ]
+      ],
+      "textEn": "Have you ever had a dream about a friend that made you see them in a whole new light?"
     },
     {
       "text": "Vad är det mest pinsamma som någonsin hänt dig på en dejt eller ett häng?",
       "tags": [
         "embarrassing",
         "experiences"
-      ]
+      ],
+      "textEn": "What's the most embarrassing thing that's happened to you on a date or while hanging out?"
     },
     {
       "text": "Har du någonsin fått tunghäfta och sagt något fullständigt obegripligt framför en crush?",
       "tags": [
         "embarrassing",
         "experiences"
-      ]
+      ],
+      "textEn": "Have you ever got tongue-tied and said something completely incomprehensible in front of a crush?"
     },
     {
       "text": "Vad är den sämsta raggningsrepliken du någonsin använt eller fått höra?",
       "tags": [
         "embarrassing",
         "flirt"
-      ]
+      ],
+      "textEn": "What's the worst pick-up line you've ever used or heard?"
     },
     {
       "text": "Har du någonsin snubblat, spillt ut något eller gjort bort dig när du försökt spela cool?",
       "tags": [
         "embarrassing",
         "experiences"
-      ]
+      ],
+      "textEn": "Have you ever tripped, spilled something or made a fool of yourself while trying to play it cool?"
     },
     {
       "text": "Vad är den mest misslyckade presenten du någonsin gett till någon du tyckt om?",
       "tags": [
         "embarrassing",
         "romance"
-      ]
+      ],
+      "textEn": "What's the worst gift you've ever given someone you liked?"
     },
     {
       "text": "Har du någonsin råkat gilla en flera år gammal bild på sociala medier när du snokat på någon?",
       "tags": [
         "embarrassing",
         "experiences"
-      ]
+      ],
+      "textEn": "Have you ever accidentally liked a years-old photo while snooping on someone's social media?"
     },
     {
       "text": "Vad är den konstigaste anledningen till att du tappat intresset för någon du dejtat?",
       "tags": [
         "romance",
         "personal"
-      ]
+      ],
+      "textEn": "What's the strangest reason you've lost interest in someone you were dating?"
     },
     {
       "text": "Har du någonsin låtsats att din telefon ringt för att ta dig ur en stel situation?",
       "tags": [
         "embarrassing",
         "experiences"
-      ]
+      ],
+      "textEn": "Have you ever pretended your phone was ringing to get out of an awkward situation?"
     },
     {
       "text": "Vad är den största missuppfattningen folk brukar få om dig innan de lär känna dig på riktigt?",
       "tags": [
         "personal"
-      ]
+      ],
+      "textEn": "What's the biggest thing people get wrong about you before they really know you?"
     },
     {
       "text": "Har du någonsin gått på en dejt enbart för att få gratis mat eller dryck?",
       "tags": [
         "embarrassing",
         "experiences"
-      ]
+      ],
+      "textEn": "Have you ever gone on a date just for free food or drinks?"
     },
     {
       "text": "Vilket plagg i din garderob tycker du att du ser allra bäst ut i?",
       "tags": [
         "flirt",
         "personal"
-      ]
+      ],
+      "textEn": "What item in your wardrobe do you think you look best in?"
     },
     {
       "text": "Har du någonsin blivit påkommen med att titta lite för länge på någon?",
       "tags": [
         "embarrassing",
         "flirt"
-      ]
+      ],
+      "textEn": "Have you ever been caught looking at someone a little too long?"
     },
     {
       "text": "Vad är det pinsammaste ryktet som någonsin gått om dig i skolan eller bekantskapskretsen?",
       "tags": [
         "embarrassing",
         "personal"
-      ]
+      ],
+      "textEn": "What's the most embarrassing rumour that's ever gone around about you at school or among people you know?"
     },
     {
       "text": "Har du någonsin ljugit om din ålder eller dina erfarenheter för att verka mer mogen?",
       "tags": [
         "embarrassing",
         "personal"
-      ]
+      ],
+      "textEn": "Have you ever lied about your age or experience to seem more mature?"
     },
     {
       "text": "Vad är det längsta du har gått och väntat på att någon ska svara på ett sms?",
       "tags": [
         "romance",
         "experiences"
-      ]
+      ],
+      "textEn": "What's the longest you've waited for someone to reply to a text?"
     },
     {
       "text": "Om du fick radera ett enda pinsamt ögonblick ur ditt liv, vilket skulle det vara?",
       "tags": [
         "embarrassing",
         "personal"
-      ]
+      ],
+      "textEn": "If you could erase one embarrassing moment from your life, which would it be?"
     },
     {
       "text": "Vem i rummet känner du att du kan anförtro dina djupaste hemligheter till?",
       "tags": [
         "group",
         "personal"
-      ]
+      ],
+      "textEn": "Who here would you trust with your deepest secrets?"
     },
     {
       "text": "Vad är det viktigaste för dig för att du ska känna dig helt trygg med en ny person?",
       "tags": [
         "boundaries",
         "personal"
-      ]
+      ],
+      "textEn": "What matters most to you when it comes to feeling completely safe with someone new?"
     },
     {
       "text": "Har du någonsin brutit ett löfte till en nära vän och burit på dåligt samvete för det?",
       "tags": [
         "personal",
         "experiences"
-      ]
+      ],
+      "textEn": "Have you ever broken a promise to a close friend and felt guilty about it afterwards?"
     },
     {
       "text": "Vad är din absoluta gräns för vad du kan förlåta hos en person du tycker om?",
       "tags": [
         "boundaries",
         "personal"
-      ]
+      ],
+      "textEn": "What's a line you couldn't forgive someone you care about for crossing?"
     },
     {
       "text": "Hur visar du tydligast för någon att du bryr dig om personen på riktigt?",
       "tags": [
         "romance",
         "personal"
-      ]
+      ],
+      "textEn": "How do you make it clear to someone that you genuinely care about them?"
     },
     {
       "text": "Har du någonsin dolt något stort för dina föräldrar som dina vänner vet om?",
       "tags": [
         "personal",
         "experiences"
-      ]
+      ],
+      "textEn": "Have you ever kept something big from your parents that your friends knew about?"
     },
     {
       "text": "Vad är det mest värdefulla rådet om relationer som du någonsin har fått?",
       "tags": [
         "romance",
         "personal"
-      ]
+      ],
+      "textEn": "What's the most valuable relationship advice you've ever received?"
     },
     {
       "text": "Tycker du att det är lätt eller svårt att be om ursäkt när du har gjort fel?",
       "tags": [
         "personal"
-      ]
+      ],
+      "textEn": "Is it easy or hard for you to apologise when you've done something wrong?"
     },
     {
       "text": "Vem här i rummet tycker du är den mest omtänksamma personen?",
       "tags": [
         "group",
         "romance"
-      ]
+      ],
+      "textEn": "Who do you think is the most caring person in this room?"
     },
     {
       "text": "Har du någonsin ställt upp för en vän trots att det kostat dig mycket personligen?",
       "tags": [
         "personal",
         "experiences"
-      ]
+      ],
+      "textEn": "Have you ever been there for a friend even though it cost you a lot personally?"
     },
     {
       "text": "Vad är den viktigaste egenskapen hos en riktigt bra vän enligt dig?",
       "tags": [
         "personal",
         "relationships"
-      ]
+      ],
+      "textEn": "What's the most important quality in a really good friend, in your opinion?"
     },
     {
       "text": "Har du någonsin känt dig utanför i ett sammanhang men låtsats som ingenting?",
       "tags": [
         "personal",
         "experiences"
-      ]
+      ],
+      "textEn": "Have you ever felt left out but pretended nothing was wrong?"
     },
     {
       "text": "Hur hanterar du att få ett nej eller bli avvisad av någon du visat intresse för?",
       "tags": [
         "flirt",
         "personal"
-      ]
+      ],
+      "textEn": "How do you handle hearing no or being rejected by someone you've shown interest in?"
     },
     {
       "text": "Vad är en sak om dig själv som nästan ingen i detta rum känner till ännu?",
       "tags": [
         "personal",
         "group"
-      ]
+      ],
+      "textEn": "What's one thing about you that almost no one in this room knows yet?"
     },
     {
       "text": "Om du fick ge ett enda uppriktigt råd till ditt yngre jag, vad skulle du säga?",
       "tags": [
         "personal"
-      ]
+      ],
+      "textEn": "If you could give your younger self one honest piece of advice, what would it be?"
     },
     {
       "text": "Om alla här fick ställa en gemensam, helt ärlig fråga till dig just nu, vad skulle du svara på utan att tveka?",
       "tags": [
         "group",
         "personal"
-      ]
+      ],
+      "textEn": "If everyone here could agree on one completely honest question to ask you right now, what would you answer without hesitating?"
     },
     {
       "text": "Har du någonsin kysst någon och ångrat det direkt efteråt?",
       "tags": [
         "romance",
         "experiences"
-      ]
+      ],
+      "textEn": "Have you ever kissed someone and immediately regretted it?"
     },
     {
       "text": "Har du någonsin skickat ett meddelande till fel person när det egentligen var menat för någon du flörtade med?",
@@ -570,56 +651,64 @@
         "embarrassing",
         "flirt",
         "experiences"
-      ]
+      ],
+      "textEn": "Have you ever sent a message to the wrong person when it was meant for someone you were flirting with?"
     },
     {
       "text": "Har du någonsin haft en crush på en lärare, chef eller en väns partner?",
       "tags": [
         "flirt",
         "experiences"
-      ]
+      ],
+      "textEn": "Have you ever had a crush on a teacher, a boss or a friend's partner?"
     },
     {
       "text": "Vilken del av din kropp får du oftast komplimanger för?",
       "tags": [
         "flirt",
         "personal"
-      ]
+      ],
+      "textEn": "What part of your body do you get complimented on most often?"
     },
     {
       "text": "Föredrar du att ta initiativet själv eller vill du att den andra personen gör det?",
       "tags": [
         "flirt",
         "personal"
-      ]
+      ],
+      "textEn": "Do you prefer to make the first move or have the other person make it?"
     },
     {
       "text": "Har du någonsin ljugit om hur många personer du har kysst?",
       "tags": [
         "embarrassing",
         "experiences"
-      ]
+      ],
+      "textEn": "Have you ever lied about how many people you've kissed?"
     },
     {
       "text": "Vad är det första du lägger märke till hos en person som du attraheras av?",
       "tags": [
         "flirt",
         "personal"
-      ]
+      ],
+      "textEn": "What's the first thing you notice about someone you're attracted to?"
     },
     {
       "text": "Har du någonsin haft känslor för någon som du visste att du inte borde tycka om?",
       "tags": [
         "romance",
         "experiences"
-      ]
+      ],
+      "textEn": "Have you ever had feelings for someone you knew you shouldn't like?"
     },
     {
       "text": "Föredrar du en romantisk middag eller en spontan utekväll?",
       "tags": [
         "romance",
         "personal"
-      ]
+      ],
+      "textEn": "Do you prefer a romantic dinner or a spontaneous night out?"
     }
   ]
 }
