@@ -367,6 +367,12 @@
             <p><strong>Stearin:</strong> Använd endast ljus som är avsedda för kroppsanvändning och säljs i sexbutiker. Använd aldrig vanliga ljus.</p>
         </div>
 
+        <section id="copyright" aria-labelledby="copyright-heading">
+            <h2 id="copyright-heading">Upphovsrätt</h2>
+            <p><strong>© 2026 Made by Lexi</strong></p>
+            <p>Du får gärna länka till originalspelet. Dare Me får inte återpubliceras, spridas som kopia eller ges ut under annat namn.</p>
+        </section>
+
         <a href="index.html" class="btn-back">TILLBAKA TILL SPELET</a>
     </div>
 
@@ -498,6 +504,12 @@
             <p><strong>Candle wax:</strong> Only use candles designed for body play and sold by adult retailers. Never use ordinary candles.</p>
         </div>
 
+        <section id="copyright" aria-labelledby="copyright-heading">
+            <h2 id="copyright-heading">Copyright</h2>
+            <p><strong>© 2026 Made by Lexi</strong></p>
+            <p>You’re welcome to link to the original game. Dare Me may not be republished, distributed as a copy, or released under another name.</p>
+        </section>
+
         <a href="index.html" class="btn-back">BACK TO THE GAME</a>
     </template>
     <script>
@@ -509,6 +521,7 @@
             document.querySelector('.container').replaceChildren(template.content.cloneNode(true));
             document.documentElement.lang = 'en';
             document.title = 'Rules - Dare Me';
+            if (location.hash === '#copyright') document.getElementById('copyright')?.scrollIntoView();
         })();
     </script>
 
