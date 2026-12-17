@@ -482,6 +482,7 @@ wet-play|wet play
 öron|ears
 över|over
 över knät|over the knee
+Hjälp med kort ↗|Card help ↗
 ← Till huvudsidan|← Back to the game
 ⌨️ VISA TANGENTBORD|⌨️ SHOW KEYBOARD
 ⌨️ DÖLJ TANGENTBORD|⌨️ HIDE KEYBOARD

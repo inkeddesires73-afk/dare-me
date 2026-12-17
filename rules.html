@@ -234,6 +234,13 @@
             h2 { font-size:1.05rem; margin-top:30px; }
             p, li { font-size:.96rem; }
         }
+        #arkitekterna { scroll-margin-top:var(--nav-height,150px); }
+        .creator-help { overflow-wrap:anywhere; }
+        .creator-help h3,.creator-help summary { color:#efd27d; }
+        .creator-help details,.creator-help .save-tip { margin:12px 0; background:#201c13; border:1px solid #695731; border-radius:12px; }
+        .creator-help summary { cursor:pointer; padding:16px; font-weight:700; line-height:1.45; }
+        .creator-help details p { margin:0 16px 16px; }
+        .creator-help .save-tip { padding:16px; }
     </style>
     <link rel="stylesheet" href="./design-system.css">
 </head>
@@ -313,17 +320,37 @@
             <li><strong>Utrustning:</strong> Markera vilka konkreta redskap som finns i rummet. Kort som kräver något som saknas väljs bort automatiskt.</li>
         </ul>
         <h2 id="arkitekterna">🛠️ SÅ FUNGERAR ARKITEKTERNA</h2>
-        <p>Med Arkitekterna kan ni skapa egna Dare- eller Truth-kortlekar som kan sparas och användas i spelet.</p>
-        <ol>
-            <li><strong>Döp kortleken:</strong> Skriv ett namn på kortleken och välj vilken nivå den hör till.</li>
-            <li><strong>Skriv kortet:</strong> Skriv fritt i textrutan eller bygg meningen genom att trycka på orden och fraserna i ordlistorna.</li>
-            <li><strong>Använd platshållare:</strong> Platshållare som <code>[TARGET]</code>, <code>[HEN]</code>, <code>[SUBJECT]</code>, <code>[ACTIVE]</code> och <code>[PARTNER]</code> ersätts automatiskt med rätt spelares namn och pronomen.</li>
-            <li><strong>Välj taggar:</strong> Välj relevanta Veto-taggar för innehållet. Utrustning väljs separat, till exempel dildo, rep eller vibrator.</li>
-            <li><strong>Förhandsgranska:</strong> Tryck <strong>PROVKÖR KORT</strong> för att se hur kortet kan visas. Tryck igen för att fälla in förhandsvisningen.</li>
-            <li><strong>Lägg till:</strong> Tryck <strong>LÄGG TILL I LISTAN</strong> när kortet är färdigt. Det påverkar inte kortleken förrän det läggs till.</li>
-            <li><strong>Spara eller exportera:</strong> Spara kortleken som en JSON-fil på en plats du själv väljer. Den filen kan senare öppnas och importeras igen.</li>
-        </ol>
-        <p>Truth-Arkitekten används för frågor och Dare-Arkitekten för uppdrag. De har separata ordlistor, taggar och kortlekar. En färdig kortlek kan läggas till i ett spel eller delas med spelskaparen och vem vet, kanske dyker något av innehållet upp i en framtida uppdatering av korten.</p>
+        <section class="creator-help">
+            <p>Välj <strong>Dare</strong> för uppdrag eller <strong>Truth</strong> för frågor på startsidan. Varje kortlek innehåller en korttyp. Du kan växla mellan <strong>Enkelt läge</strong> och <strong>Avancerat läge</strong> medan du skriver. Utkastet följer med.</p>
+            <h3>Skapa ditt första kort i enkelt läge</h3>
+            <ol>
+                <li><strong>Välj nivå.</strong> Alla kort i leken får samma nivå. Om du byter nivå ändras den för hela leken.</li>
+                <li><strong>Välj roller.</strong> A har turen. B är en annan spelare och C en tredje. Välj Solo om bara A ska nämnas. Ni behöver ändå minst två spelare i spelet. I Dare kan du välja Alla, Kvinna eller Man för varje roll. Låt Alla stå kvar när kön saknar betydelse.</li>
+                <li><strong>Skriv och prova.</strong> Tryck på en spelarbricka där namnet ska stå. Spelet lägger till A i början om du inte placerar A själv. Tryck på en namnbricka i texten för att växla mellan exempelvis Lisa och Lisas. Under <strong>Fler sätt att nämna spelarna</strong> väljer du spelarens bokstav bredvid rätt ordform. Byt exempelpersoner för att testa texten. Det ändrar inga spelarkrav.</li>
+                <li><strong>Kontrollera kraven.</strong> Granska de föreslagna taggarna. Lägg till sådant som saknas och ta bort felaktiga förslag. I Dare anger du även utrustning och vilka par som har intim kontakt. I Truth kan du begränsa vem som får svara.</li>
+                <li><strong>Granska kortet.</strong> Kontrollera namn, roller och krav. Välj Tillbaka om du vill ändra något. Tryck på <strong>Lägg till i listan</strong> för att lägga kortet i leken.</li>
+            </ol>
+            <p class="save-tip"><strong>Spara innan du stänger.</strong> Öppna <strong>Min kortlek</strong> längst ned, döp leken och välj <strong>Spara kortlek till enheten</strong>. Då får du en JSON-fil. Ett utkast som du inte lagt till eller uppdaterat följer inte med.</p>
+            <details>
+                <summary>Vilka par ska jag välja i Dare?</summary>
+                <p>Om A har intim kontakt med B och C var för sig väljer du <strong>A ↔ B</strong> och <strong>A ↔ C</strong>. Välj också <strong>B ↔ C</strong> om de har kontakt med varandra. Spelet kontrollerar bådas läggning i varje valt par.</p>
+                <p>För trepersonerskort med intimitetstaggar kontrolleras automatiskt alla tre paren om du inte anger egna par. Kontrollera alltid valen mot texten. Spelet kan missa sådant som bara står i fritext. Alla inblandades veton gäller i Dare. I Truth gäller svararens veton. Fråga alltid varandra först.</p>
+            </details>
+            <details>
+                <summary>Hur många måste vara med i spelet?</summary>
+                <p>Steg 2 gäller rollerna på kortet. Steg 4 gäller hela gruppen. Ska A och B uppträda inför två åskådare? Ange minst 4 i steg 4. Åskådarna får inga egna roller. Lämna antalet tomt om spelet ska avgöra det automatiskt.</p>
+            </details>
+            <details>
+                <summary>Hur spelar jag med eller ändrar en sparad lek?</summary>
+                <p><strong>Spela.</strong> Välj Spela och ett spelläge. Öppna <strong>Spelinställningar &amp; nivåer</strong>, välj <strong>Lägg till egen kortlek</strong> och öppna JSON-filen. Kryssa i leken. För Truth or Dare behöver du välja både frågor och uppdrag.</p>
+                <p><strong>Redigera.</strong> Öppna rätt Arkitekt och välj <strong>Min kortlek → Öppna sparad kortlek</strong>. Välj ett kort i listan, redigera det och tryck på <strong>Uppdatera kort</strong>. Spara leken på nytt. Att skicka leken till spelskaparen är frivilligt.</p>
+            </details>
+            <details>
+                <summary>Avancerat läge och platshållare</summary>
+                <p>Skriv fritt eller välj ord och fraser. Tryck på <strong>Provkör kort</strong> för att se exempelnamn. A motsvarar <code>[ACTIVE]</code>, B <code>[TARGET]</code> och C <code>[PARTNER]</code>.</p>
+                <p>För B ger <code>[TARGETS]</code> namn i ägarform, <code>[SUBJECT]</code> han/hon, <code>[HEN]</code> honom/henne och <code>[HENS]</code> hans/hennes. För A och C används exempelvis <code>[ACTIVE_POSSESSIVE]</code> och <code>[PARTNER_SUBJECT]</code>. Du kan alltid infoga ordformen som en bricka i enkelt läge och växla tillbaka.</p>
+            </details>
+        </section>
 
         <h2 id="veto">🛡️ DIN TRYGGHET – VETO-SYSTEMET</h2>
         <p>Veto-systemet är byggt för att automatiskt filtrera bort uppdrag som rör ämnen du eller din motspelare valt att undvika. Det är ett kraftfullt verktyg för att skapa en trygg miljö, men säkerheten är ett samspel mellan tekniken och er spelare.</p>
@@ -450,17 +477,37 @@
             <li><strong>Equipment:</strong> Select what's available in the room. The game filters out cards that require equipment you don't have.</li>
         </ul>
         <h2 id="arkitekterna">🛠️ USING THE ARCHITECTS</h2>
-        <p>Use the Architects to create your own Dare or Truth decks, then save them and play them in the game.</p>
-        <ol>
-            <li><strong>Name the deck:</strong> Enter a name and choose its level.</li>
-            <li><strong>Write the card:</strong> Type freely, or build a sentence by selecting words and phrases from the word lists.</li>
-            <li><strong>Use placeholders:</strong> Placeholders such as <code>[TARGET]</code>, <code>[HEN]</code>, <code>[SUBJECT]</code>, <code>[ACTIVE]</code> and <code>[PARTNER]</code> are replaced with the appropriate names and pronouns.</li>
-            <li><strong>Choose tags:</strong> Select the relevant veto tags for the card. Choose equipment separately, such as a dildo, rope or vibrator.</li>
-            <li><strong>Preview:</strong> Press <strong>PREVIEW CARD</strong> to see how the card might appear. Press it again to close the preview.</li>
-            <li><strong>Add the card:</strong> Press <strong>ADD TO LIST</strong> when the card is ready. It won't appear in your deck until you add it.</li>
-            <li><strong>Save or export:</strong> Save your deck as a JSON file wherever you like. You can open or import it again later.</li>
-        </ol>
-        <p>Use the Truth Architect for questions and the Dare Architect for challenges. Each has its own word lists, tags and decks. You can add a finished deck to your game or share it with the game's creator. Who knows? Some of your cards might appear in a future update.</p>
+        <section class="creator-help">
+            <p>On the home screen, choose <strong>Dare</strong> for challenges or <strong>Truth</strong> for questions. Each deck holds one card type. Switch between <strong>Guided Creator</strong> and <strong>Advanced Creator</strong> at any time. Your draft stays with you.</p>
+            <h3>Make your first card in Guided Creator</h3>
+            <ol>
+                <li><strong>Choose a level.</strong> The level applies to the whole deck, including cards you’ve already added.</li>
+                <li><strong>Choose roles.</strong> A takes the turn. B is another player and C is a third. Choose Solo if the card only mentions A. The game still needs at least two players. In Dare, choose Anyone, Woman or Man for each role. Leave Anyone selected if gender doesn’t matter.</li>
+                <li><strong>Write and preview.</strong> Tap a player chip to insert a name. The game adds A at the start unless you place A yourself. Tap a name in the text to switch between Lisa and Lisa’s, for example. Under <strong>More ways to refer to players</strong>, tap the player’s letter beside the word you need. Changing sample players only affects the preview.</li>
+                <li><strong>Check requirements.</strong> Review suggested tags, add missing ones and remove incorrect suggestions. For Dare, check equipment and which pairs have intimate contact. For Truth, you can restrict who answers.</li>
+                <li><strong>Review the card.</strong> Check the names, roles and requirements. Use Back to make changes. Choose <strong>Add to list</strong> to add the card to your deck.</li>
+            </ol>
+            <p class="save-tip"><strong>Save before closing.</strong> Open <strong>My deck</strong> at the bottom, name your deck and choose <strong>Save deck to device</strong>. This downloads a JSON file. Drafts and edits are only included once you add or update the card.</p>
+            <details>
+                <summary>Which pairs should I choose in Dare?</summary>
+                <p>If A has intimate contact with B and C separately, select <strong>A ↔ B</strong> and <strong>A ↔ C</strong>. Include <strong>B ↔ C</strong> if they also interact with each other. The game checks both players’ preferences for each selected pair.</p>
+                <p>For three-player cards with intimacy tags, the game checks all three pairs unless you choose specific pairs. Always check the selections against your text. The game can miss details in free text. Dare checks everyone involved for vetoes. Truth checks the person answering. Always ask for consent first.</p>
+            </details>
+            <details>
+                <summary>How many people need to be in the game?</summary>
+                <p>Step 2 sets the roles. Step 4 sets the minimum size of the whole group. If A and B perform for two spectators, enter 4 in step 4. The spectators have no assigned roles. Leave this blank for automatic selection.</p>
+            </details>
+            <details>
+                <summary>How do I play or edit a saved deck?</summary>
+                <p><strong>Play.</strong> Select Play and choose a game mode. Under <strong>Game settings &amp; levels</strong>, choose <strong>Import a custom deck</strong>, open the JSON file and tick the deck. Truth or Dare needs both questions and challenges.</p>
+                <p><strong>Edit.</strong> Open the matching Architect and choose <strong>My deck → Open saved deck</strong>. Select a card, edit it and choose <strong>Update card</strong>. Save the deck again. Sharing it with the game’s creator is optional.</p>
+            </details>
+            <details>
+                <summary>Advanced Creator and placeholders</summary>
+                <p>Type freely or pick words and phrases. Choose <strong>Preview card</strong> to see sample names. A corresponds to <code>[ACTIVE]</code>, B to <code>[TARGET]</code> and C to <code>[PARTNER]</code>.</p>
+                <p>For B, use <code>[TARGETS]</code> for a possessive name, <code>[SUBJECT]</code> for they, <code>[HEN]</code> for them and <code>[HENS]</code> for their. Examples for A and C include <code>[ACTIVE_POSSESSIVE]</code> and <code>[PARTNER_SUBJECT]</code>. You can also insert these forms as chips in Guided Creator and switch back.</p>
+            </details>
+        </section>
 
         <h2 id="veto">🛡️ HOW THE VETO SYSTEM WORKS</h2>
         <p>The veto system filters out cards on topics you or the other player chose to avoid. It helps you respect each other's boundaries, but keeping the game safe is something you do together.</p>
@@ -516,9 +563,13 @@
         (() => {
             let locale = 'sv';
             try { if (localStorage.getItem('dareme_language_pilot') === 'en') locale = 'en'; } catch {}
-            if (locale !== 'en') return;
+            const trackNav=()=>new ResizeObserver(([entry])=>{
+                document.documentElement.style.setProperty('--nav-height',entry.target.offsetHeight+24+'px');
+            }).observe(document.querySelector('.rules-nav'));
+            if (locale !== 'en') {trackNav();return;}
             const template = document.getElementById('rules-english');
             document.querySelector('.container').replaceChildren(template.content.cloneNode(true));
+            trackNav();
             document.documentElement.lang = 'en';
             document.title = 'Rules - Dare Me';
             if (location.hash === '#copyright') document.getElementById('copyright')?.scrollIntoView();
