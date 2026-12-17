@@ -591,6 +591,7 @@
         .environment-actions .btn { padding: 6px 10px; font-size: 0.68rem; }
     </style>
     <link rel="stylesheet" href="./design-system.css?v=11">
+<script src="./role-words.js"></script>
 </head>
 <body class="app-shell is-host">
 
@@ -1105,7 +1106,7 @@
                 const normalized = {
                     id,
                     ...(['sv', 'en'].includes(card.language) ? { language: card.language } : {}),
-                    text: card.text.trim().slice(0, 1500).replace(/\[(ACTIVE|TARGETS?|PARTNER|HEN|HENS|SUBJECT)\]/gi, token => token.toUpperCase()),
+                    text: card.text.trim().slice(0, 1500).replace(DareRoleWords.pattern, token => token.toUpperCase()),
                     tags: Array.isArray(card.tags) ? card.tags.filter(tag => typeof tag === 'string').slice(0, 30) : [],
                     equipmentAlternatives: Array.isArray(card.equipmentAlternatives) ? card.equipmentAlternatives.filter(group => Array.isArray(group) && group.every(item => typeof item === 'string')).slice(0, 10) : [],
                     ...(card.tagOverrides && typeof card.tagOverrides === 'object' && !Array.isArray(card.tagOverrides)
@@ -2665,11 +2666,6 @@
         saveLocal();
     };
 
-    const sexualDareTags = new Set(['oral', 'masturbation', 'penetration', 'genitals', 'sex_toys', 'anal']);
-    function isSexualDare(dare) {
-        return (dare.tags || []).some(tag => sexualDareTags.has(tag));
-    }
-
     function orientationAllows(actor, target) {
         if (!actor || !target || !actor.pref || !target.pref) return true;
         if (actor.gender === target.gender) {
@@ -2786,17 +2782,8 @@
     }
 
     function sexualPairsArePossible(dare, active, target, partner) {
-        if (!isSexualDare(dare)) return true;
-        const hasExplicitPairs = Array.isArray(dare.sexualPairs);
-        let pairs = hasExplicitPairs ? dare.sexualPairs : [['active', 'target']];
-
-        // Bakåtkompatibilitet för egna kort med PARTNER men utan metadata.
-        if (!hasExplicitPairs && dare.text.includes('[PARTNER]')) {
-            pairs = [['active', 'target'], ['partner', 'target']];
-        }
-
-        return pairs.every(pair => {
-            if (!Array.isArray(pair) || pair.length !== 2) return false;
+        return DareRoleWords.pairsFor(dare).every(pair => {
+            if (!Array.isArray(pair) || pair.length !== 2 || pair[0] === pair[1]) return false;
             const first = playerForRole(pair[0], active, target, partner);
             const second = playerForRole(pair[1], active, target, partner);
             return Boolean(first && second && pairIsAllowed(first, second));
@@ -2875,7 +2862,7 @@
     function playerCountIsEnough(dare) {
         const text = String(dare.text || '').toLowerCase();
         let required = Number.isInteger(dare.minPlayers) ? dare.minPlayers : 2;
-        if (dare.text.includes('[PARTNER]')) required = Math.max(required, 3);
+        if (DareRoleWords.partner.test(dare.text)) required = Math.max(required, 3);
         if (textHas(text, /två\s+(hemliga|tysta|andra)\s+(med)?spelare|två\s+spelare/)) required = Math.max(required, 4);
         else if (textHas(text, /tre\s+(hemliga|tysta|andra)\s+(med)?spelare|tre\s+spelare/)) required = Math.max(required, 5);
         else if (textHas(text, cardExpressionPatterns.multiPlayer) || textHas(text, /flera\s+medverkande|\båt\s+alla\b/)) required = Math.max(required, 3);
@@ -2883,6 +2870,11 @@
     }
 
     function dareIsAllowed(dare, active, target, partner, isTruthCard = false) {
+        // Apply existing role checks to all inflections, leaving the actual card intact.
+        if (/\[(ACTIVE|PARTNER)_/.test(dare.text)) {
+            dare = {...dare, text:dare.text.replace(DareRoleWords.pattern, (token,key) =>
+                key.includes('_') ? '[' + key.split('_')[0] + ']' : token)};
+        }
         if (dare.answererGender === 'woman' && active?.gender !== 'kvinna') return false;
         if (dare.answererGender === 'man' && active?.gender !== 'man') return false;
         if (dare.answererGender === 'woman_or_bi_man' && !(active?.gender === 'kvinna' || (active?.gender === 'man' && active?.pref === 'bi'))) return false;
@@ -2965,9 +2957,9 @@
                 if (!ignoreUsed && usedDareKeys.has(effectiveKey)) continue;
                 for (const target of validTargets) {
                     const partnerCandidates = state.players.filter(p => p.id !== active.id && p.id !== target.id);
-                    const partners = dare.text.includes('[PARTNER]') ? partnerCandidates : [null];
+                    const partners = DareRoleWords.partner.test(dare.text) ? partnerCandidates : [null];
                     for (const partner of partners) {
-                        if (/\[(?:ACTIVE|PARTNER)\]/.test(dare.text) && !partner && dare.text.includes('[PARTNER]')) continue;
+                        if (/\[(?:ACTIVE|PARTNER)\]/.test(dare.text) && !partner && DareRoleWords.partner.test(dare.text)) continue;
                         if (dareIsAllowed(dare, active, target, partner, useTruth)) turns.push({ dare, sourceId: cardSourceId, dareIndex, target, partner });
                     }
                 }
@@ -3012,33 +3004,15 @@
             state.currentCardDareLevel = curLvlId ?? null;
             if (!state.usedDareKeys.includes(dareKey)) state.usedDareKeys.push(dareKey);
             const englishCustom = String(cardSourceId).startsWith('custom:') && (dare.language || language()) === 'en';
-            const ts = englishCustom ? target.name + (/s$/i.test(target.name) ? '’' : '’s')
-                : /[sxz]$/i.test(target.name) ? target.name : target.name + 's';
-            const pronomen = englishCustom ? 'them' : target.gender === 'man' ? 'honom' : 'henne';
-            const pronomenSubject = englishCustom ? 'they' : target.gender === 'man' ? 'han' : 'hon';
-            const pronomenPossessiv = englishCustom ? 'their' : target.gender === 'man' ? 'hans' : 'hennes';
             const usesActivePlaceholder = dare.text.includes('[ACTIVE]');
-            const renderedText = escapeHtml(dare.text)
-                .replace(/\[ACTIVE\]/g, `<span class="gold-name">${escapeHtml(active.name)}</span>`)
-                .replace(/\[PARTNER\]/g, `<span class="gold-name">${escapeHtml(partner?.name || '')}</span>`)
-                .replace(/\[TARGETS\]/g, `<span class="gold-name">${escapeHtml(ts)}</span>`)
-                .replace(/\[TARGET\]/g, `<span class="gold-name">${escapeHtml(target.name)}</span>`)
-                .replace(/\[SUBJECT\]/g, pronomenSubject)
-                .replace(/\[HEN\]/g, pronomen)
-                .replace(/\[HENS\]/g, pronomenPossessiv);
+            const participants = [active,target,partner];
+            const renderedText = DareRoleWords.render(dare.text,participants,englishCustom,escapeHtml);
             state.currentCardTemplate = usesActivePlaceholder ? dare.text : `[ACTIVE], ${dare.text}`;
             state.currentTask = usesActivePlaceholder
                 ? renderedText
                 : `<span class="gold-name">${escapeHtml(active.name)}</span>, ${renderedText}`;
             if (dare.textEn) {
-                const englishRoles = {
-                    ACTIVE: active.name, TARGET: target.name, PARTNER: partner?.name || '',
-                    TARGETS: target.name + (/s$/i.test(target.name) ? '’' : '’s'),
-                    HEN: 'them', HENS: 'their', SUBJECT: 'they'
-                };
-                const en = escapeHtml(dare.textEn).replace(/\[(ACTIVE|TARGETS?|PARTNER|HEN|HENS|SUBJECT)\]/g, (_, role) =>
-                    ['ACTIVE','TARGET','TARGETS','PARTNER'].includes(role)
-                        ? '<span class="gold-name">' + escapeHtml(englishRoles[role]) + '</span>' : englishRoles[role]);
+                const en = DareRoleWords.render(dare.textEn,participants,true,escapeHtml);
                 const renderedEn = dare.textEn.includes('[ACTIVE]') ? en : '<span class="gold-name">' + escapeHtml(active.name) + '</span>, ' + en;
                 state.currentCardLanguage = { key: dareKey, sv: state.currentTask, en: renderedEn };
             } else {

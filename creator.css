@@ -1,0 +1,140 @@
+.guided .composer {position:static!important}
+.creator-modes,.guide nav,.guide .choices {display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.container :is(.creator-modes,.guide) button,.guide select,.guide input[type=number] {
+  flex:1 1 auto;min-height:44px;width:auto;max-width:100%;margin:0;padding:10px 14px;
+  background:#25221c;color:#fff;border:1px solid #756035;border-radius:12px;
+  cursor:pointer;font:600 15px/1.35 system-ui;letter-spacing:normal;text-transform:none
+}
+.container :is(.creator-modes,.guide) button:is([aria-pressed=true],.primary) {background:var(--gold-light,#f7d986);color:#241903;border-color:#ffe8a0}
+.container :is(.creator-modes,.guide) button:hover {border-color:#efce78}
+.guide {text-align:left;color:#f6e8ed;font:16px/1.5 system-ui;overflow-wrap:anywhere}
+.guide h3 {margin:8px 0;font-size:22px;color:#fff}
+.guide p {margin:8px 0;color:#ded7c9}
+.guide progress {width:100%;height:7px;accent-color:#d4af37}
+.guide details,.guide section {background:#211e18;padding:12px 14px;border:1px solid #49402c;border-radius:14px;margin:10px 0}
+.guide summary {cursor:pointer;font-weight:600;color:var(--gold-light,#f7d986)}
+.guide label {display:flex;align-items:center;gap:10px;min-height:44px;flex-wrap:wrap}
+.guide input[type=checkbox] {width:20px;height:20px;accent-color:#d4af37}
+.guide .tags {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px}
+.guide .tags label {display:grid;grid-template-columns:20px minmax(0,1fr);gap:7px;cursor:pointer;font-size:14px;line-height:1.25;hyphens:auto}
+.guide .tags input[type=checkbox] {margin:0}
+.guide details > .tags {margin:6px 10px}
+@media(min-width:640px){.guide .tags {grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:375px){.guide .tags label {font-size:13px;gap:5px}}
+.guide nav {border-bottom:1px solid #49402c;padding-bottom:20px}
+.guide .warning {color:#ffd492}
+.guide small {color:var(--gold-light,#f7d986)}
+.guided #card-preview {overflow-wrap:anywhere}
+.guided .deck-settings>* {min-width:0}
+.guided :is(.examples-panel,.architect-toolbar,.word-bank,.tags-container,.composer,#deckDifficulty),
+.container:not(.guided) :is(.guide,.deck-drawer),
+.deck-drawer.empty > :not(summary,.deck-settings,.import-export),
+.deck-drawer.empty .import-export > :not(.btn-import) {display:none!important}
+.container.guided {max-width:780px;padding:clamp(14px,4vw,36px);background:#151412}
+.guided .header-img {max-width:85px}
+.guided .back-home {display:flex;width:fit-content;margin:0 auto 6px;min-height:32px;font-size:12px}
+.guided h2 {font-size:clamp(15px,3vw,21px)}
+.guided .deck-settings,.deck-drawer.empty .import-export {grid-template-columns:1fr}
+.deck-drawer {margin-top:22px;border-top:1px solid #49402c;text-align:left}
+.deck-drawer summary {padding:18px 0;cursor:pointer;color:#f6dfa0}
+.deck-drawer summary span {float:right;color:#cfc9bc}
+.deck-drawer .remove-card-row>* {min-width:0}
+.guide .segments {display:flex;gap:5px;margin:20px 0 12px}
+.segments i {flex:1;background:#413c32;border-radius:4px;height:5px}
+.segments .filled {background:#e8c86b}
+.container .guide h3 {font:600 clamp(23px,4vw,31px)/1.2 system-ui;margin:16px 0 12px}
+.guide h4 {margin:24px 0 10px;padding-top:20px;border-top:1px solid #49402c}
+.guide aside {padding:16px 18px;margin:18px 0;border-radius:12px;background:#282319;color:#eadbb5;font-size:15px}
+.guide aside::before {content:'✧';margin-right:9px;color:#fed877}
+.guide .levels {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}
+.container .levels button,.container .people button {display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px;text-align:left;background:#211e19;border-color:#554933;padding:22px;min-height:136px}
+.levels span {font-weight:400;line-height:1.55;color:#d9d2c4}
+.levels strong {font-size:17px}
+.container .guide :is(.levels,.people) button[aria-pressed=true] {background:#39311e;color:#ffe08a;border-color:#ebc560;box-shadow:inset 0 0 0 1px #ebc560}
+.container .people button {flex:1 1 0;min-width:0;align-items:center;text-align:center;padding:12px 4px;min-height:102px}
+.people-icons {display:flex;gap:4px}
+.people-icons i {position:relative;width:18px;height:23px}
+.people-icons i::before,.people-icons i::after {content:"";position:absolute;border:1.7px solid currentColor}
+.people-icons i::before {width:7px;height:7px;top:0;left:4px;border-radius:50%}
+.people-icons i::after {width:15px;height:8px;bottom:0;left:0;border-bottom:0;border-radius:14px 14px 0 0}
+.guide .role-line {display:flex;align-items:center;gap:15px;margin:14px 0;color:#d2cbbf;font-size:15px}
+.role-line strong {color:#fff;font-size:16px}
+.player-0 {background:#47391e;color:#ffdc81}
+.player-1 {background:#482a34;color:#ffb1c8}
+.player-2 {background:#25384d;color:#afd7ff}
+.avatar {display:inline-grid;place-items:center;min-width:38px;height:38px;border-radius:50%;font-weight:700}
+.container .chips button {display:flex;justify-content:center;align-items:center;gap:7px;padding:9px;font-size:14px}
+.chips .avatar {min-width:26px;height:26px}
+.chip-editor {border-radius:14px;border:1px solid #796331;background:#0d0c0a;min-height:112px;padding:16px;font-size:18px;line-height:1.9;white-space:pre-wrap;cursor:text}
+.chip-editor:focus {outline:2px solid #f4d576}
+.chip-editor:empty::before {content:attr(data-hint);color:#aea79b;pointer-events:none}
+.inline-chip {display:inline-block;border-radius:20px;font-size:15px;padding:0 10px;font-weight:600;line-height:1.8}
+.guide .card-face {text-align:center;max-width:490px;margin:24px auto;padding:24px 16px;border:1px solid #be9b4b;box-shadow:inset 0 0 0 5px #181611,inset 0 0 0 6px #4c4025,0 12px 30px #0005;background:radial-gradient(ellipse at top,#332a16,#100f0d 80%);border-radius:18px}
+.card-face #card-preview {color:#fff4d8;background:none;box-shadow:none;border:0;margin:18px 0;padding:0;font:clamp(21px,4vw,27px)/1.45 Georgia,serif;white-space:pre-wrap}
+.card-face small:first-child {letter-spacing:.13em;text-transform:uppercase}
+.container .guide summary {padding:6px 0}
+.container .guide nav {margin:24px 0 0;border:0;padding:0}
+.container .guide nav button {min-height:52px;flex:1}
+.container .guide nav .primary {flex:2}
+@media(max-width:540px){
+  .guide .levels {grid-template-columns:1fr;gap:8px;margin:14px 0}
+  .container .levels button {padding:14px;min-height:82px;gap:4px}
+  .container .people button {font-size:13px}
+  .container .creator-modes button {font-size:14px;padding:10px 6px}
+  .guide .levels span {font-size:14px}
+  .container .guide nav button {padding:10px 6px;font-size:14px}
+}
+/* Guided disclosures keep native keyboard and screen-reader behavior. */
+.guide details {padding:0;margin:16px 0;border:1px solid #bc9845;overflow:hidden}
+.container .guide details summary {
+  display:block;position:relative;list-style:none;padding:18px 56px 18px 16px;
+  color:#ffe49a;font-size:17px;line-height:1.35;
+  background:linear-gradient(110deg,#3b301b,#221e16);cursor:pointer
+}
+.guide summary::-webkit-details-marker {display:none}
+.guide details summary::after {
+  content:'+';position:absolute;right:13px;top:50%;transform:translateY(-50%);
+  display:grid;place-items:center;width:31px;height:31px;border-radius:50%;
+  background:#ebce78;color:#1b160d;font:600 23px/1 system-ui
+}
+.guide details[open] summary::after {content:'−'}
+.guide details[open] summary {border-bottom:1px solid #816834}
+.guide details summary:hover {background:#44361e}
+.guide details summary:focus-visible {outline:2px solid #ffe394;outline-offset:-4px}
+.guide details summary span {display:block;color:#ede2c9;font:400 14px/1.45 system-ui;margin-top:5px}
+.guide details > :not(summary) {margin:12px 14px}
+.sample-row {display:grid;grid-template-columns:38px repeat(2,minmax(0,1fr));align-items:center;gap:10px;margin:10px 0}
+.container .guide .sample-row button {padding:9px 4px;display:flex;gap:6px;justify-content:center;align-items:baseline;flex-wrap:wrap}
+.sample-row button span {font-weight:400;font-size:13px}
+.sample-row button[aria-pressed=true] strong::before {content:'✓ '}
+@media(max-width:420px){.sample-row .avatar{min-width:32px;height:32px}.sample-row{grid-template-columns:32px repeat(2,minmax(0,1fr));gap:7px}}
+.guide .player-forms {margin:16px 0;padding:16px;border-color:#bc9845}
+.player-forms strong {color:#ffe49a;font-size:17px}
+.guide .player-forms p {font-size:14px}
+.guide .form-row {display:flex;align-items:center;gap:6px;margin-top:8px;font-size:15px}
+.form-row span {flex:1;min-width:0}
+.container .guide .form-row button {flex:0 0 44px;padding:4px;border-radius:12px}
+.container .guide .form-row .player-0 {background:#47391e;color:#ffdc81;border-color:#967639}
+.container .guide .form-row .player-1 {background:#482a34;color:#ffb1c8;border-color:#995469}
+.container .guide .form-row .player-2 {background:#25384d;color:#afd7ff;border-color:#51779e}
+.container .guide .form-row button:hover {border-color:#fff}
+@media(max-width:390px){.guide .player-forms{padding:10px}.guide .form-row{font-size:14px;gap:4px}}
+
+.chip-editor .inline-chip {cursor:text;caret-color:transparent;touch-action:manipulation}
+.guide .name-menu:not(:empty) {display:flex;gap:8px;margin:10px 0}
+.container .guide .name-menu button {flex:1;min-width:0;padding:10px 5px}
+.name-menu span,.name-menu strong {display:block}
+.name-menu span {font-weight:400;font-size:13px}
+.name-menu strong {margin-top:4px;font-size:17px}
+.chip-editor .inline-chip {cursor:pointer}
+
+.guide .role-gender {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 20px}
+.container .guide .role-gender button {padding:10px 4px;min-height:46px}
+.pair-settings {margin:16px 0;padding:16px;text-align:left;background:#211e18;color:#eee5d3;border:1px solid #bc9845;border-radius:14px;font:16px/1.5 system-ui}
+.pair-settings strong {color:#ffe49a}
+.pair-options {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}
+.container .pair-settings button {min-height:46px;padding:8px 5px;cursor:pointer;background:#171611;color:#fce5a2;border:1px solid #967639;border-radius:10px;font:600 15px system-ui}
+.container .pair-settings button[aria-pressed=true] {background:#f4d576;color:#241903}
+.pair-options button[aria-pressed=true]::before {content:'✓ '}
+.pair-hint {font-size:14px}
+@media(max-width:390px){.container .pair-options button{font-size:13px;padding:6px 1px}}

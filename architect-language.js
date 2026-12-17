@@ -651,5 +651,18 @@ fingers|finger;fingers;fingering
 swallowing|swallow;swallowing
 nudity|naked;nudity;undress
 `);
-    window.DareMeArchitectLanguage = {language,tr,bind,sync,englishDare,englishTruth};
+    // Whole-word matches for the same anatomy categories as index.html.
+    const genitalMapping = {
+        tags: ['genitals'],
+        words: [
+            'kön','könet','könsorgan','könsorganet','könsorganen','underliv','underlivet','genitalier','genitalierna',
+            'penis','penisen','penisar','penisarna','penisskaft','penishuvud','kuk','kuken','kukar','kukarna',
+            'snopp','snoppen','balle','ballen','stake','staken','lem','lemmen','ollon','ollonet','pung','pungen',
+            'testikel','testikeln','testiklar','testiklarna','kulor','kulorna',
+            'vagina','vaginan','vulva','vulvan','slida','slidan','fitta','fittan','fittor','fittorna',
+            'mus','musen','muff','muffen','snippa','snippan','blygdläpp','blygdläppar','blygdläpparna',
+            'klitoris','klitorisen','klitorisollon','klitta','klittan','fittknapp','fittknappen'
+        ]
+    };
+    window.DareMeArchitectLanguage = {genitalMapping,language,tr,bind,sync,englishDare,englishTruth};
 }());

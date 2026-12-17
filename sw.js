@@ -1,9 +1,12 @@
-const CACHE_NAME = 'dare-me-pwa-v31';
+const CACHE_NAME = 'dare-me-pwa-v47';
 const APP_SHELL = [
   './',
   './index.html',
   './language-pilot.js',
   './architect-language.js',
+  './role-words.js',
+  './creator.js',
+  './creator.css',
   './rules.html',
   './architect.html',
   './trutharchitect.html',

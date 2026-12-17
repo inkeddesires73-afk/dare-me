@@ -305,6 +305,8 @@
                 .import-export button { padding: 8px 4px; font-size: 10px; }
             }
         </style>
+<link rel="stylesheet" href="./creator.css">
+<script src="./role-words.js"></script>
 </head>
 <body>
 
@@ -889,7 +891,6 @@
             <div class="tag-item"><input type="checkbox" value="wet" class="tag-check"> wet</div>
             <div class="tag-item"><input type="checkbox" value="stearin" class="tag-check"> stearin</div>
             <div class="tag-item"><input type="checkbox" value="roleplay" class="tag-check"> rollspel</div>
-            <div class="tag-item"><input type="checkbox" value="genitals" class="tag-check"> kön</div>
             <div class="tag-item"><input type="checkbox" value="masturbation" class="tag-check"> onani</div>
             <div class="tag-item"><input type="checkbox" value="biting" class="tag-check"> bitas</div>
             <div class="tag-item"><input type="checkbox" value="strangulation" class="tag-check"> strypning</div>
@@ -937,6 +938,7 @@
             Markera vilka ämnen frågan berör. Etiketterna följer med när kortleken exporteras.
         </div>
         <div class="tags-grid">
+            <div class="tag-item"><input type="checkbox" value="genitals" class="tag-check"> kön</div>
             <div class="tag-item"><input type="checkbox" value="flirt" class="tag-check"> flirt</div>
             <div class="tag-item"><input type="checkbox" value="romance" class="tag-check"> romantik</div>
             <div class="tag-item"><input type="checkbox" value="personal" class="tag-check"> personligt</div>
@@ -1100,7 +1102,7 @@
         { words: ['stryp', 'strypning'], tags: ['strangulation'] },
         { words: ['spruta'], tags: ['ejaculation'] },
         { words: ['svälj', 'svälja'], tags: ['swallowing'] },
-        { words: ['kön', 'könet'], tags: ['genitals'] },
+        architectLanguage.genitalMapping,
         { words: ['sperma'], tags: ['semen'] },
         { words: ['blod'], tags: ['blood'] },
         { words: ['fötter'], tags: ['feet'] },
@@ -1112,6 +1114,7 @@
     ];
 
     const truthAutoTagMappings = [
+        architectLanguage.genitalMapping,
         { words: ['pinsamt', 'pinsamma', 'pinsam'], tags: ['embarrassing'] },
         { words: ['relation', 'relationer', 'ex-partner'], tags: ['relationships'] },
         { words: ['kroppsv\u00e4tska', 'kroppsv\u00e4tskor', 'wet'], tags: ['fluids'] },
@@ -1153,7 +1156,7 @@
         const selected = new Set(Array.from(document.querySelectorAll('.tag-check:checked')).map(cb => cb.value));
         const labels = { embarrassing:'pinsamma händelser', relationships:'relationer och ex', fluids:'kroppsvätskor och wet', group:'grupp', flirt:'flört/attraktion', romance:'romantik/dejting', experiences:'tidigare erfarenheter', fantasies:'fantasier', sexuality:'sex och sexualitet', boundaries:'gränser', dominance:'dominans', submission:'underkastelse', oral:'oralsex', penetration:'penetration', masturbation:'onani', sex_toys:'sexleksaker', nudity:'nakenhet', pain:'smärta', humiliation:'förnedring' };
         const findings = [];
-        if (text.toLowerCase().includes('[partner]')) findings.push(architectTr('⚠ Kräver minst 3 spelare ([PARTNER])'));
+        if (DareRoleWords.partner.test(text)) findings.push(architectTr('⚠ Kräver minst 3 spelare ([PARTNER])'));
         activeTagMappings().forEach(mapping => {
             if (mappingMatchesText(mapping, text)) mapping.tags.forEach(tag => findings.push(`✓ ${architectTr(labels[tag] || tag)}`));
         });
@@ -1194,6 +1197,7 @@
     }
 
     function resetComposer() {
+        window.creator?.reset();
         editingIndex = null;
         const input = document.getElementById('dareText');
         input.value = '';
@@ -1209,7 +1213,7 @@
     }
 
     function hasPendingComposer() {
-        return document.getElementById('dareText').value.trim() !== '' || manualTags.size > 0;
+        return document.getElementById('dareText').value.trim() !== '' || window.creator?.dirty() || manualTags.size > 0;
     }
 
     function hasUnsavedWork() {
@@ -1336,7 +1340,7 @@
         return div.innerHTML;
     }
 
-    function previewCard() {
+    function previewCard(samples) {
         const text = document.getElementById('dareText').value.trim();
         const panel = document.getElementById('card-preview');
         const button = document.getElementById('preview-card-btn');
@@ -1347,25 +1351,16 @@
         }
         if (!text) { panel.style.display = 'none'; panel.textContent = ''; return; }
         const previewLanguage = (editingIndex !== null && deckDares[editingIndex]?.language) || architectLanguage.language();
-        const replacements = previewLanguage === 'en' ? {
-            '[TARGET]': 'Alex', '[TARGETS]': 'Alex’s', '[HEN]': 'them', '[HENS]': 'their',
-            '[SUBJECT]': 'they', '[ACTIVE]': 'Jamie', '[PARTNER]': 'Sam'
-        } : {
-            '[TARGET]': 'Lisa', '[TARGETS]': 'Lisas', '[HEN]': 'henne', '[HENS]': 'hennes',
-            '[SUBJECT]': 'hon', '[ACTIVE]': 'Mia', '[PARTNER]': 'Sara'
-        };
-        const rendered = escapePreviewText(text).replace(/\[(TARGETS?|HEN|HENS|SUBJECT|ACTIVE|PARTNER)\]/gi, token => escapePreviewText(replacements[token.toUpperCase()] || token));
+        const names = previewLanguage === 'en' ? ['Jamie','Alex','Sam'] : ['Mia','Lisa','Sara'];
+        const players = samples || names.map(name => ({name,gender:'kvinna'}));
+        const template = /\[ACTIVE\]/i.test(text) ? text : '[ACTIVE], ' + text;
+        const rendered = DareRoleWords.render(template,players,previewLanguage==='en',escapePreviewText);
         panel.innerHTML = '<strong>' + architectTr('Så här kan frågan visas') + '</strong>' + rendered;
         panel.style.display = 'block';
         button.textContent = architectTr('DÖLJ PROVKÖRNING ▲');
     }
 
-    function generateJSON() {
-        const textInput = document.getElementById('dareText');
-        const text = textInput.value;
-        if (!text.trim()) return;
-        const duplicate = deckDares.some((card, index) => index !== editingIndex && card.text.trim().toLowerCase() === text.trim().toLowerCase());
-        if (duplicate && !confirm(architectTr('Det här kortet finns redan i listan. Vill du lägga till det ändå?'))) return;
+    function composeCard(text) {
         const previous = editingIndex === null ? null : deckDares[editingIndex];
         const shownTags = new Set(Array.from(document.querySelectorAll('.tag-check'), item => item.value));
         const retainedTags = (previous?.tags || []).filter(tag => !shownTags.has(tag));
@@ -1373,7 +1368,17 @@
         const obj = { ...(previous || {}), id: previous?.id || (crypto.randomUUID?.() || String(Date.now()) + '-' + Math.random().toString(36).slice(2)), language: previous?.language || architectLanguage.language(), text, tags: [...new Set([...retainedTags, ...checkedTags])] };
         if (manualTags.size) obj.tagOverrides = Object.fromEntries(manualTags);
         else delete obj.tagOverrides;
-        if (previous) deckDares[editingIndex] = obj;
+        return creator.apply(obj);
+    }
+
+    function generateJSON() {
+        const textInput = document.getElementById('dareText');
+        const text = textInput.value;
+        const obj = composeCard(text);
+        if (!creator.validate(obj)) return;
+        const duplicate = deckDares.some((card, index) => index !== editingIndex && card.text.trim().toLowerCase() === text.trim().toLowerCase());
+        if (duplicate && !confirm(architectTr('Det här kortet finns redan i listan. Vill du lägga till det ändå?'))) return;
+        if (editingIndex !== null) deckDares[editingIndex] = obj;
         else deckDares.push(obj);
         resetComposer();
         renderOutput();
@@ -1450,9 +1455,10 @@
         Object.entries(card.tagOverrides || {}).forEach(([tag, checked]) => { if (typeof checked === 'boolean') manualTags.set(tag, checked); });
         const inferred = inferTags(card.text);
         document.querySelectorAll('.tag-check').forEach(({ value }) => {
-            if (!manualTags.has(value) && selected.has(value) && !inferred.has(value)) manualTags.set(value, true);
+            if (!manualTags.has(value) && selected.has(value) !== inferred.has(value)) manualTags.set(value, selected.has(value));
         });
         refreshTagSelections(card.text);
+        window.creator?.edit(card);
         document.querySelector('.composer').scrollIntoView({ behavior: 'smooth', block: 'start' });
         document.querySelector('.btn-gen').textContent = architectTr('UPPDATERA KORT ✏️');
         select.value = '';
@@ -1600,6 +1606,7 @@
     });
 </script>
 
+<script src="./creator.js"></script>
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app-check.js';

@@ -295,6 +295,8 @@
                 .import-export button { padding: 8px 4px; font-size: 10px; }
             }
         </style>
+<link rel="stylesheet" href="./creator.css">
+<script src="./role-words.js"></script>
 </head>
 <body>
 
@@ -783,7 +785,7 @@
         { words: ['stryp', 'strypning'], tags: ['strangulation'] },
         { words: ['spruta'], tags: ['ejaculation'] },
         { words: ['svälj', 'svälja'], tags: ['swallowing'] },
-        { words: ['kön', 'könet'], tags: ['genitals'] },
+        architectLanguage.genitalMapping,
         { words: ['sperma'], tags: ['semen'] },
         { words: ['blod'], tags: ['blood'] },
         { words: ['fötter'], tags: ['feet'] },
@@ -816,7 +818,7 @@
         if (!text.trim()) { panel.textContent = ''; panel.style.display = 'none'; return; }
         const selected = new Set(Array.from(document.querySelectorAll('.tag-check:checked')).map(cb => cb.value));
         const findings = [];
-        if (text.toLowerCase().includes('[partner]')) findings.push(architectTr('⚠ Kräver minst 3 spelare ([PARTNER])'));
+        if (DareRoleWords.partner.test(text)) findings.push(architectTr('⚠ Kräver minst 3 spelare ([PARTNER])'));
         if (textContainsTerm(text, 'klitoris') || textContainsTerm(text, 'klittan') || textContainsTerm(text, 'klitta') || textContainsTerm(text, 'clitoris') || textContainsTerm(text, 'clit')) findings.push(architectTr('⚠ Kvinnlig målspelare'));
         const equipmentNames = { dildo:'dildo', anal_plug:'analplugg', riding_crop:'ridspö', flogger:'flogger', lubricant:'glidmedel', massage_oil:'massageolja' };
         activeTagMappings().forEach(mapping => {
@@ -877,6 +879,7 @@
     }
 
     function resetComposer() {
+        window.creator?.reset();
         editingIndex = null;
         const input = document.getElementById('dareText');
         input.value = '';
@@ -892,7 +895,7 @@
     }
 
     function hasPendingComposer() {
-        return document.getElementById('dareText').value.trim() !== '' || manualTags.size > 0;
+        return document.getElementById('dareText').value.trim() !== '' || window.creator?.dirty() || manualTags.size > 0;
     }
 
     function hasUnsavedWork() {
@@ -922,6 +925,7 @@
     function handleTextInput(el) {
         refreshTagSelections(el.value);
         hidePreview();
+        window.creator?.refreshPairs();
     }
 
     function sortTagCheckboxes() {
@@ -1019,7 +1023,7 @@
         return div.innerHTML;
     }
 
-    function previewCard() {
+    function previewCard(samples) {
         const text = document.getElementById('dareText').value.trim();
         const panel = document.getElementById('card-preview');
         const button = document.getElementById('preview-card-btn');
@@ -1030,25 +1034,16 @@
         }
         if (!text) { panel.style.display = 'none'; panel.textContent = ''; return; }
         const previewLanguage = (editingIndex !== null && deckDares[editingIndex]?.language) || architectLanguage.language();
-        const replacements = previewLanguage === 'en' ? {
-            '[TARGET]': 'Alex', '[TARGETS]': 'Alex’s', '[HEN]': 'them', '[HENS]': 'their',
-            '[SUBJECT]': 'they', '[ACTIVE]': 'Jamie', '[PARTNER]': 'Sam'
-        } : {
-            '[TARGET]': 'Lisa', '[TARGETS]': 'Lisas', '[HEN]': 'henne', '[HENS]': 'hennes',
-            '[SUBJECT]': 'hon', '[ACTIVE]': 'Mia', '[PARTNER]': 'Sara'
-        };
-        const rendered = escapePreviewText(text).replace(/\[(TARGETS?|HEN|HENS|SUBJECT|ACTIVE|PARTNER)\]/gi, token => escapePreviewText(replacements[token.toUpperCase()] || token));
+        const names = previewLanguage === 'en' ? ['Jamie','Alex','Sam'] : ['Mia','Lisa','Sara'];
+        const players = samples || names.map(name => ({name,gender:'kvinna'}));
+        const template = /\[ACTIVE\]/i.test(text) ? text : '[ACTIVE], ' + text;
+        const rendered = DareRoleWords.render(template,players,previewLanguage==='en',escapePreviewText);
         panel.innerHTML = '<strong>' + architectTr('Så här kan kortet visas') + '</strong>' + rendered;
         panel.style.display = 'block';
         button.textContent = architectTr('DÖLJ PROVKÖRNING ▲');
     }
 
-    function generateJSON() {
-        const textInput = document.getElementById('dareText');
-        const text = textInput.value;
-        if (!text.trim()) return;
-        const duplicate = deckDares.some((card, index) => index !== editingIndex && card.text.trim().toLowerCase() === text.trim().toLowerCase());
-        if (duplicate && !confirm(architectTr('Det här kortet finns redan i listan. Vill du lägga till det ändå?'))) return;
+    function composeCard(text) {
         const previous = editingIndex === null ? null : deckDares[editingIndex];
         const shownTags = new Set(Array.from(document.querySelectorAll('.tag-check'), item => item.value));
         const retainedTags = (previous?.tags || []).filter(tag => !shownTags.has(tag));
@@ -1062,7 +1057,17 @@
         const kept = previous && genericWhip(previous.text) ? alternatives.filter(group => !inferredGroup(group)) : alternatives.slice();
         if (genericWhip(text) && !kept.some(inferredGroup)) kept.push(['riding_crop', 'flogger']);
         if (kept.length || Array.isArray(obj.equipmentAlternatives)) obj.equipmentAlternatives = kept;
-        if (previous) deckDares[editingIndex] = obj;
+        return creator.apply(obj);
+    }
+
+    function generateJSON() {
+        const textInput = document.getElementById('dareText');
+        const text = textInput.value;
+        const obj = composeCard(text);
+        if (!creator.validate(obj)) return;
+        const duplicate = deckDares.some((card, index) => index !== editingIndex && card.text.trim().toLowerCase() === text.trim().toLowerCase());
+        if (duplicate && !confirm(architectTr('Det här kortet finns redan i listan. Vill du lägga till det ändå?'))) return;
+        if (editingIndex !== null) deckDares[editingIndex] = obj;
         else deckDares.push(obj);
         resetComposer();
         renderOutput();
@@ -1139,9 +1144,10 @@
         Object.entries(card.tagOverrides || {}).forEach(([tag, checked]) => { if (typeof checked === 'boolean') manualTags.set(tag, checked); });
         const inferred = inferTags(card.text);
         document.querySelectorAll('.tag-check').forEach(({ value }) => {
-            if (!manualTags.has(value) && selected.has(value) && !inferred.has(value)) manualTags.set(value, true);
+            if (!manualTags.has(value) && selected.has(value) !== inferred.has(value)) manualTags.set(value, selected.has(value));
         });
         refreshTagSelections(card.text);
+        window.creator?.edit(card);
         document.querySelector('.composer').scrollIntoView({ behavior: 'smooth', block: 'start' });
         document.querySelector('.btn-gen').textContent = architectTr('UPPDATERA KORT ✏️');
         select.value = '';
@@ -1289,6 +1295,7 @@
     });
 </script>
 
+<script src="./creator.js"></script>
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app-check.js';
