@@ -9,7 +9,7 @@ if (location.protocol === 'https:' && location.hostname === hostname
     const beacon = document.createElement('script');
     beacon.id = 'dareme-visit-statistics';
     beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
-    beacon.defer = true;
+    beacon.type = 'module';
     beacon.dataset.cfBeacon = JSON.stringify({ token: cloudflareToken, spa: false });
     document.head.append(beacon);
 }
