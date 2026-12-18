@@ -1173,13 +1173,17 @@
         });
     }
 
+    function deckCardCount(count) {
+        return language() === 'en' ? `${count} ${count === 1 ? 'card' : 'cards'}` : `${count} kort`;
+    }
+
     function renderCustomDeckList() {
         const list = document.getElementById('custom-deck-list');
         if (!list) return;
         const decks = normalizeCustomDecks(state.customDecks);
         list.innerHTML = decks.length ? decks.map(deck => `
             <div class="custom-deck-item">
-                <span>${escapeHtml(deck.name)} <small>(${deck.dares.length} kort)</small></span>
+                <span>${escapeHtml(deck.name)} <small>(${deckCardCount(deck.dares.length)})</small></span>
                 <button class="custom-deck-remove" type="button" onclick="removeCustomDeck('${escapeHtml(deck.id)}')">${tr('TA BORT')}</button>
             </div>`).join('') : '<div class="custom-deck-empty">' + tr('Inga egna kortlekar tillagda.') + '</div>';
     }
@@ -1307,7 +1311,7 @@
         hydrateCustomDares();
         state.customDecks.forEach(deck => {
             const isChecked = state.selectedLevels.includes(deck.id) ? 'checked' : '';
-            htmlBuffer += `<label class="veto-option ${deck.kind}-level-option"><input type="checkbox" class="lvl-cb" value="${escapeHtml(deck.id)}" ${isChecked} onchange="toggleLevelSelection()"> ${escapeHtml(deck.difficulty)} ${escapeHtml(deck.name)} <small style="color:#777;"><span data-pilot-level="(egen kortlek,">${tr('(egen kortlek,')}</span> ${deck.dares.length} <span data-pilot-level="kort)">${tr('kort)')}</span></small></label>`;
+            htmlBuffer += `<label class="veto-option ${deck.kind}-level-option"><input type="checkbox" class="lvl-cb" value="${escapeHtml(deck.id)}" ${isChecked} onchange="toggleLevelSelection()"> ${escapeHtml(deck.difficulty)} ${escapeHtml(deck.name)} <small style="color:#777;"><span data-pilot-level="(egen kortlek,">${tr('(egen kortlek,')}</span> <span data-deck-card-count="${deck.dares.length}">${deckCardCount(deck.dares.length)}</span>)</small></label>`;
             foundCount++;
         });
 
@@ -1988,7 +1992,10 @@
             updateFavoriteButton();
         } else {
             renderLobby();
-            if (editingPlayerId !== null) document.getElementById('player-submit-button').textContent = tr('SPARA ÄNDRING');
+            syncPlayerSubmitLabel();
+            document.querySelectorAll('[data-deck-card-count]').forEach(label => {
+                label.textContent = deckCardCount(Number(label.dataset.deckCardCount));
+            });
             updateSetupGuidance();
             updateSetupSummaries();
             updateAutoLevelLabel(state.autoLevelUpCards);
@@ -2575,12 +2582,16 @@
         document.querySelectorAll('.veto-cb').forEach(cb => cb.checked = (p.vetos || []).includes(cb.value));
         document.querySelectorAll('.truth-veto-cb').forEach(cb => cb.checked = (p.truthVetos || []).includes(cb.value));
         document.getElementById('bi-no-pen').checked = Boolean(p.biNoPen);
-        const submitButton = document.getElementById('player-submit-button');
         const cancelButton = document.getElementById('cancel-player-edit');
-        if (submitButton) submitButton.innerText = tr('SPARA ÄNDRING');
+        syncPlayerSubmitLabel();
         if (cancelButton) cancelButton.style.display = '';
         toggleBiOption(); renderLobby(); updateSetupSummaries();
     };
+
+    function syncPlayerSubmitLabel() {
+        const submitButton = document.getElementById('player-submit-button');
+        if (submitButton) submitButton.textContent = tr(editingPlayerId === null ? 'LÄGG TILL MIG' : 'SPARA ÄNDRING');
+    }
 
     function resetPlayerEditor() {
         const nameInput = document.getElementById('pName');
@@ -2592,9 +2603,8 @@
         document.querySelectorAll('.veto-cb, .truth-veto-cb').forEach(cb => cb.checked = false);
         const biNoPen = document.getElementById('bi-no-pen');
         if (biNoPen) biNoPen.checked = false;
-        const submitButton = document.getElementById('player-submit-button');
         const cancelButton = document.getElementById('cancel-player-edit');
-        if (submitButton) submitButton.innerText = tr('LÄGG TILL MIG');
+        syncPlayerSubmitLabel();
         if (cancelButton) cancelButton.style.display = 'none';
         updateSetupSummaries();
     }
@@ -3251,7 +3261,7 @@
         document.getElementById('displayList').innerHTML = state.players.map(p => `
             <div class="player-item ${editingPlayerId === p.id ? 'editing-player' : ''}">
                 <div class="player-info"><strong>${escapeHtml(p.name)}</strong><small>${escapeHtml(tr(p.gender))} • ${escapeHtml(tr(p.pref))}</small></div>
-                ${isHost ? `<div class="action-btns"><button type="button" class="edit-btn" aria-label="Redigera ${escapeHtml(p.name)}" onclick="editPlayer(${p.id})">✎</button><button type="button" class="delete-btn" aria-label="Ta bort ${escapeHtml(p.name)}" onclick="removePlayer(${p.id})">×</button></div>` : (state.roomCode && p.uid === user?.uid ? `<div class="action-btns"><button type="button" class="edit-btn" aria-label="Redigera ${escapeHtml(p.name)}" onclick="editPlayer(${p.id})">✎</button></div>` : '')}
+                ${isHost ? `<div class="action-btns"><button type="button" class="edit-btn" aria-label="${escapeHtml(tr('Redigera'))} ${escapeHtml(p.name)}" onclick="editPlayer(${p.id})">✎</button><button type="button" class="delete-btn" aria-label="${escapeHtml(tr('Ta bort'))} ${escapeHtml(p.name)}" onclick="removePlayer(${p.id})">×</button></div>` : (state.roomCode && p.uid === user?.uid ? `<div class="action-btns"><button type="button" class="edit-btn" aria-label="${escapeHtml(tr('Redigera'))} ${escapeHtml(p.name)}" onclick="editPlayer(${p.id})">✎</button></div>` : '')}
             </div>`).join('');
         updateSetupGuidance();
     }
