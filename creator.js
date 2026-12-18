@@ -305,7 +305,7 @@ window.creator = (() => {
       [ // Level 4
         ["Smörj in en analplugg med glidmedel, för in den i dig själv och behåll den under uppdraget.", "Lube a butt plug, insert it into yourself, and keep it in for the dare."],
         ["Smörj in en analplugg med glidmedel, för in den djupt i spelare B och beordra B att behålla den under hela akten.", "Lube a butt plug, insert it deep into player B, and order them to keep it in for the whole act."],
-        ["Låt spelare C räcka dig analpluggen och glidmedlet. Smörj in pluggen, för in den djupt i spelare B och beordra B att behålla den under hela akten.", "Have player C hand you the butt plug and lube. Lube the plug, insert it deep into player B, and order B to keep it in for the whole act."]
+        ["Låt spelare B styra tempot medan spelare C ger dig oralsex och du smeker B. När B säger till byter du och C plats.", "Let player B set the pace while player C gives you oral sex and you touch B. When B says so, swap places with C."]
       ]
     ],
     truth: [
@@ -322,12 +322,12 @@ window.creator = (() => {
       [ // Level 3
         ["Har du någonsin tänt på att bli betraktad av främlingar eller vänner medan du har sex?", "Have you ever been turned on by strangers or friends watching you have sex?"],
         ["Skulle du tända på att spelare B tittade på medan du har sex?", "Would you get turned on by player B watching you have sex?"],
-        ["Skulle du tända på att spelare B och C tittade på medan du har sex?", "Would you get turned on by players B and C watching you have sex?"]
+        ["Om du hade en trekant med spelare B och C, vem skulle du vilja ligga med först, och vad skulle du vilja att den andra gjorde under tiden?", "If you had a threesome with players B and C, who would you want to have sex with first, and what would you want the other person to do in the meantime?"]
       ],
       [ // Level 4
         ["Tänder du på att få bröstvårtorna klämda med metallklämmor tills smärtan pulserar?", "Does having your nipples pinched with metal clamps until the pain throbs turn you on?"],
         ["Tänder du på tanken att spelare B klämmer dina bröstvårtor med metallklämmor tills smärtan pulserar?", "Does the thought of player B pinching your nipples with metal clamps until the pain throbs turn you on?"],
-        ["Tänder du på att spelare B klämmer dina bröstvårtor med metallklämmor tills smärtan pulserar medan spelare C tittar på?", "Would it turn you on if player B pinched your nipples with metal clamps until the pain throbs while player C watched?"]
+        ["Om spelare B fick dominera dig och spelare C i sängen, vad skulle du helst vilja att B beordrade dig att göra med C?", "If player B got to dominate you and player C in bed, what would you most want B to order you to do with C?"]
       ]
     ]
   };
