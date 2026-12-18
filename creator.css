@@ -138,6 +138,5 @@
 .pair-options button[aria-pressed=true]::before {content:'✓ '}
 .pair-hint {font-size:14px}
 @media(max-width:390px){.container .pair-options button{font-size:13px;padding:6px 1px}}
-.container .creator-help-link {display:inline-flex;align-items:center;min-height:44px;color:#edce75;font:600 14px system-ui;text-underline-offset:4px;padding:0 9px}
 .guided .back-home {display:inline-flex;vertical-align:middle;margin:0 4px 0 0}
 .guided .header-img {display:block;margin:0 auto}
