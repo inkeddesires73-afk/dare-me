@@ -578,6 +578,12 @@
             display: none;
         }
 
+    #room-info[hidden] { display: none !important; }
+    @media (max-width: 879px) {
+        body.app-shell #lobby-page .lobby-brand-panel:has(#room-info[hidden]) h1 { align-self: center; }
+        body.app-shell #lobby-page .lobby-brand-panel:has(#room-info[hidden]) .small-logo { grid-row: 1; }
+    }
+
     body.app-shell .lobby-mode-setting {flex-wrap:wrap;}
     body.app-shell .lobby-mode-setting .pilot-language-inline {width:auto;margin:0 0 0 auto;padding:6px 12px;min-height:34px;font-size:.75rem;white-space:nowrap;}
     @media (max-width:620px) {
@@ -618,7 +624,7 @@
             <button class="btn btn-back" id="return-to-lobby-btn" onclick="returnToLobbyFromChooser()" style="display:none;">TILLBAKA TILL LOBBYN</button>
             <button class="btn btn-install" id="install-pwa-btn" onclick="installPwa()" style="display:none;">INSTALLERA PÅ HEMSKÄRM</button>
             <a class="btn btn-architect btn-rules-help" href="rules.html">REGLER & HUR SPELET FUNGERAR?</a>
-            <footer class="copyright-footer" style="margin-top: 6px; font-size: 0.8rem; color: #d6d0c4;">© 2026 Made by Lexi · <a href="rules.html#copyright" style="color: inherit; text-decoration: underline;">Upphovsrätt</a></footer>
+            <footer class="copyright-footer" style="margin-top: 6px; font-size: 0.8rem; color: #d6d0c4;"><span style="white-space: nowrap;">Dare Me v1.0</span> &middot; © 2026 Made by Lexi · <a href="rules.html#copyright" style="color: inherit; text-decoration: underline;">Upphovsrätt</a></footer>
         </div>
     </div>
 
@@ -660,8 +666,8 @@
                     <img src="dareme.png" alt="Dare Me Logo">
                 </div>
 
-                <div id="room-info" class="room-tag">LOKALT SPEL</div>
-                <div id="connection-status" class="connection-status" data-status="local" aria-live="polite">LOKALT SPEL</div>
+                <div id="room-info" class="room-tag" hidden></div>
+                <div id="connection-status" class="connection-status" data-status="local" aria-live="polite"></div>
             </aside>
             <div class="lobby-workspace">
                 <div class="setup-container">
@@ -2001,8 +2007,6 @@
             updateAutoLevelLabel(state.autoLevelUpCards);
             applyLevelModeVisibility();
             renderCustomDeckList();
-            const room = document.getElementById("room-info");
-            if (room && !state.roomCode) room.textContent=tr("LOKALT SPEL");
         }
         syncLanguageUi();
         updateInstallButton();
@@ -2123,7 +2127,10 @@
         updateGuestTurnControls();
         updateSetupSummaries();
         const roomInfo = document.getElementById('room-info');
-        if (roomInfo) roomInfo.innerHTML = state.roomCode ? `RUMSKOD: <span class="room-code-display">${escapeHtml(state.roomCode)}</span>` : tr('LOKALT SPEL');
+        if (roomInfo) {
+            roomInfo.hidden = !state.roomCode;
+            roomInfo.innerHTML = state.roomCode ? `RUMSKOD: <span class="room-code-display">${escapeHtml(state.roomCode)}</span>` : '';
+        }
         hideLoading();
     }
 

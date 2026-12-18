@@ -23,7 +23,7 @@
         "flirt",
         "group"
       ],
-      "textEn": "Which outfit item in the room suits the person wearing it best?"
+      "textEn": "Looking around the room, which piece of clothing suits its wearer best?"
     },
     {
       "text": "Vem här i rummet tror du ger de absolut bästa kramarna?",
@@ -86,7 +86,7 @@
         "personal",
         "group"
       ],
-      "textEn": "What first impression do you think the others around the table had of you?"
+      "textEn": "What first impression do you think the others around the table had of you when you first met?"
     },
     {
       "text": "Om du var tvungen att gå på en romantisk middag med någon här ikväll, vem väljer du?",
@@ -190,7 +190,7 @@
         "romance",
         "experiences"
       ],
-      "textEn": "Have you ever practised kissing on a pillow, a mirror or your own hand?"
+      "textEn": "Have you ever practised kissing a pillow, a mirror or your own hand?"
     },
     {
       "text": "Vilken typ av komplimang gör dig genuint generad på ett positivt sätt?",
@@ -254,7 +254,7 @@
         "flirt",
         "experiences"
       ],
-      "textEn": "Have you ever had so many butterflies around someone that you lost your words completely?"
+      "textEn": "Have you ever had so many butterflies around someone that you couldn’t get a word out?"
     },
     {
       "text": "Vilken kändis var din allra första stora barndomscrush?",
@@ -318,7 +318,7 @@
         "romance",
         "experiences"
       ],
-      "textEn": "Have you ever saved a photo or chat so you could come back to it when you missed someone?"
+      "textEn": "Have you ever saved a photo of someone or kept a chat with them so you could go back to it when you missed them?"
     },
     {
       "text": "Hur tidigt brukar du märka om du klickar emotionellt med en ny person?",
@@ -382,7 +382,7 @@
         "fantasies",
         "experiences"
       ],
-      "textEn": "Have you ever had a dream about a friend that made you see them in a whole new light?"
+      "textEn": "Have you ever dreamed about a friend and seen them in a whole new light afterwards?"
     },
     {
       "text": "Vad är det mest pinsamma som någonsin hänt dig på en dejt eller ett häng?",
@@ -541,7 +541,7 @@
         "boundaries",
         "personal"
       ],
-      "textEn": "What's a line you couldn't forgive someone you care about for crossing?"
+      "textEn": "What’s one thing you could never forgive someone you care about for doing?"
     },
     {
       "text": "Hur visar du tydligast för någon att du bryr dig om personen på riktigt?",
@@ -557,7 +557,7 @@
         "personal",
         "experiences"
       ],
-      "textEn": "Have you ever kept something big from your parents that your friends knew about?"
+      "textEn": "Have you ever kept something big from your parents that your friends know about?"
     },
     {
       "text": "Vad är det mest värdefulla rådet om relationer som du någonsin har fått?",
@@ -635,7 +635,7 @@
         "group",
         "personal"
       ],
-      "textEn": "If everyone here could agree on one completely honest question to ask you right now, what would you answer without hesitating?"
+      "textEn": "If everyone here could agree on one completely honest question to ask you right now, what question would you answer without hesitation?"
     },
     {
       "text": "Har du någonsin kysst någon och ångrat det direkt efteråt?",

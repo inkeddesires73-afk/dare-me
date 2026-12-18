@@ -40,14 +40,14 @@
     {
       "text": "dra fingertopparna långsamt över [TARGETS] rygg, under kläderna.",
       "tags": [],
-      "textEn": "Slowly run your fingertips across [TARGETS] back, under the clothes."
+      "textEn": "Slowly run your fingertips across [TARGETS] back, under [HENS] clothes."
     },
     {
       "text": "knäpp upp en knapp eller dra ner en dragkedja på [TARGETS] kläder.",
       "tags": [
         "nudity"
       ],
-      "textEn": "Undo one button or unzip something on [TARGETS] clothes."
+      "textEn": "Undo a button or pull down a zipper on [TARGETS] clothing."
     },
     {
       "text": "ta en isbit och dra den långsamt längs [TARGETS] arm.",
@@ -103,7 +103,7 @@
     {
       "text": "ge [TARGET] mjuk massage över lår och rumpa.",
       "tags": [],
-      "textEn": "Gently massage [TARGET] on the thighs and butt."
+      "textEn": "Give [TARGET] a gentle massage on the thighs and butt."
     },
     {
       "text": "ge [TARGET] kyssar och nafs längs hals och öron.",
@@ -215,7 +215,7 @@
     {
       "text": "låt [TARGET] bestämma om du ska kyssa [HEN] på halsen, kinden eller handen.",
       "tags": [],
-      "textEn": "Let [TARGET] decide whether you kiss [HEN] on the neck, cheek, or hand."
+      "textEn": "Let [TARGET] choose where you kiss [HEN]: on the neck, cheek, or hand."
     },
     {
       "text": "lägg dig bredvid [TARGET] och håll om [HEN] resten av rundan.",
@@ -334,7 +334,7 @@
     {
       "text": "sitt i [TARGETS] knä i trettio sekunder och titta  [HEN] djupt i ögonen.",
       "tags": [],
-      "textEn": "Sit on [TARGETS] lap for thirty seconds and look [HEN] deeply in the eyes."
+      "textEn": "Sit on [TARGETS] lap for thirty seconds and gaze into [HENS] eyes."
     },
     {
       "text": "låt [TARGET] långsamt dra av dig ett plagg.",
@@ -351,7 +351,7 @@
     {
       "text": "ge [TARGET] tre kyssar på valfria platser på armen.",
       "tags": [],
-      "textEn": "Give [TARGET] three kisses anywhere you like along the arm."
+      "textEn": "Give [TARGET] three kisses anywhere you like along [HENS] arm."
     },
     {
       "text": "låt [TARGET] bestämma var på din kropp du ska få en mjuk massage.",
@@ -373,7 +373,7 @@
       "tags": [
         "nudity"
       ],
-      "textEn": "Let [TARGET] slowly undo one button on your clothes."
+      "textEn": "Let [TARGET] slowly undo one of your buttons."
     },
     {
       "text": "ge [TARGET] en långsam kyss som får [HEN] att vilja ha en till.",
