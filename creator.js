@@ -285,6 +285,58 @@ window.creator = (() => {
       t('Spelet väljer olika personer när kortet dras och kontrollerar deras veton.','The game picks distinct players when the card is drawn and checks their vetoes.'));
   }
   const punctuation=/^[,.;:!?…%)\]}]/u;
+  const writingExamples = {
+    dare: [
+      [ // Level 1
+        ["Välj halsen, kinden eller handen och visa hur du skulle kyssa någon där.", "Pick the neck, cheek, or hand and show how you would kiss someone there."],
+        ["Låt spelare B bestämma om du ska kyssa B på halsen, kinden eller handen.", "Let player B decide whether you kiss them on the neck, cheek, or hand."],
+        ["Låt spelare C välja mellan halsen, kinden och handen. Kyss spelare B där C valde.", "Let player C choose the neck, cheek, or hand. Kiss player B where C picked."]
+      ],
+      [ // Level 2
+        ["Visa med bara tungan hur du skulle inleda en passionerad hångelstund.", "Using only your tongue, show how you’d start a passionate make-out session."],
+        ["Ge spelare B en passionerad hångelstund där ni bara får använda tungorna.", "Make out passionately with player B, using only your tongues."],
+        ["Hångla passionerat med spelare B och sedan med spelare C. Ni får bara använda tungorna.", "Make out passionately with player B and then player C, using only your tongues."]
+      ],
+      [ // Level 3
+        ["Inta din favoritställning för penetration och visa vilken rytm du vill ha.", "Get into your favourite position for penetration and show the rhythm you want."],
+        ["Penetrera spelare B i valfri ställning tills ni hittar en perfekt rytm.", "Penetrate player B in any position until you find the perfect rhythm."],
+        ["Låt spelare C välja ställning. Penetrera spelare B i den ställningen tills ni hittar en perfekt rytm.", "Let player C choose the position. Penetrate player B in that position until you find the perfect rhythm."]
+      ],
+      [ // Level 4
+        ["Smörj in en analplugg med glidmedel, för in den i dig själv och behåll den under uppdraget.", "Lube a butt plug, insert it into yourself, and keep it in for the dare."],
+        ["Smörj in en analplugg med glidmedel, för in den djupt i spelare B och beordra B att behålla den under hela akten.", "Lube a butt plug, insert it deep into player B, and order them to keep it in for the whole act."],
+        ["Låt spelare C räcka dig analpluggen och glidmedlet. Smörj in pluggen, för in den djupt i spelare B och beordra B att behålla den under hela akten.", "Have player C hand you the butt plug and lube. Lube the plug, insert it deep into player B, and order B to keep it in for the whole act."]
+      ]
+    ],
+    truth: [
+      [ // Level 1
+        ["Har du någonsin låtsats att din telefon ringt för att ta dig ur en stel situation?", "Have you ever pretended your phone was ringing to get out of an awkward situation?"],
+        ["Har du någonsin låtsats att din telefon ringt för att ta dig ur en stel situation med spelare B?", "Have you ever pretended your phone was ringing to get out of an awkward situation with player B?"],
+        ["Har du någonsin låtsats att din telefon ringt för att ta dig ur en stel situation med spelare B och C?", "Have you ever pretended your phone was ringing to get out of an awkward situation with players B and C?"]
+      ],
+      [ // Level 2
+        ["Hur länge uppskattar du att oralsex pågår innan det övergår i penetration?", "How long do you like oral sex to go on before moving on to penetration?"],
+        ["Hur länge skulle du vilja att oralsex med spelare B pågår innan ni går över till penetration?", "How long would you want oral sex with player B to go on before moving on to penetration?"],
+        ["Hur länge uppskattar du att oralsex pågår innan det övergår i penetration, och vem av spelare B och C tror du föredrar samma tempo som du?", "How long do you like oral sex to go on before moving on to penetration, and which of players B and C do you think prefers your pace?"]
+      ],
+      [ // Level 3
+        ["Har du någonsin tänt på att bli betraktad av främlingar eller vänner medan du har sex?", "Have you ever been turned on by strangers or friends watching you have sex?"],
+        ["Skulle du tända på att spelare B tittade på medan du har sex?", "Would you get turned on by player B watching you have sex?"],
+        ["Skulle du tända på att spelare B och C tittade på medan du har sex?", "Would you get turned on by players B and C watching you have sex?"]
+      ],
+      [ // Level 4
+        ["Tänder du på att få bröstvårtorna klämda med metallklämmor tills smärtan pulserar?", "Does having your nipples pinched with metal clamps until the pain throbs turn you on?"],
+        ["Tänder du på tanken att spelare B klämmer dina bröstvårtor med metallklämmor tills smärtan pulserar?", "Does the thought of player B pinching your nipples with metal clamps until the pain throbs turn you on?"],
+        ["Tänder du på att spelare B klämmer dina bröstvårtor med metallklämmor tills smärtan pulserar medan spelare C tittar på?", "Would it turn you on if player B pinched your nipples with metal clamps until the pain throbs while player C watched?"]
+      ]
+    ]
+  };
+  function writingExample(n) {
+    const levels = truth ? writingExamples.truth : writingExamples.dare;
+    const examples = levels[level.selectedIndex] || levels[0];
+    const [sv, en] = examples[n - 1] || examples[0];
+    return t('Exempel: ' + sv, 'Example: ' + en);
+  }
   function writing(n) {
     node(head,'p',t('Skriv fritt och tryck på en bricka där namnet ska stå. A läggs till först om du inte placerar A själv.','Write freely and tap a chip to place a name. A is added at the start unless you place A yourself.'));
     const row=node(head,'div','','choices chips');
@@ -293,15 +345,7 @@ window.creator = (() => {
     editor.setAttribute('role','textbox');
     editor.setAttribute('aria-multiline','true');
     editor.setAttribute('aria-label',truth?t('Din fråga','Your question'):t('Ditt uppdrag','Your dare'));
-    editor.dataset.hint=(truth ? [
-      t('Exempel: Vad får dig alltid att skratta?','Example: What always makes you laugh?'),
-      t('Exempel: Vad beundrar du hos spelare B?','Example: What do you admire about player B?'),
-      t('Exempel: Vad har spelare B och C gemensamt?','Example: What do players B and C have in common?')
-    ] : [
-      t('Exempel: Visa ditt bästa danssteg.','Example: Show your best dance move.'),
-      t('Exempel: Ge spelare B en komplimang.','Example: Give player B a compliment.'),
-      t('Exempel: Lär spelare B och C ett danssteg.','Example: Teach players B and C a dance move.')
-    ])[n-1];
+    editor.dataset.hint = writingExample(n);
     const {keys,roleOf,pattern}=DareRoleWords;
     const words=['',t('Namn i ägarform','Possessive name'),englishCard()?'they':'han/hon',
       englishCard()?'them':'honom/henne',englishCard()?'their':'hans/hennes'];
