@@ -578,7 +578,7 @@
             display: none;
         }
 
-    #room-info[hidden] { display: none !important; }
+    #room-info[hidden], #truth-veto-fingers-legacy[hidden] { display: none !important; }
     @media (max-width: 879px) {
         body.app-shell #lobby-page .lobby-brand-panel:has(#room-info[hidden]) h1 { align-self: center; }
         body.app-shell #lobby-page .lobby-brand-panel:has(#room-info[hidden]) .small-logo { grid-row: 1; }
@@ -790,7 +790,7 @@
                         <label class="veto-option"><input type="checkbox" class="truth-veto-cb" value="sex_toys"> Sexleksaker</label>
                         <label class="veto-option"><input type="checkbox" class="truth-veto-cb" value="fluids"> Kroppsvätskor och wet</label>
                         <label class="veto-option"><input type="checkbox" class="truth-veto-cb" value="genitals"> Könsorgan</label>
-                        <label class="veto-option"><input type="checkbox" class="truth-veto-cb" value="fingers"> Fingrar</label>
+                        <label class="veto-option" id="truth-veto-fingers-legacy" hidden><input type="checkbox" class="truth-veto-cb" value="fingers"> Fingrar</label>
                         <label class="veto-option"><input type="checkbox" class="truth-veto-cb" value="swallowing"> Svälja</label>
                     </div>
                     </div>
@@ -2588,6 +2588,7 @@
         document.getElementById('pPref').value = p.pref;
         document.querySelectorAll('.veto-cb').forEach(cb => cb.checked = (p.vetos || []).includes(cb.value));
         document.querySelectorAll('.truth-veto-cb').forEach(cb => cb.checked = (p.truthVetos || []).includes(cb.value));
+        document.getElementById('truth-veto-fingers-legacy').hidden = !(p.truthVetos || []).includes('fingers');
         document.getElementById('bi-no-pen').checked = Boolean(p.biNoPen);
         const cancelButton = document.getElementById('cancel-player-edit');
         syncPlayerSubmitLabel();
@@ -2608,6 +2609,7 @@
         const preference = document.getElementById('pPref');
         if (preference) preference.value = 'hetero';
         document.querySelectorAll('.veto-cb, .truth-veto-cb').forEach(cb => cb.checked = false);
+        document.getElementById('truth-veto-fingers-legacy').hidden = true;
         const biNoPen = document.getElementById('bi-no-pen');
         if (biNoPen) biNoPen.checked = false;
         const cancelButton = document.getElementById('cancel-player-edit');
@@ -2897,7 +2899,11 @@
         if (dare.answererGender === 'woman_or_bi_man' && !(active?.gender === 'kvinna' || (active?.gender === 'man' && active?.pref === 'bi'))) return false;
         if (!playerCountIsEnough(dare)) return false;
         if (isTruthCard) {
-            return !dare.tags?.some(tag => (active?.truthVetos || []).includes(tag));
+            const vetoes = active?.truthVetos || [];
+            const tags = dare.tags || [];
+            if (tags.some(tag => vetoes.includes(tag))) return false;
+            // Old custom Truth cards with only the retired tag still have a visible filter.
+            return !(tags.length === 1 && tags[0] === 'fingers' && vetoes.includes('sexuality'));
         }
         const environmentTags = new Set(dare.tags || []);
         const environmentAliases = {

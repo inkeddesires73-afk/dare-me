@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dare-me-pwa-v58';
+const CACHE_NAME = 'dare-me-pwa-v59';
 const APP_SHELL = [
   './',
   './index.html',
